@@ -1,0 +1,3008 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; style-src 'unsafe-inline' https://accounts.google.com; script-src 'unsafe-inline' https://accounts.google.com https://apis.google.com; connect-src 'self' https://www.googleapis.com https://accounts.google.com https://apis.google.com https://oauth2.googleapis.com; frame-src https://accounts.google.com; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="theme-color" content="#15161b">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>班表試薪｜出勤月曆</title>
+<script>if(location.protocol!=='file:')for(const [rel,href] of [['manifest','./manifest.webmanifest'],['apple-touch-icon','./icon-192.png'],['icon','./icon-192.png']]){const link=document.createElement('link');link.rel=rel;link.href=href;document.head.append(link)}</script>
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f5f4fa;--muted:#b0afc0;--line:#373841;--teal:#d0b8ff;--light:#363048;--amber:#ffce88;--soft:#292a33;--panel:#202127}
+body{margin:0;background:#15161b;color:var(--ink);font:15px/1.55 "Segoe UI","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+.wrap{width:min(1200px,94%);margin:auto}
+header{background:var(--panel);border-bottom:1px solid var(--line)}
+.bar,.between,.brand,h2,.actions{display:flex;align-items:center;gap:10px}
+header>.bar,.between{justify-content:space-between}
+header>.bar{height:76px}
+.brand svg{width:38px}
+h1,h2{margin:0;line-height:1.35}
+h1{font-size:22px;letter-spacing:1px}
+h2{font-size:18px}
+i{font:700 14px/26px "Segoe UI",sans-serif;color:var(--teal);background:var(--light);text-align:center;width:26px;border-radius:8px}
+button,select,input{font:inherit;color:inherit;border:1px solid #464753;background:var(--panel);min-height:40px;border-radius:8px;padding:6px 9px;max-width:100%;min-width:0}
+input,select{width:100%}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}
+input::-webkit-inner-spin-button{appearance:none}
+input[type=checkbox]{display:inline;width:20px;height:20px;min-height:0;accent-color:var(--teal);vertical-align:middle}
+input:disabled{background:#25262d;color:#aaa}
+button,summary,select{cursor:pointer}
+button{font-size:14px;font-weight:600;color:var(--teal)}
+button:hover,button:focus-visible{background:var(--light);border-color:var(--teal)}
+:focus-visible{outline:3px solid #c5abff;outline-offset:2px}
+button.primary{background:var(--teal);border-color:var(--teal);color:#251a37;padding-inline:18px}
+button.primary:hover{background:#e0ceff}
+button:disabled{opacity:.55;cursor:not-allowed}
+button.quiet{border:0;background:var(--light);min-height:34px}
+.safe,a{color:var(--teal);font-weight:600;font-size:14px}
+.inline-check{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+.inline-check input{margin:0}
+section{padding:22px;border-radius:17px;background:var(--panel);border:1px solid var(--line);box-shadow:0 3px 8px #10364204;min-width:0}
+.summary{display:grid;grid-template-columns:1fr 1.55fr;gap:28px;color:white;background:#24232e;margin:22px 0 16px;padding:25px 32px;align-items:center;border:0}
+.summary p,.numbers{color:#c2bfd2;font-size:14px;margin:0}
+.summary strong{display:block;font-size:clamp(24px,3.3vw,42px);overflow-wrap:anywhere;line-height:1.45}
+.summary small{display:block;color:#f5dcaa;font-size:14px}
+.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border-left:1px solid #424052;padding-left:32px}
+.numbers b{display:block;color:white;font-size:20px;overflow-wrap:anywhere}
+#alerts:not(:empty),.notice,.danger:not(:empty){background:#382e24;color:#f9c788;border-radius:10px;font-size:14px;padding:10px 14px;margin-bottom:16px}
+.danger:not(:empty){color:#ffb1a4;background:#45272c}
+.columns{display:grid;grid-template-columns:minmax(415px, 0.88fr) minmax(0,1.25fr);gap:18px;align-items:start}
+.inputs{display:grid;gap:16px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+label{display:block;font-size:14px;font-weight:600}
+label input,label select{margin-top:4px;font-weight:400;font-size:16px}
+p{margin:10px 0;font-size:14px;color:var(--muted)}
+p:empty{display:none}
+.drop{border:1.5px dashed #716687;border-radius:12px;padding:16px;background:#292733;text-align:center;margin-top:16px}
+.drop svg{display:block;width:42px;margin:0 auto 7px;stroke:var(--teal);fill:none;stroke-width:2.4}
+.drop p{margin:3px 0 12px}
+.drop .actions{justify-content:center}
+.actions{flex-wrap:wrap;gap:7px}
+#imageZone{margin-top:16px}
+.remember{margin-top:6px}
+#autoPanel{margin-top:12px;padding:12px;background:var(--light);border-radius:10px}
+#autoPanel.warn{background:#382e24}
+#autoResult{color:var(--ink);font-weight:600;white-space:pre-line}
+#progress{width:100%;accent-color:var(--teal)}
+.candidate{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0;padding:6px;background:var(--panel);border-radius:6px}
+.candidate canvas{width:110px;max-width:100%;object-fit:contain}
+.candidate input{margin:0;flex:none}
+.preset,#scan,#reuse,#clearHeader{margin-top:12px}
+#regions{display:flex;gap:6px;flex-wrap:wrap}
+#regions:not(:empty){margin-top:10px}
+#regions button{font-size:13px;padding:4px 8px;min-height:34px;background:var(--light)}
+#assumption{color:var(--amber)}
+#tiles small{display:block;font-size:11px}
+.date .double,#tiles .double{color:#844305;background:#ffe3a6;padding:1px 4px;border-radius:4px;width:fit-content;font-weight:600}
+.segment{border-top:1px solid var(--line);margin:12px 0;padding-top:10px}
+.segment select{margin-top:6px}
+.segment .times{grid-template-columns:repeat(auto-fit,minmax(112px,1fr))}
+.calculation{white-space:pre-line;line-height:1.8}
+.scan{margin:8px 0;overflow-wrap:anywhere}
+.scan .thumb{flex:none}
+#filename{overflow-wrap:anywhere;max-width:62%}
+#viewport{overflow:auto;margin:10px 0;max-height:390px;background:#edf2f3;border-radius:6px}
+#preview{display:block;width:100%;cursor:crosshair}
+#tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:4px;margin:10px 0}
+#tiles button{padding:3px;font-size:12px}
+#tiles canvas,.thumb{display:block;object-fit:contain;margin:auto;width:40px;height:38px}
+.wide{width:100%}
+.mapping{display:grid;grid-template-columns:1.1fr 1.4fr 1.4fr 1fr 34px 28px;align-items:center;gap:5px;margin:7px 0}
+.mapping input{padding:5px;font-size:15px}
+.mapping input[type=checkbox]{justify-self:center}
+.mapping button{padding:0}
+.paid .mapping{grid-template-columns:1fr 1.35fr 1.35fr 34px 28px}
+.paid .mapping.labels>:nth-child(4){display:none}
+.labels{font-size:13px;color:var(--muted);font-weight:600}
+summary{font-weight:600;color:var(--teal)}
+#filter{width:auto;font-size:14px}
+.line{display:grid;grid-template-columns:60px 44px minmax(0,1.5fr) minmax(54px,.8fr) minmax(90px,1fr);gap:8px;align-items:center}
+.line>:last-child{text-align:right}
+.line.labels{margin-top:16px;background:var(--soft);border-radius:8px;padding:10px 8px}
+details.date{border-bottom:1px solid var(--line)}
+.date>summary{list-style:none;color:inherit;font-size:15px;min-height:62px;padding:8px}
+.date>summary::-webkit-details-marker{display:none}
+.date[open]>summary,.date>summary:hover{background:#302c3d}
+.date[open]>summary{box-shadow:inset 0 -2px var(--teal)}
+.date small{font-size:13px;font-weight:400;color:var(--muted)}
+.date strong,.date small{display:block;overflow-wrap:anywhere}
+.date .money{overflow-wrap:anywhere}
+.todo{color:var(--amber);font-size:14px}
+.edit{padding:12px;background:#1b1c22}
+.edit p{margin:5px 0}
+.edit .thumb{width:76px;height:68px;background:var(--panel);border:1px solid var(--line);border-radius:6px;margin:0}
+.edit .brand button{flex:none}
+.edit .between button{min-height:34px}
+.edit .notice{margin:6px 0}
+.help{margin-top:16px}
+footer{text-align:center;padding:20px 0 32px;color:var(--muted);font-size:13px}
+@media(max-width:960px){
+.columns{grid-template-columns:minmax(0,1fr)}
+.wrap{max-width:730px}
+.summary{grid-template-columns:1fr;gap:15px}
+.numbers{border:0;border-top:1px solid #424052;padding:12px 0 0}
+}
+@media(max-width:540px){
+.wrap{width:95%}header>.bar{height:auto;min-height:60px;padding:8px 0;flex-wrap:wrap}
+h1{font-size:18px}.brand svg{width:31px}.bar,.brand{gap:6px}
+.safe,button,.inline-check{font-size:13px}section{padding:14px;border-radius:13px}
+.summary{padding:16px;margin:12px 0;gap:10px}.summary strong{font-size:30px}
+.numbers{gap:8px}.numbers b{font-size:16px}
+.line{grid-template-columns:40px 33px minmax(0,1fr) 44px minmax(70px,.8fr);gap:3px}
+.date>summary,.line.labels{padding:6px 0;font-size:13px}.line.labels{font-size:12px}
+.thumb{width:30px;height:33px}
+.mapping{grid-template-columns:1fr 1.36fr 1.36fr .85fr 28px 22px;gap:3px}
+.mapping input{padding:3px;font-size:14px}
+.edit{padding:9px}.fields{gap:7px}.labels{font-size:12px}
+}
+
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;padding-bottom:env(safe-area-inset-bottom);-webkit-text-size-adjust:100%}
+input,button,select,summary{touch-action:manipulation}
+button,select,input,button.quiet,.edit .between button,#regions button{min-height:44px}
+button{transition:background-color .15s}
+input,select{background:#18191f}
+input[type=checkbox]{width:22px;height:22px;min-height:0}
+header>.bar{height:66px}
+.safe{display:flex;align-items:center;gap:7px;color:#95dbc8;margin-right:12px}
+.safe:before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.summary{border:1px solid var(--line);margin:18px 0 12px;padding:20px 28px}
+.summary strong{color:#e2d3ff;letter-spacing:-.025em}
+.summary small{color:#dad5e7;font-size:13px}
+.numbers{gap:10px}
+.numbers b{font-size:18px;font-weight:600}
+#alerts:not(:empty){padding:8px 14px;margin-bottom:12px}
+#alerts summary{color:inherit;font-weight:400}
+#breakdown,.return{display:none}
+.columns{grid-template-columns:minmax(0,1.38fr) minmax(400px,1fr)}
+.ledger{grid-area:1/1;scroll-margin-top:8px}
+.inputs{grid-area:1/2;gap:12px}
+nav{display:grid;grid-template-columns:1fr 1.14fr 1fr;padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:13px;scroll-margin-top:8px}
+nav button{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--muted);background:transparent;border:none;padding:5px 0;white-space:nowrap}
+nav button[aria-expanded=false]{background:transparent}
+nav button[aria-expanded=true]{background:var(--light);color:var(--teal)}
+nav svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.panel{overflow-wrap:anywhere}
+.panel h2{margin-bottom:12px}
+#eventRows{max-height:55vh;overflow:auto;overscroll-behavior:contain;margin-bottom:12px}
+.event{padding:12px 6px;border-top:1px solid var(--line)}
+.event label{display:flex;gap:5px;align-items:center;min-height:44px}
+.event input{flex:none}
+.event p{margin:3px}
+.event select{margin-top:6px;font-size:16px}
+#eventStatus:not(:empty){background:var(--light);border-radius:10px;padding:10px;margin:10px 0}
+#eventStats{font-weight:600;color:var(--ink)}
+#events details,.help details+details{margin-top:12px}
+#events summary,.help summary{padding-block:10px}
+#events label{margin:5px 0}
+#webviewWarn{margin-top:14px;font-weight:600}
+.google-btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;font-size:17px;border-radius:12px;letter-spacing:.3px}
+.google-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.client-card,.conn-card,.cal-picker,.match-box{background:#191a21;border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
+.card-title{margin:0 0 6px;color:var(--ink);font-weight:700;font-size:15px}
+.tiny-hint{margin:4px 0 8px;font-size:13px;color:var(--muted)}
+.origin-row{display:flex;align-items:center;gap:8px;margin:8px 0}
+.origin-row code{flex:1;min-width:0;overflow-wrap:anywhere;background:#121318;border:1px solid #353642;border-radius:8px;padding:8px 10px;font:13px/1.35 ui-monospace,Consolas,monospace;color:#d6ccff}
+.origin-row button{flex:none;white-space:nowrap}
+.subtle-row{margin-top:8px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.conn-head{margin-bottom:8px;flex-wrap:wrap}
+.conn-badge{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:#93e0cc;font-size:14px}
+.conn-badge:before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.month-box{margin:12px 0}
+.month-switcher{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:stretch}
+.month-switcher button{min-height:48px;padding:6px 12px;border-radius:11px;font-size:15px;white-space:nowrap}
+#gMonthBtn{background:#272834;color:var(--ink);font-weight:700;font-size:16px;padding-inline:8px;overflow:hidden;text-overflow:ellipsis}
+.month-jump{display:grid;grid-template-columns:1.2fr 1fr;gap:8px;margin-top:8px}
+.cal-picker strong{font-size:14px;color:var(--ink)}
+.cal-picker small{color:var(--muted);font-size:13px}
+.cal-list{display:grid;gap:4px;margin-top:8px;max-height:220px;overflow:auto}
+.cal-item{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 8px;margin:0!important;border-radius:8px;background:#22232c;font-weight:500;cursor:pointer}
+.cal-item input{margin:0;flex:none}
+.cal-dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--teal)}
+.cal-name{flex:1;min-width:0;overflow-wrap:anywhere;font-size:14px;color:var(--ink)}
+.cal-tag{font-size:12px;color:var(--muted);white-space:nowrap}
+.mode-toggle{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#121318;padding:4px;border-radius:10px;border:1px solid var(--line)}
+.mode-toggle button{min-height:44px;border:0;border-radius:8px;background:transparent;color:var(--muted);font-size:13px;padding:6px 4px}
+.mode-toggle button[aria-pressed=true]{background:var(--light);color:var(--teal)}
+.calendarTools{margin-bottom:10px}
+#calendarTitle{position:relative;display:flex;align-items:center;gap:8px;min-height:44px;font-size:22px;line-height:1.2;font-weight:700}
+#calendarTitle span+span{color:var(--muted);font-size:16px}
+button#calendarTitle{border:0;padding:0 4px;color:var(--ink)}
+#jumpMonth{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) auto;gap:8px;margin-bottom:12px}
+#jumpMonth select{font-size:16px}
+#calendarTitle:focus-within{outline:2px solid var(--teal)}
+.calendarTools>div{display:flex;gap:4px}
+.calendarTools button{min-width:44px;padding:0 10px}
+#prevMonth,#nextMonth{font:400 28px/1 Arial;color:var(--ink);border-color:transparent}
+#calendar,#weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+#weekdays{font-size:14px;color:var(--muted);padding:6px 0 10px}
+#weekdays span:first-child,#weekdays span:last-child{color:#dac7f9}
+#calendar button{position:relative;padding:4px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;height:74px;border:0;border-radius:0;border-top:1px solid #ffffff0e;color:var(--ink);background:transparent;line-height:1.1;font-weight:500}
+#calendar button:focus-visible{outline-offset:-2px}
+#calendar span{font-size:18px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%}
+#calendar small{display:block;width:100%;height:18px;font-size:13px;font-weight:600;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:var(--muted);line-height:18px}
+#calendar b{min-height:12px;font:700 11px/12px Arial;color:#83dbc8}
+#calendar .worked small,.key b{color:#93e0cc}
+#calendar .twice b,.key em{color:var(--amber);font:700 12px/12px Arial}
+#calendar .pending b,.key strong{color:#ffa8a1}
+#calendar .outside{color:#777886}
+#calendar .now span{box-shadow:inset 0 0 0 1px var(--teal);color:var(--teal)}
+#calendar [aria-pressed=true] span{color:#221731;background:#ceb2f2;font-weight:700}
+@media(hover:hover){#calendar button:hover{background:#ffffff08}}
+.key{font-size:13px;color:var(--muted);padding:8px 0 12px}
+.date{scroll-margin-top:10px}
+.date[open]>summary{border-radius:9px 9px 0 0}
+.ledger:not(.listing) .listTools,.ledger:not(.listing) .date:not(.chosen){display:none}
+.edit{padding:14px;border-radius:0 0 10px 10px}
+.edit .fields label,.segment{min-width:0}
+.mapping input,.segment select,#train,#scanMode{font-size:16px}
+.help{padding-block:10px}
+@media(max-width:960px){
+.columns{grid-template-columns:minmax(0,1fr);gap:12px}
+.inputs,.ledger{grid-area:auto}
+.return{display:block;width:100%}
+.summary{grid-template-columns:1fr;gap:12px;position:relative}
+.summary strong{font-size:31px}
+#breakdown{display:block;position:absolute;top:12px;right:14px;background:transparent;border:none;padding:0 4px;font-size:13px}
+.summary:not(.expanded) .numbers div:nth-child(n+4){display:none}
+.numbers{padding-top:10px}
+}
+@media(max-width:540px){
+header>.bar{height:auto;min-height:56px;padding:5px 0}
+.safe{display:none}
+.wrap{width:calc(100% - 24px)}
+header .inline-check{font-size:12px}
+.summary{padding:12px 14px;margin:10px 0;gap:8px}
+.summary p,.summary small{font-size:12px}
+.numbers{font-size:13px;gap:6px;padding-top:6px}
+.numbers b{font-size:16px}
+#alerts:not(:empty){font-size:12px;margin-bottom:10px}
+nav button{font-size:13px;gap:4px}
+nav svg{width:17px}
+.ledger{padding:8px}
+#calendarTitle{font-size:19px;margin-left:4px}
+.calendarTools{margin-bottom:3px;gap:2px}
+#weekdays{padding:6px 0 8px;font-size:13px}
+#calendar button{height:63px;padding:1px 0}
+#calendar span{height:32px;width:32px;font-size:16px}
+#calendar small{font-size:12px;height:17px;line-height:17px}
+.key{font-size:12px;padding:5px 3px}
+.edit{padding:10px}
+.edit .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+.edit .fields input,.edit .fields select{padding-inline:5px}
+.mapping button{font-size:20px}
+#preview{touch-action:pan-x pan-y pinch-zoom}
+}
+@media(max-width:370px){
+.wrap{width:calc(100% - 12px)}
+.ledger{padding:6px 3px}
+section{padding:12px 9px}
+nav svg{display:none}
+header h1{font-size:16px}
+header button.quiet{padding:4px}
+header .inline-check{font-size:11px}
+#calendarTitle{font-size:17px}
+.calendarTools>div{gap:0}
+.line{grid-template-columns:33px 30px minmax(0,1fr) 39px minmax(58px,.85fr)}
+.mapping input{padding-inline:1px}
+#breakdown{top:4px;right:6px;font-size:12px}
+.month-switcher{gap:4px}
+.month-switcher button{padding:6px 7px;font-size:13px}
+#gMonthBtn{font-size:14px}
+.mode-toggle button{font-size:12px}
+}
+@media print{
+:root{color-scheme:light;--panel:white;--ink:black;--muted:black;--teal:black;--amber:black}
+.calendarTools,#jumpMonth,#calendar,#weekdays,.key,#breakdown{display:none}
+.ledger:not(.listing) .listTools,.ledger:not(.listing) .date:not(.chosen),.summary:not(.expanded) .numbers div:nth-child(n+4){display:block!important}
+.summary strong{color:black}
+
+body{background:white;font-size:10pt}
+header,.inputs,.actions,#filter,.help,footer,.edit,.ledger>p{display:none}
+.wrap{width:100%}.columns{display:block}
+.summary,.numbers,.summary p,.numbers b,.summary small{background:var(--panel);color:black}
+section,.summary{padding:5px;box-shadow:none}
+.date>summary{min-height:30px;padding:2px}.date{break-inside:avoid}
+.date .double{color:black}
+.thumb{height:28px}
+body.no-thumbs .thumb{display:none}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#bfa6ef"/><path d="M9 15h22M14 8v6M26 8v6M15 24l4 4 7-8M10 11h20q2 0 2 2v17q0 2-2 2H10q-2 0-2-2V13q0-2 2-2" fill="none" stroke="#231934" stroke-width="2" stroke-linecap="round"/></svg><h1>班表試薪</h1></div>
+<div class="bar"><span class="safe">本機運算</span><label class="inline-check"><input id="hideThumbs" type="checkbox"> 列印不含小圖</label><button id="print" class="quiet">列印明細</button></div>
+</div></header>
+<main class="wrap">
+<div id="webviewWarn" class="danger" role="alert" hidden>偵測到 LINE／FB／IG 等內建瀏覽器，Google 會禁止登入。請點選右上或右下選單，改用 Safari（iPhone）或 Chrome（Android）開啟。</div>
+<section id="report" class="summary">
+<div><p id="monthTitle">本月稅前應發</p><strong id="total">—</strong><small id="status" role="status"></small></div>
+<div class="numbers"><div>出勤天數<b id="count"></b></div><div>實到合計<b id="minutes"></b></div><div>加班工時<b id="extra"></b></div><div>正常出勤<b id="normal"></b></div><div>底薪<b id="base"></b></div><div>加班費<b id="ot"></b></div><div>假日工資<b id="holiday"></b></div><div>法定試算<b id="statutory"></b></div><div>雙倍補差<b id="supplement"></b></div></div>
+<button id="breakdown" aria-expanded="false" aria-controls="report">薪資明細 ⌄</button>
+</section>
+<div id="alerts" role="status"></div>
+<div class="columns">
+<aside class="inputs">
+<nav aria-label="匯入與設定">
+<button data-open="roster"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m3 16 5-5 5 5 3-3 5 5"/><circle cx="15" cy="9" r="1"/></svg>班表照片</button>
+<button data-open="events"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg>Google 日曆</button>
+<button data-open="settings"><svg viewBox="0 0 24 24"><path d="M3 8h6m5 0h7M3 16h11m5 0h2"/><circle cx="11" cy="8" r="2.5"/><circle cx="16" cy="16" r="2.5"/></svg>計薪設定</button>
+</nav>
+<section id="settings" class="panel" hidden>
+<h2>計薪條件</h2>
+<label class="preset">班表預設<select id="preset"><option value="split">中晚連班　17、12、A</option><option value="classic">一般班表　早、晚、短、夜</option></select></label>
+<p id="presetHint">17　17:15–23:00　／　12　12:00–17:30<br>A　14:45–17:30　／　休息照薪，＊、X 為畫休。</p>
+<div class="fields"><label>薪資月份<input id="month" type="month" min="1900-01" max="2199-12"></label><label>每小時工資（元）<input id="rate" type="number" min=".01" step=".01" inputmode="decimal" value="210"></label></div>
+<div class="fields"><label>約定週起始日<select id="week"></select></label><label id="preLabel"><span></span><input id="prior" type="number" min="0" placeholder="未知留空" inputmode="numeric"></label><label id="tailLabel"><span></span><input id="next" type="number" min="0" placeholder="未知留空" inputmode="numeric"></label></div>
+<p>跨月請填同週已占用的正常分鐘，不含加班。週起日預設一，請按契約調整。時薪含應計入的經常性給付。</p>
+<label><input id="provisional" type="checkbox" checked> 未指定日別暫按平日試算</label>
+<p>請另核實國假、調移、休息日及例假。取消勾選可排除未指定日別。</p>
+</section>
+<section id="roster" class="panel">
+<h2>匯入班表</h2>
+<label class="preset">班表上的姓名<input type="text" id="person" autocomplete="off" maxlength="12" placeholder="輸入完整姓名，選圖後自動尋找"></label>
+<div class="actions remember"><button id="remember" class="quiet">在這台裝置記住姓名</button><button id="forget">清除姓名</button></div>
+<p id="memory" role="status"></p>
+<p>自動比對整張圖中所有同名列和日期。只比對輸入的姓名，不儲存圖片或其他人的姓名。留空可手動框選。</p>
+<div class="drop" id="drop">
+<svg viewBox="0 0 52 44" aria-hidden="true"><rect x="3" y="4" width="46" height="36" rx="6"/><path d="m5 32 12-12 9 9 6-6 15 13"/><circle cx="36" cy="14" r="3"/></svg>
+<b>從相簿選取或拖入 JPG、PNG</b><p>圖片只在此頁辨識，關閉後清除</p>
+<div class="actions"><button class="primary" id="choose">選擇照片</button><button id="demo">試用範例</button></div>
+<input id="file" type="file" accept="image/jpeg,image/png" hidden>
+</div>
+<p id="imageError" class="danger" role="alert"></p>
+<div id="autoPanel" hidden>
+<progress id="progress" max="100" value="0" aria-label="辨識進度"></progress>
+<p id="autoResult" role="status" aria-live="polite"></p>
+<div id="candidates"></div>
+<div class="actions"><button id="acceptRows" class="primary" hidden>套用已勾選的列</button><button id="findRows">重新比對姓名</button><button id="manual">手動框選</button></div>
+</div>
+<div id="imageZone" hidden>
+<div class="between"><b id="filename"></b><button class="quiet" id="clear">移除原圖</button></div>
+<div id="manualTools">
+<p>點選本人一列的左上、右下角，排除姓名與日期。按辨識後，再框下一區的本人列。若框多人，請填總列數及自己的列次。</p>
+<div class="actions"><button id="pick">重框</button><button id="full">全圖</button><button id="exampleArea">範例框線</button><button id="zoom">放大</button></div>
+<div id="regions"></div>
+<div id="viewport"><canvas id="preview"></canvas></div>
+<p id="hint"></p>
+<div class="fields"><label>共幾列<input id="rows" type="number" value="1" min="1" max="200"></label><label>我的列（由上）<input id="row" type="number" value="1" min="1"></label><label>首格是幾日<input id="from" type="number" value="1" min="1"></label><label>共有幾天<input id="cols" type="number" min="1"></label></div>
+<details><summary>微調範圍（原圖像素）</summary><div class="fields"><label>左<input id="x" type="number"></label><label>上<input id="y" type="number"></label><label>寬<input id="w" type="number"></label><label>高<input id="h" type="number"></label></div></details>
+<p>核對下列日期與切格。若字型不同，選圖例後點一格來學習其圖樣，可重複取樣不同班別。</p>
+<label>取樣班別<select id="train"></select></label>
+<div id="tiles"></div><p id="learned"></p>
+<label>匯入方式<select id="scanMode"><option value="merge">合併班段，同日保留各列</option><option value="replace">覆蓋選定日期的班段</option><option value="header">只讀日期列底色，不匯入文字</option></select></label>
+<p>橘黃底整日雙倍；藍底與亮黃底僅忽略顏色，格內班次照常讀取並計薪（不影響倍率）。若只有日期列有底色，請另框該列並選「只讀日期列底色」。</p>
+<button id="scan" class="primary wide">辨識並填入指定日期</button>
+<button id="reuse" class="wide" hidden>相同欄位再選一列</button>
+<button id="clearHeader" class="quiet wide" hidden>清除日期列底色</button>
+<p id="feedback" role="status"></p>
+</div>
+</div>
+</section>
+<section id="legendSection" class="panel" hidden>
+<div class="between"><h2>班別圖例</h2><button id="add" class="quiet">＋ 新增</button></div>
+<p>自訂 1–3 字代號。<span id="legendHint"></span>跨夜請直接填隔天下班時間。</p>
+<div class="mapping labels"><span>代號</span><span>上班</span><span>下班</span><span>休息</span><span>休假</span><span></span></div>
+<div id="legend"></div><p id="legendError" class="danger" role="alert"></p>
+<p>已填日期會保留舊值。合併模式重掃同一區只重試待確認格；更新取樣後重掃同區會更新未手動修改的格子（保留其他列）。修改圖例後，可在明細中重選班別，或覆蓋後再合併其他區。</p>
+</section>
+<section id="events" class="panel" hidden>
+<h2>Google 日曆</h2>
+<p id="googleUnavailable" class="notice" hidden>Google 登入需要 HTTPS 網址（例如手機 HTTPS 通道）或本機 localhost。此處為非加密連線，請改用 HTTPS 連結開啟，或使用「班表照片」與出勤月曆手動填班。</p>
+<div id="googleFlow">
+<div id="clientCard" class="client-card" hidden>
+<p class="card-title">首次使用：貼上 Google Web OAuth 用戶端 ID</p>
+<p class="tiny-hint">把以下網址加入 Google Cloud「已授權的 JavaScript 來源」，貼上一次用戶端 ID 就會記在此瀏覽器（不需密鑰）。</p>
+<div class="origin-row"><code id="originText"></code><button id="copyOrigin" type="button" class="quiet">一鍵複製</button></div>
+<p id="copyOriginMsg" class="tiny-hint" role="status"></p>
+<label>網頁版 OAuth 用戶端 ID<input id="clientId" type="text" maxlength="180" autocomplete="off" spellcheck="false" placeholder="1234567890-xxxx.apps.googleusercontent.com"></label>
+<p id="clientIdError" class="danger" role="alert"></p>
+<div class="actions"><button id="saveClientId" type="button" class="primary">儲存設定</button><button id="clearClientId" type="button" hidden>清除</button><button id="closeClientCard" type="button" class="quiet" hidden>收起</button></div>
+</div>
+<div id="googleLoggedOut">
+<button id="googleLogin" type="button" class="primary wide google-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10h18m-11 5 2.5 2.5L16.5 13"/></svg><span id="googleLoginLabel">登入 Google 日曆</span></button>
+<div id="clientSavedBar" class="between subtle-row" hidden><span>僅唯讀讀取日曆，不寫入任何活動</span><button id="editClientId" type="button" class="quiet">更改用戶端 ID</button></div>
+</div>
+<div id="googleLoggedIn" class="conn-card" hidden>
+<div class="conn-head"><span id="googleConnStatus" class="conn-badge">已連線 Google 日曆</span></div>
+<div class="actions"><button id="googleRefresh" type="button" class="quiet">重抓本月</button><button id="googleSwitch" type="button">切換帳號</button><button id="googleLogout" type="button" class="quiet">登出</button><button id="editClientIdLoggedIn" type="button" class="quiet">用戶端 ID</button></div>
+</div>
+<div id="googleMonthBox" class="month-box">
+<div class="month-switcher">
+<button id="gPrevMonth" type="button" aria-label="上個月">◀ 上個月</button>
+<button id="gMonthBtn" type="button" aria-expanded="false" aria-controls="gMonthJump"><span id="gMonthLabel"></span><span aria-hidden="true"> ▾</span></button>
+<button id="gNextMonth" type="button" aria-label="下個月">下個月 ▶</button>
+</div>
+<div id="gMonthJump" class="month-jump" hidden><select id="gJumpYear" aria-label="選擇年份"></select><select id="gJumpMonth" aria-label="選擇月份"></select></div>
+<input type="month" id="eventMonth" min="1900-01" max="2199-12" hidden>
+</div>
+<div id="calendarPicker" class="cal-picker" hidden>
+<div class="between"><strong>要計算薪資的日曆</strong><small id="calSelectedCount"></small></div>
+<div id="calendarList" class="cal-list"></div>
+</div>
+<div id="matchModeBox" class="match-box">
+<div class="mode-toggle" role="group" aria-label="上班活動辨識方式">
+<button id="modeAll" type="button" aria-pressed="false">全部活動都算上班</button>
+<button id="modeKeywords" type="button" aria-pressed="true">只算上班關鍵字</button>
+</div>
+<p id="matchHint" class="tiny-hint"></p>
+<div id="keywordsWrap"><label>上班關鍵字（逗號分隔）<input id="keywords" value="班、上班、打工、值班、17、12、A、shift、work" maxlength="180" autocomplete="off"></label></div>
+</div>
+<div id="eventStatus" role="status" aria-live="polite"></div>
+<div id="eventPreview" hidden>
+<p id="eventStats"></p>
+<p>以下為全天或需確認時段的活動，選擇班別後按「套用勾選班次」（明確時段已自動計入月曆）。</p>
+<div id="eventRows"></div>
+<div class="actions"><button id="applyEvents" type="button" class="primary">套用勾選班次</button><button id="dismiss" type="button">略過待確認</button></div>
+</div>
+</div>
+</section>
+<button class="return" hidden id="goCalendar">回到出勤月曆 ↓</button>
+</aside>
+<section class="ledger" id="attendance" aria-label="出勤月曆">
+<div class="between calendarTools">
+<button id="calendarTitle" aria-expanded="false" aria-controls="jumpMonth"><span id="calendarMonth"></span><span aria-hidden="true">⌄</span></button>
+<div><button id="today">今天</button><button id="prevMonth" aria-label="上個月">‹</button><button id="nextMonth" aria-label="下個月">›</button></div>
+</div>
+<div id="jumpMonth" hidden><select id="jumpYear" aria-label="年份"></select><select id="jumpNumber" aria-label="月份"></select><button id="jumpApply">前往</button></div>
+<div id="weekdays" aria-hidden="true"></div><div id="calendar"></div>
+<div class="between key"><span><b>●</b> 出勤　<em>×2</em> 雙倍　<strong>?</strong> 待確認</span><button id="showList" class="quiet">逐日清單</button></div>
+<div class="listTools"><div class="between"><h2>逐日核對</h2><select id="filter" aria-label="篩選日期"><option value="all">全部日期</option><option value="todo">待確認</option><option value="review">待核對</option><option value="worked">已計出勤</option></select></div>
+<p>畫休僅略過該格，同日其他班段照計。請先標記休息日、例假、國假與調移，再批次指定其他平日。</p>
+<div class="actions"><button id="bulk">未指定日別設為平日</button><button id="noShift">空白日期設為休假</button></div>
+<p id="listMsg" role="status"></p>
+<div class="line labels"><span>日期</span><span>原圖</span><span>班別 · 日別</span><span>實到</span><span>應發（元）</span></div></div>
+<div id="days"></div>
+<p id="assumption"></p>
+</section>
+</div>
+<section class="help"><details><summary>本機資料與離線使用</summary>
+<p>這個分頁會保留各月明細。重新整理或關閉將清除班表、活動和計算結果，請先列印。只有手動記住的姓名與 Google 用戶端 ID／日曆篩選偏好會存於此瀏覽器；Google 登入權杖僅暫存於記憶體。</p>
+<p id="offlineState"></p></details>
+<details><summary>計算方式、適用範圍與官方來源</summary>
+<p>臺灣一般工時、單一時薪，支援同日多班。2026 年最低時薪 196 元。僅供核對，不含請假、津貼另計、勞健保或稅款。日別、國假調移及出勤同意請按實際約定確認。變形工時、補休、災害等請另核。關閉或重整將清空資料，請先列印。</p>
+<p>同日起班先合併重疊時段，不計空檔，按整日淨分鐘算加班。中晚連班休息照薪，畫休不指定法定日別。一般班表才扣無薪休息，重疊期間的同一次休息只填一次。橘黃底是自訂待遇，與法定日別分開。以整日實到分鐘 × 時薪 × 2 ÷ 60 為下限，只補足高於當日法定試算的差額，未出勤不補差。</p>
+<p>依淨分鐘除以 60 乘時薪，先合計再顯示至小數 2 位。底薪只含平日正常工時。每日 8 小時、每週 40 小時，超出不重算，平日延長前 2 小時 × 4/3，之後 × 5/3。休息日全數列加班，前 2 小時 × 4/3、再 6 小時 × 5/3、再 4 小時 × 8/3。例假與休息日未出勤不另加。</p>
+<p>國假未出勤照給原正常排班，無班填 0。出勤前 8 小時雙薪全列假日工資，已含原薪；實到與原班不同暫取較長，須核約定。超過 8 小時列平日級距加班。正常出勤含國假實到前 8 小時，週額度保留原正常排班。調出日按平日，調入日按國假。</p>
+<p>原圖辨識為等寬格樣比對，數值是圖樣相似度，非正確機率。低於 83% 或領先不足 9 個百分點的符號留待確認。跨夜暫歸起班日。每日超過 12 小時部分未列入法定試算，仍列實到及雙倍下限。例假出勤及資料未齊列整日暫不列入，跨月工時缺漏暫按 0。一般月延長上限 46 小時，例外程序與每 3 個月上限另核。跨月連勤、輪班間隔及休息時點須自行查核。</p>
+<p>勞動部資料（點擊才連網）　<a href="https://calcr2.mol.gov.tw/Daily" target="_blank" rel="noreferrer">時薪試算</a>　<a href="https://www.mol.gov.tw/1607/28162/28166/28180/81521/81533/post" target="_blank" rel="noreferrer">國假工資</a>　<a href="https://www.mol.gov.tw/1607/28690/2282/2284/2290/7154/" target="_blank" rel="noreferrer">休假與調移</a>　<a href="https://www.mol.gov.tw/1607/28162/28166/28180/81521/81529/" target="_blank" rel="noreferrer">休息日及例假</a>　<a href="https://www.mol.gov.tw/1607/28162/28166/28180/99861/28188/29022/post" target="_blank" rel="noreferrer">時薪制權益</a></p>
+</details>
+</section>
+<footer>班表試薪　／　本機運算　·　2026.12　<a href="#report">回到本月合計 ↑</a></footer>
+</main>
+<script>'use strict';
+const portableCodes={"12":[["AAADmTAAAAAAAozIIAAjMzbcQAAAASM2z/xiAIu6rOxAAAACiqz//8cgrd3v+0AAAAS/7d3e/FFXad/7QAAABM6WZmjetwAEv/tAAAAEzEAABM/7AAO/+0AAAATLMAADv/wABL/7QAAABMxAAAS/+wAEv/tAAAAEzqUgBL/7AAS/+0AAAAS/6jAEv/sABL/7QAAAAnqoIAO//AAEv/tAAAABIzIQBL/7AAS/+0AAAAAAAAE338gABL/7QAAAAAAAA539YgAEv/tAAAAAAAAm39kwAAS/+0AAAAAAAoz9cxAABL/7QAAAAAAmz+kwAAAEv/tAAAAAAnv+hBAAAAS/+0AAAAAEv+owABEABL/7QAAAAAPOlRACdwAEv/tAAAAABcxAAAS7AAS/+0AAAAJZ6zAABMwABL/7QAAAA6/8QAAEzAADv/swAAAEz/2GZmjcAAS/+0AAAAS//93d3vsBSN/9hBAABM///////AOd///ZMAAEz//////8A5y7u8kwAAOLu7u7u7g=",1.077],["AAW8kgAAAAAFvMzLUAAjOf/DAAAAATn+zO+TEIu9/8MAAAADnvlVn+kwrd7/wwAAAAXfxABc/nFXe//DAAAAButRACa/xwAY/8MAAAAG2SAAAY/8AAf/wwAAAAXccgAAf/0AB//DAAAABe/VAAGP+wAH/8MAAAAF7+YAJr63AAf/wwAAAAXf1QBc/mEAB//DAAAAA5qTAF7+UAAH/8MAAAABIyEAXv5QAAf/wwAAAAAAABOO6kAAB//DAAAAAAAAKe+jEAAH/8MAAAAAAAJt/GAAAAf/wwAAAAAAF8/FIAAAB//DAAAAAAFL/YEAAAAH/8MAAAAABa7oMAAAAAf/wwAAAAAH77MAABEAB//DAAAAAAjqUQAAZwAH/8MAAAAAGdYAAAKsAAf/wwAAAAJ81QAAONwAB//DAAAABc/mAAF+/AAH/8MAAAAF7+lmZr/8AAj/wwAAAAXv/t3d7/wCWv/XVTAABe//////yAS+//3cYAAF7/////5yBKy7u8tgAASsu7u7ykA=",1.231],["AAAYkwAAAAAFvMzLYAA0Q1zDAAAAAUr9zN+kM5zLzsMAAAAEruhEjuvJnM7/wwAAAAXupABK7/w0Sv/DAAAABtoxABSv/AAH/8MAAAAG2jEAAH/8AAf/wwAAAAXepAAAf/wAB//DAAAABe/lAAB//AAH/8MAAAAF7+UAAH/8AAf/wwAAAASspAAUn/wAB//DAAAAATQxAErv/AAH/8MAAAAAAAAAXv/ZAAf/wwAAAAAAAABe/oMAB//DAAAAAAAAA47qQAAH/8MAAAAAAAAp36QQAAf/wwAAAAAAAm38UAAAB//DAAAAAAAX38UQAAAH/8MAAAAAAVv9cQAAAAf/wwAAAAAGv9YgAAAAB//DAAAAAAj/wwAAIwAH/8MAAAAAB//DAAGJAAf/wwAAAAFK7ZIAAawAB//DAAAABK7oIAABrAAH/8MAAAAF7+czRDXMAAf/wwAAAAXv/Lu7vOwBSv/WRCAABe///////AS+//zLYAAF7//////8BLy7vMtgAASsu7u7u8k=",1.143],["AAfMYAAAAAABnMyiAABEW/+QAAAAACbf/+dEIK3e/4AAAAAAbf///dxQ3///gAAAABW/uZmu/2DP//+AAAAATP1RIUz+YHv//4AAAABexyAALP+lF+//gAAAAF2SAAAs//sG7/+AAAAAXcYgACz//Qbv/4AAAABN/UAALP/7Bu//gAAAAF7+QAAr/6UG7/+AAAAATOswAUz+YAbv/4AAAAAUVBAFvv9gBu//gAAAAAAAAAj/7FAG7/+AAAAAAAAACP+0EAbv/4AAAAAAAAFK/HAABu//gAAAAAAABL/WEAAG7/+AAAAAAAE5/YIAAAbv/4AAAAAAAq7oIAAABu//gAAAAAACzpMAAAAG7/+AAAAAAALLIAAAAAbv/4AAAAAAOOoQADeGBu//gAAAAAGO+RAAXfwG7/+AAAAAKN6UAABe/Qbv/4AAAABN/VEiIX77Bu//gAAAAF7+uZqZzqQo//+jEAAATf/////+YJ3//+pAAABe//////9grMzMy0AAADrMzMzMy1A=",1.133],["AAA6cAAAAAAAAAAAAAACVY6QAAAAADVmZmVVIAbe74AAAAABfd3d3e1gbP//gAAAACfOqIie/7a+7v+AAAAATf1AACv//FVr/4AAAABe/UAABJ78ABn/gAAAAE39QAAAXvwAGf+AAAAATf1AAABe/AAa/4AAAABe/oMAAF78ABr/gAAAAE3/6RAAbvwAGv+AAAAAJ8+lEBav/QAa/4AAAAABjEAAK//7ABr/gAAAAAA0EAAs/6QAGv+AAAAAAAAAAV38UAAa/4AAAAAAAAAG37QQABr/gAAAAAAAAVz8YAAAGv+AAAAAAAAFz9QAAAAa/4AAAAAAAVv8YQAAABr/gAAAAAACv/cAAAAAGv+AAAAAAAK/9wAAAAAa/4AAAAAAFc/FAAAjABr/gAAAAABs+0EAAYoAGv+AAAAAFb+2AAAArQAa/4AAAABM/VEAAAGsAAn/gAAAAF7+l3h3eNwRKv+SEQAATf///////Iu+/9q4EABe///////9rczMzNkgADvMzMzMzMo=",1.063],["AAB9xQAAAAAEzMzMogBWZr/2AAAAAEr////oMM/u//YAAAACr+7u7v+B3///9gAAADnsZVVa/9isz//2AAAAX/kAAAb//SJd//YAAABe+QAAB//9AC3/9gAAAF78YgAH//0APf/2AAAAXv/UAAf//QA9//YAAABf/+QAB//9AD3/9gAAAEvv5AAG//0APf/2AAAAA7/kAAf//AA9//YAAAAAWHIBW//GAD3/9gAAAAAAAAK//nAAPf/2AAAAAAAAAc/nIAA9//YAAAAAAAAW3pIAAD3/9gAAAAAAAG35EAAAPf/2AAAAAAAFvpMAAAA9//YAAAAAADz9MAAAAD3/9gAAAAAEvv4wAAAAPf/2AAAAAAX/6SAAAAA9//YAAAAABv+RAAAAAD3/9gAAAAFs+TAAF5cAPf/2AAAAAb+zAAAs/QA9//YAAAABuzAAACz9AD3/9gAAACbcVWVVff0QPf/3AAAAXf/u7u7v/Yq///xxAABf///////9rczMzZEAAEzMzMzMzNo=",1.118],["AAK9gAAAAAAATM2AAAAAKO+gAAAAAWev/9dyACF//6AAAAAC3+3d7/cQrN//oAAAAALftEOP/XCKz/+gAAAAJ+xQADrvoBBv/6AAAABe9gAAA9+gAF//oAAAAG/1AAAC36AAX/+gAAAAX/kwAALfoABf/6AAAABf/5AAA9+gAF//oAAAAG//oAA676AAX/+gAAAAS7xwAF//oABf/6AAAAASIhAAb/+QAF//oAAAAAAAAAW/+kAAX/+gAAAAAAAAK//UAABf/6AAAAAAAAK+/UEAAF//oAAAAAAAAt/XEAAAX/+gAAAAAAAE34AAAABf/6AAAAAAAEz4IAAAAF//oAAAAAADr/UAAAAAX/+gAAAAAAn/5QABEQBf/6AAAAAACv5hAAe5AF//oAAAAAFM6RAACvkAX/+gAAAAAs+hAAAKoQBf/6AAAAAC35AAAAqgAF//kAAAABXftERES6AAb/+gAAAAXf/t3d3foHm//9mTAABv//////+gvczMzcUAAFzMzMzMzYA=",1.167],["AAAs1AAAAAAAB93CAAAAWa/1AAAAAAec//qVAES///UAAAABXv27v/swzu7/9QAAAATu9wEc/6BESP/1AAAATOZCAAO/sAAF//UAAABv4QAAAJ/WAAX/9QAAAG/kAAAAr/0ABf/1AAAAb/1AAACv/QAF//UAAABv/7QAAJ/+AAX/9QAAAEz/+AADv+oABf/1AAAABO73ABv/sQAF//UAAAABREIADP+wAAX/9QAAAAAAAAFt/WAABf/1AAAAAAAABO/nAAAF//UAAAAAAABN/3EAAAX/9QAAAAAABL/4IAAABf/1AAAAAAAI//MAAAAF//UAAAAAAAj/4wAAAAX/9QAAAAAAff5RAAAABf/1AAAAABbf1wAAAAAF//UAAAAAHf6AAAEiAAX/9QAAAAAd+BAABtsABf/1AAAAAp6SAAAH/gAF//UAAAAD/0AAAAb+AAX/9QAAAAT/UBERB/0ABf/1AAAATP/Lu7u9xGdq//p1AABv//////+wvd3d3dkAAF3d3d3d3ZA=",1.15]],"17":[["AAW8kgAAAASsu7u7u8kjOf/DAAAABe///////Iu9/8MAAAAF7//////9rd7/wwAAAAXf3d3d7+pXe//DAAAABdtmZma+pQAY/8MAAAAG2BAAEp1gAAf/wwAAAAboAAAnzlAAB//DAAAABdgAAF39UAAH/8MAAAADdAAAXtgwAAf/wwAAAAERAABtkgAAB//DAAAAAAAAFJ6AAAAH/8MAAAAAAAA67oAAAAf/wwAAAAAAADz/gAAAB//DAAAAAAAAPP+AAAAH/8MAAAAAAAA8/GAAAAf/wwAAAAAAADzFIAAAB//DAAAAAAAAPKEAAAAH/8MAAAAAAAA8oQAAAAf/wwAAAAAAAVyhAAAAB//DAAAAAAAVrqEAAAAH/8MAAAAAABn/oQAAAAf/wwAAAAAAKv+hAAAAB//DAAAAAAAa/6EAAAAH/8MAAAAAABr/oQAAAAj/wwAAAAAAGv+hAAACWv/XVTAAAAAa/6EAAAS+//3cYAAAABr/oQAABKy7u8tgAAAAF7txAAA=",1.231],["AAAqcAAAADrLu7u7u8k0Q26QAAAATv///////ZzLz5AAAABO///////9nM7/gAAAAE3ru7vO/9k0W/+AAAAAXaQ0Q1z/gwAZ/4AAAABdgAAALPtAABn/gAAAAF2AAAAstBAAGv+AAAAASmAAAm2hAAAa/4AAAAATIAAGz6EAABr/gAAAAAAAAAn9cQAAGv+AAAAAAAAACdcgAAAa/4AAAAAAAAAJ0wAAABr/gAAAAAAAAAnTAAAAGv+AAAAAAAABS9QAAAAa/4AAAAAAAAS+0wAAABr/gAAAAAAABe/TAAAAGv+AAAAAAAAF79MAAAAa/4AAAAAAAAXv0wAAABr/gAAAAAAABe/TAAAAGv+AAAAAAAAF79MAAAAa/4AAAAAAAAXv0wAAABr/gAAAAAAABe/TAAAAGv+AAAAAAAAF79MAAAAZ/4AAAAAAAAXv0wAAABn/gAAAAAAABe/TAAABS/+kQxAAAAAF7qMAAAW+/+zJIAAAAAXpMQAABby7zMkgAAAABKUAAAA=",1.214],["AAfMYAAAADrMzMzMzMlEW/+QAAAAXv///////K3e/4AAAABN///////83///gAAAAE3/uaqZv/zP//+AAAAATf1RIiJ+/Hv//4AAAABdxyAABK/HF+//gAAAAF2BAAAr/mEG7/+AAAAAXoAAACzXIAbv/4AAAABMcAAATKEABu//gAAAACUwAAWuoQAG7/+AAAAAAAAACP+hAAbv/4AAAAAAAAAJ/6EABu//gAAAAAAAAAj9gQAG7/+AAAAAAAAACdcgAAbv/4AAAAAAAAFL0wAABu//gAAAAAAABL/TAAAG7/+AAAAAAAAF79MAAAbv/4AAAAAAAAXv0wAABu//gAAAAAAABe/TAAAG7/+AAAAAAAAF79MAAAbv/4AAAAAAAAXv0wAABu//gAAAAAAABe/TAAAG7/+AAAAAAAAF79MAAAbv/4AAAAAAAAXv0wAABu//gAAAAAAABe/TAAAo//+jEAAAAAAF79MAAJ3//+pAAAAAAAXv0wAArMzMy0AAAAAABLyjAAA=",1.133],["AAA6cAAAAAAAAAAAAAACVY6QAAAAJVVVVVVVVAbe74AAAABM7u7u7u7rbP//gAAAAF7///////2+7v+AAAAATf/t7u3v/FVr/4AAAABN/oVVVY79ABn/gAAAAF3qMAACjuoAGf+AAAAAXaMAACnuggAa/4AAAAA5UAAAPP9gABr/gAAAAAEQAAAs/mAAGv+AAAAAAAAAACzYMAAa/4AAAAAAAAAATKEAABr/gAAAAAAAAAW+oQAAGv+AAAAAAAAACf+hAAAa/4AAAAAAAAAI/6EAABr/gAAAAAAAAAjrYQAAGv+AAAAAAAAAGdUAAAAa/4AAAAAAAAJ80wAAABr/gAAAAAAABd/TAAAAGv+AAAAAAAAF79MAAAAa/4AAAAAAAAXv0wAAABr/gAAAAAAABe/TAAAAGv+AAAAAAAAF79MAAAAa/4AAAAAAAAXv0wAAAAn/gAAAAAAABe/TAAARKv+SEQAAAAAF79MAAIu+/9q4EAAAAAXv0wAArczMzNkgAAAABL2jAAA=",1.063],["AAB9xQAAAEzMzMzMzNpWZr/2AAAAX////////c/u//YAAABe///////93///9gAAAF7///////2sz//2AAAAXv7MzMvO/SJd//YAAABe+jIiIk39AC3/9gAAAF/6AAACftcAPf/2AAAAXekAAAbucAA9//YAAAAlUwAAB+cgAD3/9gAAAAAAAAA50wAAPf/2AAAAAAAAAa/TAAA9//YAAAAAAAABz9MAAD3/9gAAAAAAAAPPwwAAPf/2AAAAAAAAS+tBAAA9//YAAAAAAABv+AAAAD3/9gAAAAAAAG/4AAAAPf/2AAAAAAAAb/gAAAA9//YAAAAAAABv+AAAAD3/9gAAAAAAAG/4AAAAPf/2AAAAAAAAb/gAAAA9//YAAAAAAABv+AAAAD3/9gAAAAAAFr/4AAAAPf/2AAAAAAAb//gAAAA9//YAAAAAABv/+AAAAD3/9gAAAAAAG//4AAAQPf/3AAAAAAAb//gAAIq///xxAAAAABz/+QAArczMzZEAAAAAGdzHAAA=",1.118],["AAK9gAAAAAAAAAAAAAAAKO+gAAAAN3d3d3d3diF//6AAAABf///////9rN//oAAAAG////////2Kz/+gAAAAX/uZmZrv2BBv/6AAAABf9gERA9+hAF//oAAAAF/1AAAB36AAX/+gAAAAb/YAABbtYABf/6AAAABe5QAAXvYAAF//oAAAACZiAABf9QAAX/+gAAAAAAAAAo/EAABf/6AAAAAAAAAI/UAAAF//oAAAAAAAAAr9IAAAX/+gAAAAAAAACf0gAABf/6AAAAAAAAAJ/SAAAF//oAAAAAAAAWzXEAAAX/+gAAAAAAAC36AAAABf/6AAAAAAAALfkAAAAF//oAAAAAAAAt+gAAAAX/+gAAAAAAAC36AAAABf/6AAAAAAAALfoAAAAF//oAAAAAAAAt+gAAAAX/+gAAAAAAAC36AAAABf/6AAAAAAAALfoAAAAF//kAAAAAAAAt+gAAAAb/+gAAAAAAAC36AAAHm//9mTAAAAAALfoAAAvczMzcUAAAAAAr2AAAA=",1.167],["AAA81AAAAAPd3d3d3dwAWr/1AAAAA////////la///UAAAAo///////9vd7/9QAAAG/93d3d7/0iJ//1AAAAb+QiIiKv/QAF//UAAABv4gAAAJ/VAAX/9QAAAG/iAAAEzXAABf/1AAAAXcIAABz4AAAF//UAAAASIAAAHPgAAAX/9QAAAAAAAAKe+QAABf/1AAAAAAAAA+/FAAAF//UAAAAAAAAC72AAAAX/9QAAAAAAAAPvUAAABf/1AAAAAAAAOv9gAAAF//UAAAAAAABf+zAAAAX/9QAAAAAAAF/jAAAABf/1AAAAAAAAX+MAAAAF//UAAAAAAABf4wAAAAX/9QAAAAAAA5/jAAAABf/1AAAAAAAI/+MAAAAF//UAAAAAAAj/4wAAAAX/9QAAAAAACP/jAAAABf/1AAAAAAAI/+MAAAAF//UAAAAAAAj/4wAAAAb/9QAAAAAACP/jAACarP/8pwAAAAAI//MAAJqqmqqnAAAAAAXPkgAAAAAAAAAAAAAAAFsQAAA=",1.095]],"A":[["AAAAAAABWqUQAAAAAAAAAAAAAUau6mQQAAAAAAAAAAADnv//6TAAAAAAAAAAAAOv///6MAAAAAAAAAAAA67//+owAAAAAAAAAAADrv//6jAAAAAAAAAAAAOe///qMAAAAAAAAAAAFK7//+owAAAAAAAAABSL3///6TAAAAAAAAAAF9/////rYxAAAAAAAAAX3//////rYQAAAAAAABfeub7///1xAAAAAAAAF9xiW+///XEAAAAAAAAX3GETe+/9cQAAAAAAABfcYAAp7/1hAAAAAAAAJ9xhADnv/XIAAAAAACWL7rmIrP/+uFIAAAAASu//7d3e///+pAAAAABK//2FNGv///+kAAAAAEruuDAAFqzv/6QAAAAAS9pBAAAAJs//pAAAAABK2SAAAAAFz/+kAAAAEmvZMAAAABXP/6QAAAFa3+ggAAAAFc//pAAAAX3/6CAAAAAFz//IUgACjf/pMAAAABbP///HIHrf//23MAAlnO////2nnNzMzcpRACe9zMzMzck=",0.647],["AAAAAAAAACi4MAAAAAAAAAAAAAAlnepAAAAAAAAAAAAAE3z/6jAAAAAAAAAAAAN73//pMAAAAAAAAAAAA6///+kwAAAAAAAAAAADrv//6kEAAAAAAAAAAAOu///+yUEAAAAAAAAAA67////9cQAAAAAAAAADrv////1xAAAAAAAAAAOe/////XEAAAAAAAABNr7szf/9cQAAAAAAABa+/pRJ7/1xAAAAAAAAF9/+kijv/GEAAAAAAAAX3+xyOe/9hBAAAAAAABfdgxA57//sgwAAAAAAF92nZ4zv//+kAAAAAAE43////////6QAAAAAOL3v////////pAAAAABK//66mZmb7/+kAAAAAErv61EAABbP/6QAAAAASutjEAAABc//pAAAAABK2SAAAAAVz//HQgAAAVvZMAAAABXP///HIAFIvukgAAAAFc///9cgAX3/6CAAAAAVz///1xACff/oMAAAABbP///XIGnP//2nMAAli+////yWnNzMzdpRACfN3MzMzck=",0.611],["AAAAAAAASt21AAAAAAAAAAAAADe+/9YAAAAAAAAAAAAAbf//1QAAAAAAAAAAAABd///VAAAAAAAAAAAAAF3//9UAAAAAAAAAAAAAXP//xQAAAAAAAAAAABJ9///XIQAAAAAAAAABa+////62EAAAAAAAAAF+/////+cQAAAAAAAAAX3/////1xAAAAAAAAABff7v///XEAAAAAAAAAB9tn3//9cQAAAAAAABNr6SJq3/1gAAAAAAAAGO/6IAO//oMQAAAAAAAY7/ogA7//7HEAAAAAABjv+SADr//+gQAAAAAAGO/7ZEfP//6BAAAAAAAY7+7d3v///oEAAAAAABjbVERHz//+gQAAAAATfOgQAAFq3/63MQAAACn/6CAAAAKv//+SAAAAKf/oIAAAAp///5IAAAAp//kgAAACr///kgAAACnuthAAAAKv//+SAAAAOtggAAAAAq///5MAACe+5wAAAAACn///63IFnf/7cxAAAVjP////2Vnd3d3HEAADnd3d3d3dk=",0.65]],"*":[["AAAAAAA3vMtzAAAAAAAAAAAAAEnv/pQAAAAAAAAAAAAASe/+lAAAAAAAI0QyEABJ7/6UAAAjMQCLzKYgAEnv/pQAAmqUEL//2DAASe/+kwE2rtlSr//YIABJ7/6TFJzv/siv/+pjEDnu24VZ3//9yL///slBOdx0ac3//9hSi8vO/ZVr63WM///shBAjM1nf7M7+zN7//ZUhAAAAFZzv////7Ly5UQAAAAABNq7///62Q0MgAAAAAAACjf///pMAAAAAAAAAAAKN///+kwAAAAAAABNDRq7///62Q0MgAAABSby87////+y8uVEAACSN///czv7M3v/9lSEAi97//ZVr63WM///shBC///7JQTncdGnN///YUq//6mMQOe7bhVnf//3Ivv2mIAA57/6TFJzv/si+tzEAADnv/pMBNq7ZUopzAAEje+/+lAACapQQMyEAAmre//6UAAAjMQAAAAACat7+23MAAAAAAAAAAAEke+yEIQAAAAAAAAAAAAA3qEAAAAAAAAA=",0.714],["AAAAAAA3vMtzAAAAAAAAAAAAAErv/qQAAAAAAAAAAAAASe/+lAAAAAAAAAAAAABJ7/6UAAAAAAAAAAAAAEnv/pQAAAAAAFZ3YxAASe/+lAABNndlrf/IMABJ7/6UAAOM/9q///yWITnv/pMSac//+53///xzSe/+lDfP///ZR63//sqs///KrP//2nQBWt7////////+3d2lEAATau////////t1VUIAAAAVrMze///ttiAAAAAAAAEzNGvv/rYxAAAAAAAAATM0a+/+tjEAAAAAAAAVrMze///ttiAAAAAAE2rv///////7dVVCAAFa3v////////7d3aUQR63//sqs///KrP//2nSd///8c0nv/pQ3z///2b///JYhOe/+kxJpz//7rf/IMABJ7/6UAAOM/9pWd2MQAEnv/pQAATZ3ZQAAAAAASe/+lAAAAAAAAAAAAABJ7/6UAAAAAAAAAAAAAEnv/pQAAAAAAAAAAAAASu/+pAAAAAAAAAAAAAA3vMtzAAAAAAA=",0.667],["AAAAACe8zMpRAAAAAAAAAAAAKf///XEAAAAAAAAAAAAp7//9YQAAAAAAAAAAACnv//1hAAAAAAARIRAAKe///WEAAREREXqpUQAp///9YQAnqqqnv/+lICe+//1hA3z///u//+yDAUjf/WFK3v//+3vf/9hBBt/9lp7///23E57//rUm3//u7///6TEBR77/64rv////2oh0EAABbO////////6kAAAAAAAkjf//////tzEAAAAAAAA4zv///+txAAAAAAAAAAJa7//9gxAAAAAAAAAAE2vv//2VIAAAAAAAAABK7/////2CAAAAAAFHiK3//////8l4YwAAE57///7u///u7v/XIAB73///6Wnf/Zae//2lEL///+2mSN/9YW3///pSv///xki9//1ibf///tm//9tiKP///WE4zv/+t7/+kwAp7//9YQFb/+kxWIdBACnv//1hACWIdBAAAAAAKe///WEAAAAAAAAAAAAp///9cQAAAAAAAAAAACe8zMpRAAAAAAA=",0.75]],"＊":[["AAAAAAABSbunIAAAAAAAAAAAAAFs/+kwAAAAAAAAAAAAAW3/+jAAAAAAAAAAAAABbP/qMAAAAAA0RERCAAFs/+owABNEQ3q6qpUQAWz/6jAAN6unne7/2TEBbP/pMAJr/+pq3//8hRFs/+kxNq3/+xSd//7ZQWz/6TJs7//7AVre//11jf/qZa7//sgAJYz//sq+//273//qZAABSu7u7v///+7u7scgAAAmiZrf/////smJdAAAABIyNb/////9hCMhAAAAEjI1rv////2EIyEAAAAmiZrf/////rmJdAAAAUru7v//////7u7HIAAljP///////////+pkAVre/////////////sgUnf/+3M3v//7dzd7/+2rf//yGZ63//Jdnrf/7ne7/2TECfP/qQQJr/+p6uqqVEAFs/+kwADerpzREREIAAWz/6TAAE0RDAAAAAAABbP/qMAAAAAAAAAAAAAFt//owAAAAAAAAAAAAAWz/6TAAAAAAAAAAAAABSbunIAAAAAA=",1],["AAAAAAJ7y7y3IAAAAAAAAAAAA67//+owAAAAAAAAAAADr///+jAAAAAAEhAAAAOu///qMAARIiF4UQAAA67//+owADaalr2TERADnv//6TACa//qvsmIdBOf///5MTe+//u//u7YM57//+kzjf//+7////yHeL7rh3jP///7rv///+tjfdc2vv///+p5qr3//Yad2Wjf/9uqlyIja//+3d/93e//tjIiAAAnre///////tpyAAAAAAFI3//////9hBAAAAAjM0jf//////2EMzIAAVm7vO///////su7lRAUnf///t3f/d3v///ZQXrf///9hp3ZaN////2nr//+3ttjfdc2ve3v//q//9p2d3i+64d3Z63/+67+tRAUnv//6UEBW+/qaIhiAAOv///6MAAmiIYRERAAA67//+owAAEREQAAAAADr///+jAAAAAAAAAAAAOe///pMAAAAAAAAAAAAmre7aYgAAAAAAAAAAAAFI3YQQAAAAAAAAAAAAAAWZUAAAAAAAA=",0.846],["AAAAAAAVrMpRAAAAAAAAAAAAABbf/WEAAAAAAAAAAAAAFt/9YQAAAAAAAAAAAAAW3/1hAAAAAAAAAAAAABbf/WEAAAAAADRERDEAFt/9YQATRERDi8vLgwAW3/1hADi8vLi////HMBbf/WEDfP//+7///+2kFt/9YUre///7jO///+hY3/2Fjv///sglr////c3v/tzf///6UgFry87////////svLYQACM0fP///////8dDMgAAAABL////////tAAAAAAAAEv///////+0AAAAACM0fP///////8dDMgABa8vO////////7Ly2ECWv///9ze/+3N////pSjO///+hY3/2Fjv///si//+y8pBbf/WFKy87/+7//pTQxFt/9YRNDWv/7i8thAAAW3/1hAAAWvLg0QyAAABbf/WEAAAI0QwAAAAAAFt/9YQAAAAAAAAAAAAAW3/1hAAAAAAAAAAAAABbf/WEAAAAAAAAAAAAAFt/9YQAAAAAAAAAAAAAVrMpRAAAAAAA=",0.857],["AAAAAAADnMkwAAAAAAAAAAAAAATP/EAAAAAAAAAAAAAABL/7QAAAAAAAAAAAAAAEv/tAAAAAAAAAAAAAAAS/+0AAAAAAAFd3dRAABL/7QAABV3d1vu7rQBAEv/tAAAS+7uvP//6ohhO/+zABau///K7////7RL/8URS////qSN////6q3/6pm+///YQDrd3//////////93aMAFFV9/////////9dVQQAAADnM3v///+3MkwAAAAAAAjNs////xjMgAAAAABNEM2z////GM0QxAAAAOczM3v///+3MzJMAABON///rvv//////2DEAOu///8Vc///////+owWd///rYTv/6pm+///ZWu///7UAS//FEUv///6mruqIYQBL/7MAFq7/6mBLtAEQAEv/tAAAS/+0ABVRAAAAS/+0AAAVd1EAAAAAAABL/7QAAAAAAAAAAAAAAEv/tAAAAAAAAAAAAAAAS/+0AAAAAAAAAAAAAABM/8QAAAAAAAAAAAAAADnMkwAAAAAAA=",0.933],["AAAAAAAAKZIAAAAAAAAAAAAAABN91zEAAAAAAAAAAAAAKe/+kgAAAAAAAAAAAAAq//+iAAAAAAAAEhEAACr//6IAABEhAAKKpQAAKv//ogAAWqggJ9/6QQAq//+iABSv/XKd//7FACr//6IAXO//2Yz///plfP//ohWv///IFd///u3v//+iXP///VECa////////8mv//+2IAAFzu7////////u7FAAAAJVav///////7ZVIAAAAAAI///////sYAAAAAAAAAj//////6QQAAAAAAJVav//////tlVVIAAABc7u///////u3uxQAAJr/////////////7YgFd///u3v///+3u///ECM///6ZXz//8dWr//9UJ3+zLYAKv//ogBc7/1AJ9tDMQAq//+iABSv/UADhhAAACr//6IAAFqoMAARAAAAKv//ogAAESEAAAAAAAAq//+iAAAAAAAAAAAAACr//pIAAAAAAAAAAAAAKv/XMQAAAAAAAAAAAAAozJIAAAAAAAA=",0.938],["AAAAAAABjMgQAAAAAAAAAAAAADfP/HMAAAAAAAAAAAAAfv//5wAAAAAAAAAAAACP///4AAAAAAAzMzEAAI////gAABMzM63dtAAAj///+AAAS93az//6d0A53/2TBHev//3P////owKv+iA6////+8/////qQZ/5FK7///6Um73///+Vv/tZ////6jAiKP///+3v/t7///+SAAAEiJ7////////piEAAAAAAO+///////rMAAAAAAAADjv/////oMAAAAAAAA0SO/////+hEMAAAAAAp7e///////t6SAAACeJ3//7jP/Iv//9mHIBfv///9Yp/5Jt////5xnf///7URr/oRXP///9nf//yqYQGv+hAWvv///c//1hEQAq/6IABM///8V3diAABJ3/2UABV3d3UAAAAAAI////gAAAAAAAAAAAAAj///+AAAAAAAAAAAAACP///4AAAAAAAAAAAAAH7//+cAAAAAAAAAAAAAN8/8cwAAAAAAAAAAAAABjMgQAAAAAAA=",0.941]],"X":[["ATe8zMzMzKYiWbzMzLgBWu//////2DJs////+wFK7//////XMmz////qADab3v/+yoQia///7JYAASWu//yEEAJ8//6mIQAABJ7//HIAAnztuFIAAAAEjf/8gxADfNpRAAAAAAJHnO7Jh4nO6UAAAAAAAAFJ3////v7IQAAAAAAAADjf///+uGMQAAAAAAAAON////2DAAAAAAAAAAA53////YMAAAAAAAAAADet7//9gwAAAAAAAAAAEjat//2DAAAAAAAAAAAAAnz//YMAAAAAAAAAAAADjP/9gwAAAAAAAAAAEke+//63UxAAAAAAAAA3vu////7IMAAAAAAAADneyqzv/+lAAAAAAAABSdyEN8//2UAAAAAAAked7HInz//ZMAAAAAAEnf/rYia+/9lRAAAAAASe64UxE1i97ahSAAABJa3HIAAAAnz//ZQQACab7scgAAABa//+pAATa+//xyAAASSM//62MXve///HIAAlnN///+23i8zMy5UgACaszMzMzLg=",0.6],["AVnMzMzMuDFJzMzMzLgBSL3//+23MUi9/9y7uAASSN//xzEAEkndlCIiAAAXz//ZYxETau1xAAAAACfP//7ZQlrf/HIAAAAAJ9////pBXP2nQQAAAAAnz///6lJs2UEAAAAAABNpzv/9qb7YIAAAAAAAAAON///+/scgAAAAAAAAAo7////IUxAAAAAAAAACe+///pQAAAAAAAAAAAEke+/+kwAAAAAAAAAAAAA57/6UAAAAAAAAAAAAADnv/pMAAAAAAAAAAAAAOe/+t0IQAAAAAAAAAAA57//ttiAAAAAAAAABJIv////oMAAAAAAAAAJ77////9gwAAAAAAAAAo7sq9//2CAAAAAAAAADncY1rv/YMAAAAAAAE2nOxRSv/+yWMQAAAAAnzv6lJJ7///xyAAAAABfeuFISR63//XEAAAABON1yAAABa//9gxAAADet7HEAAABb//7KcwATfP/9hCEAE3z////HMXvf///bhBN73/////23i8zMzMyUE4vMzMzMzLg=",0.667],["AWrMzMzbcgAUnMzMphACjv////+TABbP///oIAJ8/////pMAFc///8cgASWM///+kwAVz//IUhAAAEr///6TABXP7IMAAAAASv///pMAFs2TEAAAAAAlnO/+khN77XEAAAAAAAAn3/6USe/rYQAAAAAAABbP/9u9/HQgAAAAAAAAF9/////pMAAAAAAAAAAXz////+kwAAAAAAAAABNq3///6jAAAAAAAAAAAASu///qMAAAAAAAAAAAA57//+owAAAAAAAAAAADrv//6TAAAAAAAAAAAAOu///qQAAAAAAAAAAAA57///2mMQAAAAAAAAAlrv////xxAAAAAAAAFZzv/////XEAAAAAAAAX38qqvf/8YQAAAAAAACfccgFJ7/1yAAAAAAAlnPxgADnv/slSAAAAAErv2lEAOe///6QAAAAASutSEAA57///pAAAACWN2CAAACWc7//IUgACfP/pMAAAASfP///HIHrf//23MAAlnO////2nnNzMzcpRACe9zMzMzck=",0.647],["AWvczMzM3KUUnNzMzckBSL7////bcxN63+uqlwABSv///pMAABSttRAQAABK///+kwADeu6kAAAAADjO//6TABbP7IMAAAAAATjf/pMAFs2TEAAAAAAAFs/+yGZ63XEAAAAAAAAX3//////9cQAAAAAAABff//////1xAAAAAAAAFZzv///+yVEAAAAAAAAAJa7//+pSAAAAAAAAAAADr///6TAAAAAAAAAAAAON7//pMAAAAAAAAAAAASSd/+kwAAAAAAAAAAABJJ3/+3QgAAAAAAAAAAON7///62EAAAAAAAAAA6/////9cQAAAAAAAAAlrv3e//1xAAAAAAAAFZz+tmrv/GEAAAAAAAAX39pRKO/9pjEAAAAAACfccgA57//9lAAAAAAlnOxQADn///+kAAAAAEr//GEAJ87//6QAAAAASv/8YQASSM//pAAAAABK7acwAAAFv//IUgABAVvaQQAAABbP///HIHmqvv2nMAAlnO////2nnNzMzcpRACe9zMzMzck=",0.647],["Ap3d3d3dkwAo3d3d2SADv/////+0ADr////7MAJ77///63IAJ73//rcgAAOe//+kEAABOe/pMAAAACWu/+tyACe+6lIAAAAAAY7//7QAKv/oEAAAAAABjv//swFK/8cQAAAAAAGO//+jOd/oMQAAAAAAATau/9qt/+cAAAAAAAAAAG3////tpRAAAAAAAAABff///9YQAAAAAAAAAAF+////1QAAAAAAAAAAAEi+///VAAAAAAAAAAAAAF3//9UAAAAAAAAAAAAAXf//1QAAAAAAAAAAAABc///rhAAAAAAAAAAAFI3////nEAAAAAAAAAFt/////9cQAAAAAAAAAG7/////1gAAAAAAAAE2vtqIrf/qYxAAAAAAAY7/ogA7///oEAAAAAABjv+SADv//+gQAAAAAAGOx0EAO///6BAAAAABJa6RAAAozv/qUhAAAAKO/oIAAAA6///oIAAAAp/+gQAAACn///kgAFd4z//IQQAVjP///Id1nd3d3d2CADnd3d3d3dk=",0.65]],"x":[["i7u7u7u6YgAUi7u7u7i///////6TABXP////+7///////pMAFs/////7rv7v///+kwAVz//+7+poma3///6TAAXP/9qZhiIia////pMAFc//tiIiAAAnve/+tkNY3ttyAAAAABJZ3//cu73tlSEAAAAAABff//////1xAAAAAAAAF9///////XEAAAAAAAAWz//////8YQAAAAAAABR63////adBAAAAAAAAASWu///qUhAAAAAAAAAAA57//+kwAAAAAAAAAAADnv//6TAAAAAAAAAAAAOe///qUhAAAAAAAAAAA57///2nMAAAAAAAAAAUrv7v//xyAAAAAAAAAlnf2q3//rdBAAAAAAAWvv6lWe//7YMAAAAAElrv2mImre//pAAAAAAnvv2UIAJI3/+kAAAAEmvv2lEAABXP/7YhAABHvux0IAAABb//23QAAnz/6UEAAAAWz///xyBYv//8hSAAFHrv///7hZ3v//7aUQAozv////7Zi7u7u7lBACe8u7u7u7g=",0.917],["nMu7u7vMgijMu7u8uCCcze///+2COMzO//7YIEVXz///xzEUVWv//HMQAAKN7/+kEAABOe/YIAAAADe+/9piABWd+3MAAAAAAo7//6MAOu/XIAAAAAABjv//sxWd63MAAAAAAAF9//+0Ou/XIAAAAAAAAUjP/8iN/+cAAAAAAAAAAn3/7u//1hAAAAAAAAAASc7//+yUAAAAAAAAAAASff//1yEAAAAAAAAAAABc///FAAAAAAAAAAAAAFz//8UAAAAAAAAAAAATjf//2DEAAAAAAAAAAFre///tpQAAAAAAAAABff/////XEAAAAAAAAABu/////+cAAAAAAAAAAo7+3e//6CAAAAAAAABIz9hmnf/shAAAAAAAAo3+kwBK7//YIAAAAAFIz9lBABWd//yEEAAAAo3+kwAAAEr//9ggAAACn/6BAAAAKf//+SAAAAKf/oIAAAAq///5IABFV7//tjEAE3z///t1VJzN7//sggA53v///tzJnMu7u8tyADjMu7u7vMk=",1]],"Ｘ":[["A5zLu7zJMAOczLu8yTADnf///9kwA5zM7//ZMAE33//9cxABNDbP/XMQAAKN7/swAAAAJs/YIAAAASff+zAAAAKN/XIQAAAAAo38chABJ9/YIAAAAAABJ8/YIAOd/XIQAAAAAAADv/1yBM/YIAAAAAAAAATP/tgjzXIQAAAAAAAAA53v/GbcQAAAAAAAAAABJ9/+zPxAAAAAAAAAAAACje//yDAAAAAAAAAAAAEmz/xiEAAAAAAAAAAAAAO//GIQAAAAAAAAAAAAA7/+yDAAAAAAAAAAAAEnz//8QAAAAAAAAAAAAo3///swAAAAAAAAAAEn38zv/GIQAAAAAAAAA539Zs/+2TAAAAAAAAAEz9gije/8QAAAAAAAAATNcgAn3/swAAAAAAABJ9xAAAKN/HIQAAAAAAKN/EAAASfP2CAAAAABJ9/YIAAAA7/9chAAAAKN/GIAAAADv/7YIAA0R9/8Y0MQATff//10Q5zN//7MyTADnf///9zJnMy7u8zJMAOcy7u7zMk=",1],["A6zMzMzMkwBKzMzMyjAF3//////UAF7////9UATf/////8QAXf////1AA4qs///sggA4z//KqDAAESfv/9YQAAJ+/nIRAAAAA4z/1AAAJa7YMAAAAAAAKP/VAABc/oIAAAAAAAAI/+piAF3YMAAAAAAAABff/8QBbaIAAAAAAAAAA3z/wxfPkQAAAAAAAAAAGN/FXP2BAAAAAAAAAAACbOu+xjAAAAAAAAAAAAAq//+iAAAAAAAAAAAAACr//6IAAAAAAAAAAAAAKv//ogAAAAAAAAAAAAAq//+iAAAAAAAAAAAAA2z//8YgAAAAAAAAAAAY3////YEAAAAAAAAAABn7mb7/xzAAAAAAAAAAKtYRXP/9cQAAAAAAAAON1QAWrv+AAAAAAAAAKO/FAABd/4IAAAAAAAON+2IAAF3/yDAAAAAAKO/FAAAATO/+cgAAAAOd+lEAAAAUnv/JMAAiN+/5MiEAEiOO//5zIpu9//27pAA5u9///9u5nMzMzMykADrMzMzMzMk=",1],["nMzMzMykADrMzMzMyjCbvf///aQAObvf/9u5MCI37//oIQASI47+gyIQAAOc/+UAAAAUrtlAAAAAACjv5gAAAEz+kgAAAAAAB+/qYgAAXdlAAAAAAAAG3//FAABtogAAAAAAAAN8//thFr6RAAAAAAAAABff/8RM/oEAAAAAAAAAA3z/6r/XMQAAAAAAAAAAGf///ZIAAAAAAAAAAAAZ///XIAAAAAAAAAAAABfO/8UQAAAAAAAAAAAAAlv/7HEAAAAAAAAAAAACW///ogAAAAAAAAAAABfO//+iAAAAAAAAAAAAGfy+/8YwAAAAAAAAAAAZ1kv//YEAAAAAAAAAA3zVFr7/kQAAAAAAAAAX39UAXP+SAAAAAAAAA3z8cgBM/8gwAAAAAAAG39YQAEv//oIAAAAAAAfsYgAAJa7/yDAAAAAAKNgQAAAAXO/+cgAAAAOd5wAAAAAUnv/JMAAiN+/5MiEAEiOO//5zIpu9//27pAA5u9///9u5nMzMzMykADrMzMzMzMk=",1],["rczMzMzbQAS9zMzMzNrf//////5gBu///////b/u7////VAF3u///u77RlVs//+lIAJVa//GVWQAABr//3AAAAFL/XEAAAAAGv//cAAABs/FEAAAAAAVrv+2IAAI/8MAAAAAAAA7//1hABj/swAAAAAAABSe/8gTnulBAAAAAAAAAF7//WjuowAAAAAAAAAAXf//3vkgAAAAAAAAAAA3z///9wAAAAAAAAAAAAGP///XAAAAAAAAAAAAAH//+1IAAAAAAAAAAAAAf//7UQAAAAAAAAAAAAB////XEAAAAAAAAAAAAH////xzAAAAAAAAAAACn+3//9UAAAAAAAAAADruht//5QAAAAAAAAAUnukxjP/pQQAAAAAAADv/gQAW3/+zAAAAAAAAPP+AAAJr/+pRAAAAAAFd/WAAAAj//6EAAAAAF9+0EAAACP//oQAAAAJs61AAAAAEnf/GIAAQF+/EEREAABE6//5xAYqt/+qZqTADma3//9qorczMzMzbQAS9zMzMzNo=",0.941],["Bc3MzMzNtABs3MzMzNoEmr///qqDAFmb//uZqAAQTf/7MBAAARbvxAERAAA9//sQAAABbOpBAAAAADrv/FEAAAK/9wAAAAAAAo//1gAAAr/3AAAAAAAAOd/8YgA43pMAAAAAAAACr//UAY7pIAAAAAAAAAGv/+Qp7oMAAAAAAAAAAXz/5379QAAAAAAAAAAAFd/+7/1AAAAAAAAAAAABfP//xyAAAAAAAAAAAAAH//9wAAAAAAAAAAAAAAf//3AAAAAAAAAAAAAAB///pBAAAAAAAAAAAAAH///8MAAAAAAAAAAAAXz///1AAAAAAAAAAAAV3t3v/VEAAAAAAAAAAX36Q37/xxAAAAAAAAABr/gAKd/8YgAAAAAAAAKv+AABj//WAAAAAAAAOe6DAACP//cAAAAAAAKO6SAAAG3/+CAAAAAAKu5yAAAAFc/+ogAAAAOO/kAAAAABv//oMAAQKf/+UBAAAQO///+SAYqu//+5lQA4qu///+qorczMzM3GAEvczMzMzNo=",1],["B93d3d3dcABM3d3d3XAJ//////+QAE//////kAa77//+u2AAOrz//rtgABKv//shAAABF//6IQAAADn//qMAAAB9/5MAAAAAA67/9AAAAL/qMAAAAAAALf/mEAADz7IAAAAAAAAt//5wADz6IAAAAAAAABXP/5AFv/kAAAAAAAAAAGz/swn/xgAAAAAAAAAABe/8Of1QAAAAAAAAAAAE///OxBAAAAAAAAAAAAKd//+wAAAAAAAAAAAAABv//7EAAAAAAAAAAAAAG///sQAAAAAAAAAAAAAL///ZIAAAAAAAAAAAAVz///9AAAAAAAAAAAAE3/7//lAAAAAAAAAAAATvpu//xgAAAAAAAAAAOetBff/5AAAAAAAAAAKv5AAH7/ogAAAAAAAAK+/kAAFu/rIAAAAAAAAt/XIAAE//6jAAAAAAAW3YAAAAOu//YAAAAAAG73AAAAACv/9wAAAAAI3/YAAAAAC//9gAAGd33/+nYgAEd9///Xd2vd3d3d3EAAfd3d3d3ds=",1]],"×":[["i8uDAAAAAAAAAAA4vLi//8cxAAAAAAAAE3z/+7//7JUQAAAAAAFZzv/7ne//6UEAAAAAFJ7//tlHvv/9pzAAAAN63//rdAJ87//8YgAAFb///scgADat//64QQAFz//aYwAAAUrv//2TABbP/qQQAAAAJZzv/8hmet7JUgAAAAABN9//7t3e/YMQAAAAAAAEi9/////8YQAAAAAAAAElrv////1xAAAAAAAAAAOe/////WEAAAAAAAAAA57////9YQAAAAAAAAE2vv////2UIQAAAAAAFJzv/////ttzAAAAAAE43//t3v///6QAAAAAJqz//7d7////pAAAAAFa7//tgzje//+1EAAAN63//qcxE3rv/9pzAAJ9///rYQAAFr7//9cgWL7//JYgAAACac//64Wu///ZMQAAAAATnf//6r//64UQAAAAAAFIvv/7v//GIQAAAAAAABJs//t637UAAAAAAAAAADerpySdxQAAAAAAAAAAEjMyAWqUAAAAAAAAAAAAAAA=",0.846],["AopQAAAAAAAAAAAFqCA3zpQgAAAAAAAAAknsc53/7GEAAAAAAAAWzv/Ze+//tjAAAAAAA2v//rcUr//9ggAAAAAo3//6QQFZ3//HQQAAFHz//ZUQAAOf//6TAAA57//5MAAAAp///9lRFZ3///kgAAACjf///6M6////2CAAAAE3v///ozr///tzEAAAAAF87/+1W//+xxAAAAAAACWu/9u9/+pSAAAAAAAAAFvf///9tQAAAAAAAAAAE43//9gxAAAAAAAAAAATjf//2DEAAAAAAAAAAFvf///9tQAAAAAAAAAlrv/rvv/qUgAAAAAAAXzv/7Vb//7HEAAAAAA3v//aYRat//tzAAAAAo3//6QAAEr//9ggAAFIz///ogAAKv///IQQBK7///6SAAAp7///6kBq3///x0EAABR8///9pr////2CAAAAACjf///7z///tjAAAAAAA2v///yd/+xhAAAAAAAAFs7/2TfOlCAAAAAAAAACSexzAopQAAAAAAAAAAAFqCA=",0.867]],"✕":[["AopQAAAAAAAAAAAFqCAmzYMQAAAAAAAAATjcYozv2UAAAAAAAAAEnf7Irf/+gxAAAAAAATjv/9pY3//JQAAAAAAEnP/9hQOe//6TAAAAADnv/+kwAUjP/8hBAAAUjP/8hBAAA57//pMAADnv/+kwAAABSc//yEEUjP/8lBAAAAADjv/+kznv/+gwAAAAAABJz//IjP/8lAAAAAAAABOO/+3e/+gxAAAAAAAAAEnO///slAAAAAAAAAAAE43//9gxAAAAAAAAAAATjf//2DEAAAAAAAAAAEnO///slAAAAAAAAAATjv/t3v/oMQAAAAAAAEnP/8iM//yUAAAAAAADjv/+kznv/+gwAAAAAUnP/8hBFIz//JQQAAADnv/+kwAAOe//6TAAAUjP/8hBAAAUjP/8hBADnv/+kwAAAAA57//pMFjf/8lAAAAAAASc//2Frf/+gxAAAAAAATjv/9qM79lAAAAAAAAABJ3+yCbNgxAAAAAAAAABONxiAopQAAAAAAAAAAAFqCA=",1],["AopQAAAAAAAAAAAAAAA2zpQQAAAAAAAAAAE0Q53v2lAAAAAAAAAABKzIne/+lBAAAAAAAAFI7/w2z//rYQAAAAAABa3//AJ87/+lIAAAAAFJ7/7IACW//+xyAAAAFr7//GIAAWvv/7YgAAJa//7HIAAAJa//7IIAJ87/+1IAAAABa9//xjNr//62EAAAAAAUnv/su87/+lIAAAAAAABa3v////22EAAAAAAAABON////6UEAAAAAAAAAAFz////WAAAAAAAAAAAAXP///9YAAAAAAAAAABON////6UEAAAAAAAAAWt7////9thAAAAAAABSe/+y7zv/6UgAAAAABa9//xjNr//62EAAAACWv/+yCACfO//tSAAABa+//tiAAAlr//scgACW//+xyAAAAFr7//GICfO//pSAAAAABSe/+yDbP/+thAAAAAAAFrf/8ne/+lBAAAAAAAAFI7/yd79pQAAAAAAAAAASsyDbOlBAAAAAAAAAAATRDAopQAAAAAAAAAAAAAAA=",0.929],["A5kwAAAAAAAAAAACnMkEzXIQAAAAAAAAASff/ATP2CAAAAAAAAACje/8A539chAAAAAAASff/tkBJ9/YIAAAAAACje/9cgACjf1yEAAAASff/tggAAEn39ggAAACje/9chAAAAKN/XIQASff/tggAAAAASff2CACje/9chAAAAAAAo39czbf/tggAAAAAAABJ9/bvO/9chAAAAAAAAACjP///tggAAAAAAAAAAAmz//8YhAAAAAAAAAAACbP//swAAAAAAAAAAACjO//+zAAAAAAAAAAASff/sz9chAAAAAAAAACje/8Zs/YIAAAAAAAASff/tgijf1yEAAAAAACje/9cgAn39ggAAAAASff/tggAAKN/XIQAAACje/9chAAASff2CAAASff/tggAAAAAo39chACje/9chAAAAABJ9/YIDff/tggAAAAAAACjf1znf/9chAAAAAAAAEn39md/9ggAAAAAAAAAAKcyTfdchAAAAAAAAAAATRDA5kwAAAAAAAAAAAAAAA=",1],["mTAAAAAAAAAAAAADmTDNchAAAAAAAAAAASfdc8/YIAAAAAAAAAACjf/Znf1yEAAAAAAAASff/9kn39ggAAAAAAACje/9cwKN/XIQAAAAASff/tggASff2CAAAAACje/9chAAAo39chAAASff/tggAAABJ9/YIAACje/9chAAAAACjf1yACff/tggAAAAAAEn39gije/9chAAAAAAAAKN/GbP/tggAAAAAAAAASffzO/9chAAAAAAAAAAA7///sggAAAAAAAAAAADv//8YgAAAAAAAAAAASbP//xiAAAAAAAAAAACje///8ggAAAAAAAAASff/su9/XIQAAAAAAACje/9Yzff2CAAAAAAASff/tggAo39chAAAAACje/9chABJ9/YIAAAASff/tggAAACjf1yEAACje/9chAAAAEn39ggACff/tggAAAAAAKN/XIQne/9chAAAAAAASff2CDP/tggAAAAAAAAAo39c8/9chAAAAAAAAABJ9/ZnMkgAAAAAAAAAAACnMk=",1],["AAAAAAAAAAAAAAABikBFUwAAAAAAAAAAACbOlK7pIAAAAAAAAAABjf/qz/2EAAAAAAAAADjP/qau/+kgAAAAAAACjv/7QEjv/aQAAAAAADnf/pQQA67/+TEAAAATjv/rQAABOO/+tQAAAErv/pMQAAADnf/6UQAUnv/ZQAAAAAAn7//FAEvv/oIAAAAAAAN8/+p3rv/YMAAAAAAAABff/////oEAAAAAAAAAAmv////HMAAAAAAAAAAAGf///6IAAAAAAAAAAAAZ////ogAAAAAAAAAAAmv////GMAAAAAAAAAAX3/////6BAAAAAAAAA3z/6neu/9gwAAAAAAAn7//FAEvv/oIAAAAAA53/+lEAFJ7/2UAAAAE47/61AAAASu/+kxAAA67/+TEAAAATjv/rQABI7/2kAAAAAAA53/6UEK7/6SAAAAAAAAKO//tAz/2EAAAAAAAAADjP/qau6SAAAAAAAAAAAY3/6kVTAAAAAAAAAAAAJs6UAAAAAAAAAAAAAAABikA=",0.938],["ncYAAAAAAAAAAAAAbNnf+1EAAAAAAAAAABW//c//xQAAAAAAAAAAXP/8a//7YQAAAAAAABa//7YFz//EAAAAAAAATP/8UAFb/+tgAAAAAAa+/7UQAAbO/7QQAAABS//sYAAAAUv/7GAAAAbO/7QQAAAABr7/tRABW//rYAAAAAAATP/8UAXP/8QAAAAAAAAWv/+nev/7YQAAAAAAAABc/////8UAAAAAAAAAABWv///6UQAAAAAAAAAAAH////cAAAAAAAAAAAAAf///9wAAAAAAAAAAABWv///6UQAAAAAAAAAAXP/////FAAAAAAAAABa//6d6//thAAAAAAAATP/8UAXP/8QAAAAAAAa+/7UQAVv/62AAAAABS//sYAAABs7/tBAAAAbO/7QQAAABS//sYAABW//rYAAAAAAGvv+1EAXP/8QAAAAAAABM//xQa//7YQAAAAAAABa//7bP/8UAAAAAAAAAAFz//N/7UQAAAAAAAAAAFb/9ncYAAAAAAAAAAAAAbNk=",1],["BbUAAAAAAAAAAAAAW1Bb+1EAAAAAAAAAABW/ts//xBAAAAAAAAABTP/q3//8YAAAAAAAAAbP/5N8//+2EAAAAAABa//ZMAbf//1gAAAAAAbf/pEAAVz//8cQAAABfP/nIAAABs///WIAACbf/ZIAAAAATP//5xABfv/nEAAAAAAVr//9gijf/GIAAAAAAABb7//nfv/XEAAAAAAAAAO///7v/VEAAAAAAAAAAEnv//+1EAAAAAAAAAAABN///5IAAAAAAAAAAAAE3///6zAAAAAAAAAAAEnv///+lAAAAAAAAAADv/7d7//7MAAAAAAAAFvv+kN+//61AAAAAAAVr/6kACjf//pRAAAAAEz/+iAAAX7//8QAAAAGz/+DAAAAJt///GAAAVz/2jAAAAABfP//xRAG3/+RAAAAAAAG3//9YHz/1zAAAAAAAAFr///H3/2SAAAAAAAAAAbP//3P5xAAAAAAAAAAAUz//GdiAAAAAAAAAAAAFb+1AAAAAAAAAAAAAAAAW1A=",0.944],["CKEAAAAAAAAAAAAEzXB96SAAAAAAAAAAAFv/2N//cgAAAAAAAAADv//qz//5EAAAAAAAADz//5FL//6RAAAAAAAEz//3IAW//+ggAAAAAEr//pIAADz//4EAAAADz//pEAAAA8//6RAAADz//4EAAAAASv/+kgAFv//oIAAAAAAEz//3IDv//pEAAAAAAAA8//+Dz//5EAAAAAAAAAO//9z//3IAAAAAAAAAAFv////YIAAAAAAAAAAABO///7EAAAAAAAAAAAAE7///sQAAAAAAAAAAAFv////YIAAAAAAAAAADv//c//9yAAAAAAAAADz//4PP//kQAAAAAAAEz//3IDv//pEAAAAAAEr//pIABb//6CAAAAADz//pEAAAPP//gQAAADz//4EAAAADz//pEAAFv//oIAAAAABK//6SAEv//pEAAAAAAATP//cgz//5EAAAAAAAADz//4Df/3IAAAAAAAAAA7//kH3pIAAAAAAAAAAAW/tQCKEAAAAAAAAAAAAEtAA=",1]],"╳":[["qBAAAAAAAAAAAAAAAYrdYgAAAAAAAAAAAAAm3c/XEAAAAAAAAAAAAX38a/xyAAAAAAAAAAAnz7YFz9YQAAAAAAAAAW38UAFb/YIAAAAAAAAo37UQAAbP1iAAAAAAAm38YAAAAUv9gQAAAAAY37QQAAAABr/WIAAAAm37YAAAAAAATP1xAAAX38QAAAAAAAAWv8cgAnz7YQAAAAAAAABc/WEW38UAAAAAAAAAABW/yqz7UQAAAAAAAAAAAGzv/sYAAAAAAAAAAAAAFL/7QQAAAAAAAAAAAAAmz/xiAAAAAAAAAAAAAX3//9cQAAAAAAAAAAAnz7d7/HIAAAAAAAAAAW38UAXP1hAAAAAAAAAo37UQAVv9ggAAAAAAAm38YAAABs/WIAAAAAAY37QQAAABS/2BAAAAAm37YAAAAAAGv9YgAAAX38QAAAAAAABM/XEAAnz7YQAAAAAAABa/xyAW38UAAAAAAAAAAFz9YY37UQAAAAAAAAAAFb/YrcYAAAAAAAAAAAAAbNo=",1],["qAAAAAAAAAAAAAAAAIrdcgAAAAAAAAAAAAAn3b/nEAAAAAAAAAAAAX77Of6SAAAAAAAAAAAp75MDnugwAAAAAAAAA47pMAAZ7pEAAAAAAAAZ7pEAAAJ+6jAAAAAAA67nIAAAACnfkwAAAAA5/ZIAAAAAAX76IAAAAq/nEAAAAAAAJt+kAABK/WIAAAAAAAABffoxE6/XEAAAAAAAAAAV38RM/VEAAAAAAAAAAAFs+q/GEAAAAAAAAAAAAAf//3AAAAAAAAAAAAAAB///cAAAAAAAAAAAAAFs+q/GEAAAAAAAAAAAFd/ETP1RAAAAAAAAAAF9+jETr9cQAAAAAAAAJt+kAABK/WIAAAAAAAF++iAAAAKv5xAAAAAAKd+TAAAAADn9kgAAAAJ+6jAAAAAAA67nIAAAGe6RAAAAAAAAGe6RAAOe6DAAAAAAAAADjukwOf6SAAAAAAAAAAAp75O/5xAAAAAAAAAAAAF++91yAAAAAAAAAAAAACfdqAAAAAAAAAAAAAAAAIo=",0.944],["pwAAAAAAAAAAAAAAAHrdcQAAAAAAAAAAAAAX3a7mEAAAAAAAAAAAAW7qKP6BAAAAAAAAAAAY74ICjuggAAAAAAAAAo7oIAAZ7nIAAAAAAAAn7pEAAAF++RAAAAAAAZ/nEAAAACfekwAAAAA57XIAAAAAAH35MAAAA5/XAAAAAAAABe+yAAAr/lAAAAAAAAABXPpABK/FEAAAAAAAAAAGz6RK/GAAAAAAAAAAAABN/u/UAAAAAAAAAAAAABSv+kEAAAAAAAAAAAAAFK/6QQAAAAAAAAAAAABN/u/UAAAAAAAAAAAABs+kSvxgAAAAAAAAAAFc+kAEr8UQAAAAAAAABe+yAAAr/lAAAAAAAAB9+TAAAAOf1wAAAAAAJ96TAAAAADntcgAAAAF++RAAAAAAAZ/nEAAAGe5yAAAAAAAAJ+6RAAKO6CAAAAAAAAACjuggKP6BAAAAAAAAAAAY74Ku5hAAAAAAAAAAAAFu6t1xAAAAAAAAAAAAABfdpwAAAAAAAAAAAAAAAHo=",0.947],["twAAAAAAAAAAAAAAAHvdcQAAAAAAAAAAAAAX3Z7mEAAAAAAAAAAAAW7pGO5wAAAAAAAAAAAH7oECbugQAAAAAAAAAY7mIAAX3nIAAAAAAAAn7XEAAAB++BAAAAAAAY/nAAAAABXvkQAAAAAZ/lEAAAAAAW35MAAAA5/WEAAAAAAABt+SAAAp/WAAAAAAAAAATfogAq/UAAAAAAAAAAAUz7M7/EEAAAAAAAAAAABb+Z+1AAAAAAAAAAAAAATv/kAAAAAAAAAAAAAABO/+QAAAAAAAAAAAAABb+Z+1AAAAAAAAAAAAFM+zO/xBAAAAAAAAAABN+iACr9QAAAAAAAAABt+SAAAp/WAAAAAAAAFt+TAAAAOf1hAAAAAAFe+RAAAAABn+UQAAAAB++BAAAAAAAY/nAAAAF95yAAAAAAAAJ+1xAAJu6BAAAAAAAAABjuYgGO5wAAAAAAAAAAAH7oGe5hAAAAAAAAAAAAFu6d1xAAAAAAAAAAAAABfdtwAAAAAAAAAAAAAAAHs=",0.95],["vpEAAAAAAAAAAAAAGevv6SAAAAAAAAAAAAKe/p7/cgAAAAAAAAAAJ//pGf/5EAAAAAAAAAGf/5ECf/6RAAAAAAAAGe/3IAAp7+ggAAAAAAKO/pIAAAGe/4EAAAAAGP/pEAAAABj/6RAAAAGe/4EAAAAAAo7+kgAAKe/oIAAAAAAAGe/3IAJ//pEAAAAAAAABn/+BGP/5EAAAAAAAAAAn/9u9/3IAAAAAAAAAAAKN///YIAAAAAAAAAAAABv//7EAAAAAAAAAAAAAG///sQAAAAAAAAAAAAKN///YIAAAAAAAAAAAJ//bvf9yAAAAAAAAAAGf/4EY//kQAAAAAAAAGe/3IAJ//pEAAAAAAAKO/pIAACnv6CAAAAAAGP/pEAAAAZ7/gQAAAAGe/4EAAAAAGP/pEAAAKe/oIAAAAAACjv6SAAJ//pEAAAAAAAAZ7/cgGf/5EAAAAAAAAAGf/5Ge/3IAAAAAAAAAACf/6e/pIAAAAAAAAAAAAp7+vpEAAAAAAAAAAAAAGes=",1],["xQAAAAAAAAAAAAAAAFztYAAAAAAAAAAAAAAG3m3WAAAAAAAAAAAAAG3WBt5RAAAAAAAAAAAV7WAAXeUQAAAAAAAAAV7VAAAE7mAAAAAAAAAG7kAAAAA96AAAAAAAAI7TAAAAAATOgAAAAAAI7EAAAAAAAEz4EAAAAY/EAAAAAAAABM9xAAAX/EAAAAAAAAAALPgQAY/CAAAAAAAAAAACv6Ea+yAAAAAAAAAAAAAq/M+iAAAAAAAAAAAAAAKf+SAAAAAAAAAAAAAAAp/5IAAAAAAAAAAAAAAq/M+iAAAAAAAAAAAAAr+hGvsgAAAAAAAAAAAs+BABj8IAAAAAAAAABM9xAAAX/EAAAAAAAABM+BAAAAGPxAAAAAAABM6AAAAAAAjsQAAAAAA96AAAAAAAAI7TAAAABO5gAAAAAAAABu5AAABd5RAAAAAAAAABXtUABt5RAAAAAAAAAAAV7WBt1gAAAAAAAAAAAABt1u1gAAAAAAAAAAAAAAbexQAAAAAAAAAAAAAAAFw=",0.957],["xAAAAAAAAAAAAAAAAEztUAAAAAAAAAAAAAAF3l3WAAAAAAAAAAAAAG3VBd1gAAAAAAAAAAAG3VAAXeUAAAAAAAAAAF7VAAAE3lEAAAAAAAAV7UAAAAA99gAAAAAAAG/TAAAAAALfcAAAAAAH/SAAAAAAADz4AAAAAI/DAAAAAAAAA7+AAAAI+zAAAAAAAAAAOvgQAY+jAAAAAAAAAAACv4EY+yAAAAAAAAAAAAAb+I+xAAAAAAAAAAAAAAHP/BAAAAAAAAAAAAAAAc/8EAAAAAAAAAAAAAAb+I+xAAAAAAAAAAAAAr+BGPsgAAAAAAAAAAA6+BABj6MAAAAAAAAAA7+AAAAI+zAAAAAAAAA8+AAAAACPwwAAAAAAAt9wAAAAAAf9IAAAAAA99gAAAAAAAG/TAAAABN5RAAAAAAAAFe1AAABd5QAAAAAAAAAAXtUABd1gAAAAAAAAAAAG3VBd1gAAAAAAAAAAAABt1e1QAAAAAAAAAAAAAAXexAAAAAAAAAAAAAAAAEw=",0.958],["3jAAAAAAAAAAAAAAA+3f5AAAAAAAAAAAAABO/S3+QAAAAAAAAAAABO/SAt/lAAAAAAAAAABe/SAALP5gAAAAAAAABu/CAAACv+YAAAAAAABu+yAAAAAr/nAAAAAAB++yAAAAAAKv5wAAAAB++iAAAAAAACr+gAAACO+iAAAAAAAAAp/oAACO+SAAAAAAAAAAKf6ACO+SAAAAAAAAAAABj/mf+BAAAAAAAAAAAAAY//+BAAAAAAAAAAAAAAL//yAAAAAAAAAAAAAAGf//kQAAAAAAAAAAAAKf+Z/5IAAAAAAAAAAAKf6ACO+SAAAAAAAAAAKv6AAAjvogAAAAAAAAKv5wAAAH76IAAAAAAAK/5wAAAAB++yAAAAAAK/5wAAAAAAfvsgAAAALP5gAAAAAAAG78IAAALP5QAAAAAAAABe/CAALf5QAAAAAAAAAAXv0gLf5AAAAAAAAAAAAE79Lv4wAAAAAAAAAAAAA+/u4wAAAAAAAAAAAAAAPuwgAAAAAAAAAAAAAAACw=",0.963]]};
+// 時薪班表試算：純 JavaScript、無相依套件，可離線於瀏覽器模組中使用。
+// 工時一律以分鐘計，金額不捨入。
+
+function parseShift(start, end, breakMinutes) {
+  const toMinutes = (value, name) => {
+    const match =
+      typeof value === "string" &&
+      /^([01]\d|2[0-3]):([0-5]\d)$/.exec(value);
+    if (!match) throw new TypeError(`${name} 必須為嚴格的 HH:mm 格式`);
+    return Number(match[1]) * 60 + Number(match[2]);
+  };
+
+  const startMinutes = toMinutes(start, "start");
+  const endMinutes = toMinutes(end, "end");
+
+  if (startMinutes === endMinutes) {
+    throw new RangeError("start 與 end 不可相同");
+  }
+  if (!Number.isInteger(breakMinutes) || breakMinutes < 0) {
+    throw new RangeError("breakMinutes 必須為非負整數");
+  }
+
+  const overnight = endMinutes < startMinutes;
+  const grossMinutes =
+    (overnight ? endMinutes + 1440 : endMinutes) - startMinutes;
+
+  if (breakMinutes >= grossMinutes) {
+    throw new RangeError("breakMinutes 必須小於班表總時長");
+  }
+
+  return { minutes: grossMinutes - breakMinutes, overnight };
+}
+
+function weekdayPay(minutes, rate, weekNormalBefore) {
+  if (!Number.isInteger(minutes) || minutes < 0 || minutes > 1440) {
+    throw new RangeError("minutes 必須為 0 至 1440 的整數");
+  }
+  if (typeof rate !== "number" || !Number.isFinite(rate) || rate <= 0) {
+    throw new RangeError("rate 必須為大於 0 的有限數值");
+  }
+  if (
+    !Number.isInteger(weekNormalBefore) ||
+    weekNormalBefore < 0 ||
+    weekNormalBefore > 2400
+  ) {
+    throw new RangeError("weekNormalBefore 必須為 0 至 2400 的整數");
+  }
+
+  // 正常工時同時受每日 480 分鐘與每週 2400 分鐘上限拘束。
+  const normal = Math.min(minutes, 480, 2400 - weekNormalBefore);
+  const extra = minutes - normal;
+  const firstOvertime = Math.min(extra, 120);
+  const remainingOvertime = extra - firstOvertime;
+
+  return {
+    normal,
+    extra,
+    base: (normal * rate) / 60,
+    // 前 120 分鐘以 4/3 計，其後以 5/3 計。
+    ot: ((firstOvertime * 4 + remainingOvertime * 5) * rate) / 180,
+  };
+}
+
+// 虛構範例：
+// parseShift("22:00", "07:00", 60)
+//   => { minutes: 480, overnight: true }
+// weekdayPay(480, 210, 0)
+//   => { normal: 480, extra: 0, base: 1680, ot: 0 }
+
+// 金額保留到總和再顯示，工時一律為分鐘。
+const types = { '': '待選日別', work: '平日', rest: '休息日', holiday: '國定假日',
+  out: '國假調出（平日）', in: '調入國假', fixed: '例假', special: '特殊制度' };
+const dow = '日一二三四五六';
+function integer(value, min, max) {
+  const n = Number(value);
+  if (!/^\d+$/.test(String(value)) || !Number.isSafeInteger(n) || n < min || n > max)
+    throw Error('請填 ' + min + ' 至 ' + max + ' 的整數');
+  return n;
+}
+function rateValue(value) {
+  if (!/^\d+(\.\d{1,2})?$/.test(String(value)) || Number(value) <= 0 || Number(value) > 999999)
+    throw Error('時薪須大於 0 且不超過 999999，最多兩位小數');
+  return Number(value);
+}
+function period(month, week) {
+  if (!/^(19|20|21)\d\d-(0[1-9]|1[0-2])$/.test(month)) throw Error('請選擇 1900 至 2199 年的有效月份');
+  const [y, m] = month.split('-').map(Number);
+  const first = new Date(Date.UTC(y, m-1, 1)).getUTCDay();
+  const count = new Date(Date.UTC(y,m,0)).getUTCDate();
+  const before = (first - integer(week,0,6) + 7) % 7;
+  return {y,m,first,count,before,after:(7-(before+count)%7)%7};
+}
+const emptyShift = (paidBreak=false) => ({symbol:'',start:'',end:'',pause:'0',present:false,paidBreak});
+const markedOff = () => ({...emptyShift(true),symbol:'畫休'});
+const isOffMark = s => /^[*xX×✕✖╳⨉✘✗❌✱✳✴∗]$/.test(s.normalize('NFKC'));
+const blankDay = () => ({
+  ...emptyShift(),more:[],plan:'',planManual:false,type:'',pair:'',ready:false,
+  scans:[],removedSources:[],autoDouble:false,colorReview:false,bonusMode:'auto',
+  get match() {return this.scans.find(m=>m.symbol || m.pending) || this.scans[0];}
+});
+const shiftsOf = d => [d,...(d.more||[])];
+const doubleDay = d => d.bonusMode==='yes' || (d.bonusMode==='auto' && d.autoDouble);
+function shiftInfo(item) {
+  if (!item.present) return {minutes:0, overnight:false};
+  const b = item.paidBreak ? 0 : integer(item.pause,0,1439);
+  try { return parseShift(item.start, item.end, b); }
+  catch(err) {
+    throw Error(err.message.replace('breakMinutes','休息分鐘').replace('start','上班').replace('end','下班'));
+  }
+}
+// 每班按起班日定位，跨夜的終點可超過 1440。先合併區間，再扣各段無薪分鐘。
+function dayInfo(day) {
+  const spans=[];
+  let gross=0,pause=0,overnight=false;
+  for(const shift of shiftsOf(day)) {
+    if(!shift.present) continue;
+    const info=shiftInfo(shift);
+    const [h,m]=shift.start.split(':').map(Number);
+    const unpaid=shift.paidBreak?0:Number(shift.pause);
+    const start=h*60+m,duration=info.minutes+unpaid;
+    gross+=duration;pause+=unpaid;
+    overnight ||= info.overnight;
+    spans.push([start,start+duration]);
+  }
+  const ranges=[];
+  for(const [start,end] of spans.sort((a,b)=>a[0]-b[0])) {
+    const last=ranges.at(-1);
+    if(last && start<=last[1]) last[1]=Math.max(last[1],end);
+    else ranges.push([start,end]);
+  }
+  const union=ranges.reduce((n,[start,end])=>n+end-start,0);
+  if(union && pause>=union) throw Error('總休息分鐘須小於合併後的出勤時間');
+  const gap=union ? ranges.at(-1)[1]-ranges[0][0]-union : 0;
+  const paidBreak=shiftsOf(day).filter(s=>s.present).every(s=>s.paidBreak);
+  return {minutes:union-pause,overnight,ranges,gross,overlap:gross-union,gap,pause,paidBreak};
+}
+function calcDay(day,rate,used) {
+  if(day.scans?.some(m=>m.pending)) throw Error('圖格有未定義或不清楚的符號，請逐格確認');
+  if (!day.ready) throw Error('班別待確認');
+  if (!Object.hasOwn(types,day.type) || !day.type) throw Error('請指定日別');
+  if (day.type === 'special') throw Error('特殊制度須另核工時與工資');
+  const info=dayInfo(day),{minutes,overnight}=info;
+  if (minutes && day.type==='fixed')
+    throw Error('例假原則禁止出勤，天災、事變或突發事件等須另核加倍工資、補假及通報');
+  const notes=[];
+  if (overnight) notes.push('跨夜暫歸起班日，核對工作日界線及次日日別');
+  if (minutes > 720) notes.push('超過每日 12 小時，法定試算未含超出部分，請另核');
+  if (minutes>240 && !info.paidBreak && info.pause<30) notes.push('核對連續工作 4 小時的休息安排');
+  if (info.overlap && info.pause) notes.push('重疊班段請核對休息分鐘，每次休息只填一次');
+  if (day.colorReview && day.bonusMode==='auto') notes.push('底色不確定，請選擇整日雙倍或一般');
+  let n = Math.min(minutes,720), normal=0,extra=0,base=0,ot=0,holiday=0,quota=0,formula='';
+  if (day.type === 'rest') {
+    const a=Math.min(120,n), b=Math.min(360,n-a), c=n-a-b;
+    extra=n;
+    ot=rate*(4*a+5*b+8*c)/180;
+    formula='休息日 '+a+' 分 × 4/3 ＋ '+b+' 分 × 5/3 ＋ '+c+' 分 × 8/3';
+  } else if (day.type === 'holiday' || day.type === 'in') {
+    let plan;
+    try { plan=integer(day.plan,0,480); } catch { throw Error('國假須填原排班 0 至 480 分鐘，無班填 0'); }
+    normal=Math.min(n,480);
+    // 休假免除原定出勤義務，保留原約定的正常工時額度。
+    quota=Math.max(normal,plan);
+    if (quota+used>2400) notes.push('國假與週正常工時超過 40 小時，請核原約定');
+    if (normal && normal!==plan) notes.push('國假實到與原班不同，暫按兩者較長計雙薪，須核約定及一日工資');
+    const paid = n ? 2*quota : plan;
+    holiday=rate*paid/60;
+    const beyond=weekdayPay(n,rate,0);
+    extra=beyond.extra; ot=beyond.ot;
+    formula='國假 '+quota+' 分 × '+(n?2:1)+' ＋ 超過 8 小時 '+extra+' 分按平日級距';
+  } else if (day.type!=='fixed') {
+    ({normal,extra,base,ot}=weekdayPay(n,rate,used));
+    quota=normal;
+    if (extra>Math.max(0,n-480)) notes.push('週正常已滿 40 小時，超額併入平日延長，核對日別與排班');
+    if (extra>240) notes.push('平日延長超過 4 小時，逾 4 小時暫以 5/3 試算');
+    formula='正常 '+normal+' 分 ＋ '+Math.min(120,extra)+' 分 × 4/3 ＋ '+Math.max(0,extra-120)+' 分 × 5/3';
+  }
+  const statutory=base+ot+holiday;
+  const floor=doubleDay(day) ? rate*minutes*2/60 : 0;
+  const supplement=Math.max(0,floor-statutory);
+  return {...info,normal,extra,base,ot,holiday,quota,notes,formula,statutory,floor,supplement,total:statutory+supplement};
+}
+function compute(days,month,week,rate,prior,next) {
+  const p=period(month,week), flags=[];
+  rate=rateValue(rate);
+  if (days.length!==p.count) throw Error('日數與月份不符');
+  if (p.y===2026 && rate<196) flags.push('低於 2026 年每小時最低工資 196 元，暫依輸入值計算');
+  if (p.y!==2026) flags.push('非 2026 年，請另核當期最低工資與法規');
+  function adjacent(n,value,label) {
+    if (!n) return 0;
+    if (value==='') { flags.push(label+' '+n+' 日正常分鐘未填，跨月週工時待核對'); return null; }
+    try { return integer(value,0,Math.min(n*480,2400)); }
+    catch { throw Error(label+'限 0 至 '+Math.min(n*480,2400)+' 分鐘'); }
+  }
+  const carry=adjacent(p.before,prior,'前月末'), tail=adjacent(p.after,next,'次月初');
+  let used=carry||0, partial=carry===null, streak=0, records=[], pending=0;
+  const sum={minutes:0,normal:0,extra:0,base:0,ot:0,holiday:0,statutory:0,supplement:0,total:0,count:0};
+  days.forEach((d,i)=>{
+    const pos=(p.before+i)%7;
+    if (pos===0) {used=0;partial=false;}
+    if (pos===6 && i>=6) {
+      const kinds=days.slice(i-6,i+1).map(v=>v.type);
+      if (!kinds.includes('rest') || !kinds.includes('fixed'))
+        flags.push((i-5)+'–'+(i+1)+' 日未完整指定例假與休息日');
+    }
+    try {
+      const row=calcDay(d,rate,used);
+      if (partial && row.minutes && ['work','out','in','holiday'].includes(d.type))
+        row.notes.push('同週先前資料不全，暫略缺漏工時');
+      if (['in','out'].includes(d.type)) {
+        const other=days[Number(d.pair)-1];
+        if (!other || other.type!==(d.type==='in'?'out':'in') || Number(other.pair)!==i+1)
+          row.notes.push('調移須雙方同意，核對成對日期或跨月對應日');
+      }
+      if (i && records[i-1].overnight && row.ranges.length &&
+          records[i-1].ranges.at(-1)[1] > 1440+row.ranges[0][0])
+        throw Error('與前一跨夜班重疊，請修正');
+      used=Math.min(2400,used+row.quota);
+      streak=row.minutes ? streak+1 : 0;
+      if (streak>6) row.notes.push('已連續出勤超過 6 日');
+      for (const key of ['minutes','normal','extra','base','ot','holiday','supplement']) sum[key]+=row[key];
+      if (row.minutes) sum.count++;
+      records.push(row);
+    } catch(e) {
+      pending++; partial=true; streak=0;
+      records.push({error:e.message,notes:[]});
+    }
+  });
+  if (p.after && tail!==null && used+tail>2400) flags.push('月末週合計超過 40 小時，次月延長工時需另核');
+  if (sum.extra>2760) flags.push('延長逾月 46 小時，須核法定程序及 54 小時／每 3 月 138 小時限額');
+  if (sum.extra>3240) flags.push('延長逾月 54 小時，請優先核對');
+  sum.statutory=sum.base+sum.ot+sum.holiday;
+  sum.total=sum.statutory+sum.supplement;
+  return {records,sum,flags,pending};
+}
+
+// 等寬班表：每個字裁掉留白並縮放為小型亮度遮罩，與圖例或使用者取樣比對。
+function canvas(w,h) {
+  const el=document.createElement('canvas');
+  el.width=w; el.height=h;
+  return el;
+}
+const fontStack='"Microsoft JhengHei", "PingFang TC", sans-serif';
+function dominantBg(px,w,h,inset=false) {
+  const bins=new Uint32Array(4096);
+  const x0=inset?Math.floor(w*.1):0, x1=inset?Math.ceil(w*.9):w;
+  const y0=inset?Math.floor(h*.1):0, y1=inset?Math.ceil(h*.9):h;
+  for(let y=y0;y<y1;y++) {
+    for(let x=x0;x<x1;x++) {
+      const k=(y*w+x)*4;
+      bins[((px[k]>>4)<<8)|((px[k+1]>>4)<<4)|(px[k+2]>>4)]++;
+    }
+  }
+  let best=0,bestCount=-1;
+  for(let b=0;b<4096;b++) if(bins[b]>bestCount){bestCount=bins[b];best=b;}
+  let sr=0,sg=0,sb=0,n=0;
+  for(let y=y0;y<y1;y++) {
+    for(let x=x0;x<x1;x++) {
+      const k=(y*w+x)*4;
+      if((((px[k]>>4)<<8)|((px[k+1]>>4)<<4)|(px[k+2]>>4))===best) {
+        sr+=px[k];sg+=px[k+1];sb+=px[k+2];n++;
+      }
+    }
+  }
+  const r=n?sr/n:255,g=n?sg/n:255,b=n?sb/n:255;
+  return {r,g,b,gray:(r*3+g*6+b)/10};
+}
+function ink(cell) {
+  const w=cell.width,h=cell.height;
+  const px=cell.getContext('2d',{willReadFrequently:true}).getImageData(0,0,w,h).data;
+  const bg=dominantBg(px,w,h,false);
+  const fg=new Uint8Array(w*h);
+  // 若框線偏移少許，排除貼邊、橫貫幾乎整格的線條。兼顧灰階與色差（如深藍低對比）。
+  const columns=new Uint16Array(w),rows=new Uint16Array(h);
+  for(let i=0;i<w*h;i++) {
+    const k=i*4,r=px[k],g=px[k+1],b=px[k+2];
+    const v=(r*3+g*6+b)/10;
+    const dr=r-bg.r,dg=g-bg.g,db=b-bg.b;
+    if(Math.abs(v-bg.gray)>=64 || dr*dr+dg*dg+db*db>=9216) {
+      fg[i]=1;columns[i%w]++;rows[Math.floor(i/w)]++;
+    }
+  }
+  let left=w,top=h,right=-1,bottom=-1,count=0;
+  const mask=canvas(w,h), ctx=mask.getContext('2d');
+  for(let i=0;i<fg.length;i++) {
+    if (!fg[i]) continue;
+    const x=i%w,y=Math.floor(i/w);
+    if((x<w*.1||x>=w*.9) && columns[x]>=h*.85) continue;
+    if((y<h*.1||y>=h*.9) && rows[y]>=w*.85) continue;
+    left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y);
+    ctx.fillRect(x,y,1,1);count++;
+  }
+  const width=right-left+1,height=bottom-top+1;
+  if (count<10 || count<w*h*.008 || count>w*h*.62 || width<3 || height<4) return null;
+  const out=canvas(28,28).getContext('2d');
+  out.imageSmoothingQuality='high';
+  out.drawImage(mask,left,top,width,height,0,0,28,28);
+  const data=out.getImageData(0,0,28,28).data;
+  return {mask:data.filter((_,i)=>i%4===3),ratio:width/height};
+}
+function similarity(a,b) {
+  if (!a || !b) return 0;
+  let product=0,volume=0;
+  a.mask.forEach((v,i)=>{const u=b.mask[i];product+=2*u*v;volume+=v*v+u*u;});
+  return volume ? Math.max(0,product/volume-Math.min(.3,Math.abs(Math.log(a.ratio/b.ratio))*.2)) : 0;
+}
+function typeSample(symbol,weight,size=36,font=fontStack,offset=0,measure=ink) {
+  const el=canvas(116,64),ctx=el.getContext('2d');
+  ctx.fillStyle='white';ctx.fillRect(0,0,116,64);
+  ctx.fillStyle='#162134';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.font=weight+' '+size+'px '+font;
+  if(size!==36) {ctx.textAlign='left';ctx.textBaseline='alphabetic';}
+  ctx.fillText(symbol,size===36?58:12+offset,32,110);
+  return measure(el);
+}
+// 用背景像素的比例判斷色票。黑字、白字和框線不作為底色。
+const colorNames={orange:'橘黃',yellow:'亮黃',blue:'藍色',uncertain:'疑似橘黃',plain:'一般'};
+function background(el) {
+  const {width:w,height:h}=el;
+  const data=el.getContext('2d',{willReadFrequently:true}).getImageData(0,0,w,h).data;
+  const bg=dominantBg(data,w,h,true);
+  let orange=0,warm=0,yellow=0,blue=0,contrast=0,colorContrast=0;
+  const hist=Array(16).fill(0);
+  for(let i=0;i<data.length;i+=4) {
+    const r=data[i],g=data[i+1],b=data[i+2];
+    const x=(i/4)%w,y=Math.floor(i/4/w);
+    if(x>=w*.1 && x<w*.9 && y>=h*.1 && y<h*.9) {
+      hist[Math.floor((r*3+g*6+b)/160)]++;
+      const dr=r-bg.r,dg=g-bg.g,db=b-bg.b;
+      if(dr*dr+dg*dg+db*db>=9216) colorContrast++;
+    }
+    if(b>r+45 && b>g+12) blue++;
+    if(r<165 || g<95 || r-b<55 || g-b<20) continue;
+    const hue=(r-g)/(r-b);
+    if(hue<.08) yellow++;
+    else if(hue>=.16 && hue<=.62 && r>=190 && r-b>=135 && r-g>=32) orange++;
+    else if(hue<=.74) warm++;
+  }
+  const peak=hist.indexOf(Math.max(...hist));
+  hist.forEach((n,k)=>{if(Math.abs(k-peak)>=3) contrast+=n;});
+  const n=w*h;
+  const color=orange>n*.43?'orange':(warm+orange)>n*.18?'uncertain':
+    blue>n*.4?'blue':yellow>n*.4?'yellow':'plain';
+  return {color,flat:Math.max(contrast,colorContrast)<Math.max(3,n*.003)};
+}
+const kaiAvailable=()=>{
+  const ctx=canvas(10,10).getContext('2d');
+  ctx.font='20px monospace';
+  const width=ctx.measureText('17A*').width;
+  ctx.font='20px "DFKai-SB",monospace';
+  return ctx.measureText('17A*').width!==width;
+};
+function templates(symbol,samples,measure=ink) {
+  const refs=[typeSample(symbol,400,36,fontStack,0,measure),typeSample(symbol,700,36,fontStack,0,measure)];
+  if(measure===ink && samples.has(symbol)) refs.push(samples.get(symbol));
+  // Windows 細小楷體字的筆畫會隨字級和次像素位置改變。
+  if(/^[0-9A-Za-z*＊Ｘ×✕╳]{1,3}$/.test(symbol)) {
+    for(const size of [16,17,18,19,20,22,23,26])
+      for(const offset of [0,.5]) refs.push(typeSample(symbol,700,size,'"DFKai-SB", serif',offset,measure));
+  }
+  // Compact alpha masks generated from synthetic shift labels, never from a roster.
+  if(measure===ink&&Object.hasOwn(portableCodes,symbol)){
+    for(const [packed,ratio] of portableCodes[symbol]){
+      const raw=atob(packed),mask=new Uint8Array(raw.length*2);
+      for(let i=0;i<raw.length;i++){
+        const n=raw.charCodeAt(i);mask[2*i]=(n>>4)*17;mask[2*i+1]=(n&15)*17;
+      }
+      refs.push({mask,ratio});
+    }
+  }
+  return {symbol,refs};
+}
+// 對角線畫叉未必是字型。兩條線都要貫穿四角，且大部分筆畫貼近對角線。
+function crossedOut(candidate) {
+  if(!candidate || candidate.ratio<.38 || candidate.ratio>2.6) return false;
+  let hits=0,total=0;
+  const bands=[new Set(),new Set()];
+  candidate.mask.forEach((a,i)=>{
+    if(a<96) return;
+    const x=i%28,y=Math.floor(i/28);
+    total++;
+    const diagonal=Math.abs(x-y)<=4,back=Math.abs(x+y-27)<=4;
+    if(diagonal) bands[0].add(y);
+    if(back) bands[1].add(y);
+    if(diagonal||back) hits++;
+  });
+  return hits>total*.85 && bands.every(rows=>rows.size>=24);
+}
+function recognize(cells,legend,samples,paid=false,comparePeers=false) {
+  const bank=legend.map(({symbol})=>templates(symbol,samples));
+  if(paid) {
+    const refs=['*','＊','X','x','Ｘ','×','✕','╳'].flatMap(s=>templates(s,samples).refs);
+    bank.push({symbol:'畫休',off:true,refs:[samples.get('畫休'),...refs]});
+  }
+  const matches=cells.map(({el,day,color,flat})=>{
+    const candidate=ink(el);
+    const ranked=bank.map(({symbol,refs,off})=>({symbol,off,score:Math.max(...refs.map(x=>similarity(candidate,x)))})).sort((a,b)=>b.score-a.score);
+    const best=ranked[0],gap=best.score-(ranked[1]?.score||0);
+    const ok=best.score>=.83 && gap>=.09;
+    const cross=paid && !ok && crossedOut(candidate);
+    const off=cross || (ok && best.off);
+    const blank=!candidate && flat;
+    return {day,el,color,blank,off,cross,pending:!ok&&!blank&&!off,score:Math.round(best.score*100),
+      symbol:off?'畫休':ok?best.symbol:'',guess:best.score>.5?best.symbol:''};
+  });
+  // 縮放後相同代號的筆畫偶爾偏移。只用首輪可信且同一人的格子再次核對。
+  if(comparePeers && matches.some(m=>m.pending)) {
+    const peers=matches.filter(m=>m.symbol&&!m.cross).map(m=>({symbol:m.symbol,shape:ink(m.el),el:m.el}));
+    const toneBank=new Map();
+    for(const m of matches) {
+      if(!m.pending || m.score<78 || !m.guess) continue;
+      const shape=ink(m.el);
+      const ranks=bank.map(({symbol,refs})=>({symbol,score:Math.max(
+        ...refs.map(ref=>similarity(shape,ref)),
+        ...peers.filter(p=>p.symbol===symbol).map(p=>similarity(shape,p.shape))
+      )})).sort((a,b)=>b.score-a.score);
+      const best=ranks[0],gap=best.score-(ranks[1]?.score||0);
+      if(best.symbol!==m.guess) continue;
+      let peer=best.score>=.89 && gap>=.09;
+      if(!peer) {
+        // 縮放後輪廓略有偏移時，再比對筆畫灰階。近似的畫休符號仍交由使用者確認。
+        if(best.score<.82 || gap<.05 || m.guess==='畫休') continue;
+        const tones=glyphTones(m.el);
+        peer=gap>=.09 && peers.some(p=>p.symbol===m.guess && glyphCorrelation(tones,glyphTones(p.el))>=.94);
+        if(!peer) {
+          const contenders=ranks.filter(r=>r.score>=best.score-.12);
+          if(contenders.some(r=>r.symbol==='畫休')) continue;
+          const scores=contenders.map(({symbol})=>{
+            if(!toneBank.has(symbol)) toneBank.set(symbol,templates(symbol,samples,glyphTones).refs);
+            return Math.max(...toneBank.get(symbol).map(ref=>glyphCorrelation(tones,ref)));
+          });
+          if(scores[0]<.85 || scores.slice(1).some(score=>scores[0]-score<.12)) continue;
+        }
+      }
+      Object.assign(m,{symbol:m.guess,pending:false,off:m.guess==='畫休',score:Math.round(best.score*100),peer});
+    }
+  }
+  return matches;
+}
+function sampleImage() {
+  const el=canvas(1650,376),ctx=el.getContext('2d');
+  ctx.fillStyle='#f4f8fa';ctx.fillRect(0,0,1650,376);
+  ctx.fillStyle='#123f4b';ctx.font='bold 28px '+fontStack;
+  ctx.fillText('六月排班   /   2026     •     虛構範例',28,45);
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  const rows=['早晚？早早休休短短短短短休休早早早早早休休早早早早早休休早早',
+    '晚晚短休休夜夜早早晚休短休休早晚晚短休休休早早晚休晚休休短短',
+    '休休早晚晚早短休休早早早晚晚休休早晚晚晚短休休短晚早晚早休休'];
+  ctx.font='24px '+fontStack;
+  for(let r=0;r<=3;r++){
+    ctx.fillStyle='#224456';ctx.fillText(['日期','甲','乙','丙'][r],65,116+64*r);
+    for(let c=0;c<30;c++) {
+      const x=126+c*50,y=84+r*64;
+      ctx.fillStyle=r===0?'#214859':r%2?'#ffffff':'#eaf2f4';ctx.fillRect(x,y,50,64);
+      ctx.strokeStyle='#a3b9bf';ctx.strokeRect(x+.5,y+.5,50,64);
+      ctx.fillStyle=r===0?'#fff':'#162134'; ctx.font=(r?'36':'23')+'px '+fontStack;
+      ctx.fillText(r?rows[r-1][c]:String(c+1),x+25,y+32);
+    }
+  }
+  return el;
+}
+function extract(image,area) {
+  const {x,y,w,h,cols,rows,row,from}=area, cw=w/cols,ch=h/rows;
+  if (cw<10||ch<10||x<0||y<0||x+w>image.width+.1||y+h>image.height+.1)
+    throw Error('範圍超出原圖或格子小於 10 像素，請重選較清楚的範圍');
+  const cells=[];
+  for (let i=0;i<cols;i++) {
+    const dx=Math.ceil(cw*.11),dy=Math.ceil(ch*.12);
+    const el=canvas(Math.min(220,Math.round(cw)-2*dx),Math.min(160,Math.round(ch)-2*dy));
+    const ctx=el.getContext('2d');
+    ctx.fillStyle='white';ctx.fillRect(0,0,el.width,el.height);
+    ctx.drawImage(image,Math.round(x+cw*i)+dx,Math.round(y+ch*(row-1))+dy,cw-2*dx,ch-2*dy,0,0,el.width,el.height);
+    cells.push({day:from+i,el,...background(el)});
+  }
+  return cells;
+}
+async function decode(file) {
+  if (!file || file.size>24*1024*1024) throw Error('請選擇 24 MB 以內的 JPG 或 PNG');
+  const sig=new Uint8Array(await file.slice(0,8).arrayBuffer());
+  if (!((sig[0]===255 && sig[1]===216 && sig[2]===255) || sig.join(',')==='137,80,78,71,13,10,26,10'))
+    throw Error('檔案格式不符，僅支援 JPG 或 PNG');
+  let img;
+  try { img=await createImageBitmap(file); }
+  catch {
+    const url=URL.createObjectURL(file);
+    try{
+      img=new Image();img.src=url;await img.decode();
+    }catch{throw Error('圖片已損壞或無法解碼');}
+    finally{URL.revokeObjectURL(url);}
+  }
+  try {
+    if (img.width*img.height>40000000 || Math.max(img.width,img.height)>12000) throw Error('圖片過大，請先裁下班表區域');
+    const el=canvas(img.width,img.height),ctx=el.getContext('2d');
+    ctx.fillStyle='white';ctx.fillRect(0,0,img.width,img.height);
+    ctx.drawImage(img,0,0);return el;
+  } finally {img.close?.();}
+}
+
+// 只對輸入的姓名產生字模。所有座標均由當次圖片的框線推得。
+function bands(flags) {
+  const lines=[];
+  for(let i=0;i<flags.length;i++) {
+    if(!flags[i]) continue;
+    const first=i;
+    while(flags[i+1]) i++;
+    lines.push({first,last:i,mid:Math.round((first+i)/2)});
+  }
+  return lines;
+}
+function gridRows(src) {
+  const {width:w,height:h}=src;
+  const pixels=src.getContext('2d',{willReadFrequently:true}).getImageData(0,0,w,h).data;
+  const dark=new Uint8Array(w*h), horizontal=new Uint8Array(h);
+  for(let y=0;y<h;y++) {
+    let n=0;
+    for(let x=0,i=y*w;x<w;x++,i++) {
+      const k=i*4;
+      const r=pixels[k],g=pixels[k+1],b=pixels[k+2];
+      if(Math.max(r,g,b)<192 || r*3+g*6+b<1200) {dark[i]=1;n++;}
+    }
+    horizontal[y]=n>w*.65;
+  }
+  const lines=bands(horizontal),rows=[];
+  for(let i=1;i<lines.length;i++) {
+    const t=lines[i-1],b=lines[i],top=t.last+1,bottom=b.first;
+    if(bottom-top<8 || bottom-top>w*.17) continue;
+    const vertical=new Uint8Array(w);
+    for(let x=0;x<w;x++) {
+      let n=0;
+      for(let y=top;y<bottom;y++) n+=dark[y*w+x];
+      vertical[x]=n>=(bottom-top)*.84;
+    }
+    const bars=bands(vertical),ym=t.mid<top-(bottom-top)?top:t.mid;
+    // 尋找連續等寬欄，容許欄內筆畫產生的雜訊細線，姓名欄應比日格寬。
+    let best=null;
+    for(let j=0;j+20<bars.length;j++) {
+      const start=bars[j];
+      for(let k=j+1;k<bars.length && k<=j+4;k++) {
+        let pitch=bars[k].mid-start.mid;
+        if(pitch<10 || pitch*20>w) continue;
+        if(bars.some(b=>Math.abs((start.mid-b.mid)-pitch)<pitch*.25)) continue;
+        const leftIdx=bars.findLastIndex(b=>b.mid<=start.mid-pitch*1.25);
+        if(j && leftIdx<0) continue;
+        const edges=[start,bars[k]];
+        let idx=k+1;
+        while(idx<bars.length) {
+          const target=start.mid+pitch*edges.length;
+          while(idx<bars.length && bars[idx].mid<target-pitch*.28) idx++;
+          let pick=-1,diff=pitch*.28;
+          for(let m=idx;m<bars.length && bars[m].mid<=target+pitch*.28;m++) {
+            const d=Math.abs(bars[m].mid-target);
+            if(d<diff){diff=d;pick=m;}
+          }
+          if(pick<0) break;
+          edges.push(bars[pick]);
+          pitch=(bars[pick].mid-start.mid)/(edges.length-1);
+          idx=pick+1;
+        }
+        if(edges.length>=21 && (!best || edges.length>best.edges.length)) {
+          best={top,bottom,y:ym,h:b.mid-ym,edges,left:leftIdx>=0?bars[leftIdx]:undefined,
+            idLeft:leftIdx>0?bars[leftIdx-1]:undefined,pitch};
+        }
+      }
+    }
+    if(best) rows.push(best);
+  }
+  return rows;
+}
+function areaFor(row,count) {
+  return {x:row.edges[0].mid,y:row.y,w:row.edges[count].mid-row.edges[0].mid,h:row.h,
+    rows:1,row:1,from:1,cols:count};
+}
+function patchOf(src,x,y,w,h) {
+  if(w<2||h<2) return null;
+  const el=canvas(w,h);
+  el.getContext('2d',{willReadFrequently:true}).drawImage(src,x,y,w,h,0,0,w,h);
+  return el;
+}
+function rowPatch(src,row,left,right) {
+  const pad=Math.max(1,Math.round((row.bottom-row.top)*.04));
+  return patchOf(src,left,row.top+pad,right-left,row.bottom-row.top-2*pad);
+}
+function dateHeader(src,row,expected,cache) {
+  if(row.edges.length<expected+1 || row.h<10) return false;
+  function check(day) {
+    if(!row.edges[day]) return false;
+    const cell=rowPatch(src,row,row.edges[day-1].last+1,row.edges[day].first);
+    const shape=cell && ink(cell);
+    if(!shape) return false;
+    if(!cache.has(day)){
+      const refs=[];
+      for(const font of ['"DFKai-SB"',fontStack,'Arial'])
+        for(const size of [14,16,18,20,24])
+          for(const weight of [400,700]) refs.push(typeSample(String(day),weight,size,font));
+      cache.set(day,refs);
+    }
+    return cache.get(day).some(ref=>similarity(shape,ref)>.74);
+  }
+  // 分散比對前、中、末段日期，避免把星期、合計或班別列當日期。
+  const points=Array.from({length:11},(_,i)=>2+Math.round(i*(expected-2)/10));
+  if(points.slice(0,4).filter(check).length<2) return false;
+  if(points.filter(check).length<8 || !check(expected)) return false;
+  return expected===31 || !check(expected+1);
+}
+// 密集的相似字在二值遮罩中容易重疊。保留筆畫灰階，另行核對每個字的深淺與空隙。
+function glyphTones(el) {
+  const {width:w,height:h}=el;
+  const px=el.getContext('2d',{willReadFrequently:true}).getImageData(0,0,w,h).data;
+  const gray=dominantBg(px,w,h).gray;
+  let left=w,top=h,right=-1,bottom=-1;
+  for(let i=0;i<w*h;i++){
+    const k=i*4;
+    if(gray-(px[k]*3+px[k+1]*6+px[k+2])/10<70) continue;
+    const x=i%w,y=Math.floor(i/w);
+    left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y);
+  }
+  if(right-left<2 || bottom-top<3) return null;
+  const ctx=canvas(28,28).getContext('2d');
+  ctx.imageSmoothingQuality='high';
+  ctx.drawImage(el,left,top,right-left+1,bottom-top+1,0,0,28,28);
+  const out=ctx.getImageData(0,0,28,28).data;
+  return Float32Array.from({length:784},(_,i)=>(out[i*4]*3+out[i*4+1]*6+out[i*4+2])/10);
+}
+function glyphCorrelation(a,b) {
+  if(!a || !b) return 0;
+  // 中心 26×26 像素的正規化互相關，容許縮放後有一像素對位誤差。
+  let best=0;
+  const n=26*26;
+  for(let dy=-1;dy<=1;dy++) for(let dx=-1;dx<=1;dx++){
+    let s=0,t=0,ss=0,tt=0,st=0;
+    for(let y=1;y<27;y++) for(let x=1;x<27;x++){
+      const p=a[x+y*28],q=b[x+dx+(y+dy)*28];
+      s+=p;t+=q;ss+=p*p;tt+=q*q;st+=p*q;
+    }
+    const norm=Math.sqrt((ss-s*s/n)*(tt-t*t/n));
+    if(norm>0) best=Math.max(best,(st-s*t/n)/norm);
+  }
+  return best;
+}
+function nameBank(target) {
+  return Array.from(target,c=>{
+    const refs=[];
+    for(const font of ['"DFKai-SB"','"MingLiU"',fontStack])
+      for(const size of [20,21,22,24,26])
+        for(const weight of [400,700])
+          refs.push(typeSample(c,weight,size,font,0,el=>({shape:ink(el),tones:glyphTones(el)})));
+    return refs;
+  });
+}
+function nameScore(src,row,bank) {
+  if(!row.left) return null;
+  const start=row.left.last+1,end=row.edges[0].first;
+  const strip=rowPatch(src,row,start,end);
+  if(!strip) return null;
+  const w=strip.width,h=strip.height;
+  const px=strip.getContext('2d').getImageData(0,0,w,h).data;
+  const hist=new Uint16Array(w);
+  let x0=w,x1=0,y0=h,y1=0;
+  for(let i=0;i<w*h;i++){
+    if(px[4*i]+px[4*i+1]+px[4*i+2]>455) continue;
+    const x=i%w,y=Math.floor(i/w);
+    hist[x]++;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);
+  }
+  const step=(x1-x0+1)/bank.length;
+  if(step<7 || step<(y1-y0+1)*.62 || step>(y1-y0+1)*1.65) return null;
+  const parts=[];
+  let l=0;
+  const scores=bank.map((refs,i)=>{
+    const divider=Math.round(x0+(i+1)*step);
+    let r=w;
+    if(i+1<bank.length){
+      r=divider;
+      // 用兩字間筆畫最少的空隙分割。
+      for(let j=divider-Math.floor(step*.15);j<=divider+Math.floor(step*.15);j++)
+        if(hist[j]+hist[j-1]<hist[r]+hist[r-1]) r=j;
+    }
+    const part=patchOf(strip,l,0,r-l,h);l=r;
+    const shape=part && ink(part);
+    parts.push(part);
+    return Math.max(...refs.map(ref=>similarity(shape,ref.shape)));
+  });
+  const mean=scores.reduce((a,b)=>a+b,0)/scores.length;
+  const min=Math.min(...scores);
+  const verified=mean>=.85 && min>=.80 && parts.every((part,i)=>{
+    const tones=glyphTones(part);
+    return bank[i].some(ref=>glyphCorrelation(tones,ref.tones)>=.80);
+  });
+  return {mean,min,scores,verified};
+}
+function idShape(src,row) {
+  if(!row.left) return null;
+  const strip=rowPatch(src,row,row.idLeft?row.idLeft.last+1:0,row.left.first);
+  return strip && ink(strip);
+}
+function locateRows(src,target,count) {
+  const rows=gridRows(src),dates=new Map(),bank=nameBank(target);
+  const hits=[],possible=[],headers=[],fallback=[];
+  let header=null;
+  for(const row of rows) {
+    if(dateHeader(src,row,count,dates)) {
+      header=row;headers.push(row);continue;
+    }
+    const score=nameScore(src,row,bank);
+    if(!score)continue;
+    const aligned=header && row.edges.length>count && row.h>=10 &&
+      Math.abs(header.edges[0].mid-row.edges[0].mid)<row.pitch*.25 &&
+      Math.abs(header.edges[count].mid-row.edges[count].mid)<row.pitch*.25;
+    const match={row,score,header:aligned?header:null,section:headers.length};
+    if(score.mean<.795||score.min<.72){
+      if(aligned&&score.mean>=.67&&score.min>=.60)fallback.push(match);
+      continue;
+    }
+    if(score.verified) hits.push(match);
+    else possible.push(match);
+  }
+  // Missing Windows fonts can lower every score. These candidates always require an explicit selection.
+  if(!kaiAvailable()){
+    for(let section=1;section<=headers.length;section++){
+      if([...hits,...possible].some(m=>m.section===section))continue;
+      const pool=fallback.filter(m=>m.section===section).sort((a,b)=>b.score.mean-a.score.mean);
+      possible.push(...pool.slice(0,3));
+    }
+  }
+  const hasIdCol=hits.some(h=>h.row.idLeft || (h.row.left && h.row.left.first>=12));
+  const ids=hits.map(h=>idShape(src,h.row));
+  const ambiguous=hits.length>1 && (new Set(hits.map(h=>h.section)).size!==hits.length ||
+    (hasIdCol && ids.some(id=>!id || similarity(id,ids[0])<.83)));
+  let detectedDays=0;
+  if(!headers.length) {
+    for(const cand of [31,30,29,28]) {
+      if(cand===count) continue;
+      if(rows.some(row=>dateHeader(src,row,cand,dates))) {detectedDays=cand;break;}
+    }
+  }
+  return {rows,headers,hits,possible,ambiguous,detectedDays};
+}
+
+'use strict';
+const $=id=>document.getElementById(id);
+function node(tag,text,cls) {
+  const el=document.createElement(tag);
+  if (text!==undefined) el.textContent=text;
+  if (cls) el.className=cls;
+  return el;
+}
+function options(el,dict,value) {
+  el.replaceChildren();
+  for(const [id,name] of Object.entries(dict)) el.add(new Option(name,id));
+  el.value=value;
+}
+function label(name,input) {
+  const el=node('label',name);el.append(input);return el;
+}
+function field(data,key,name,kind='text',onchange) {
+  const el=node('input');el.type=kind;el.setAttribute('aria-label',name);el.dataset.field=key;
+  if(kind==='checkbox') el.checked=data[key];
+  else el.value=data[key];
+  if(kind==='number') {el.min=0;el.inputMode='numeric';}
+  if(['start','end'].includes(key)) {el.placeholder='HH:mm';el.maxLength=5;}
+  el.oninput=()=>{
+    data[key]=kind==='checkbox'?el.checked:el.value;
+    if(onchange) onchange();
+  };
+  return el;
+}
+const money=n=>n.toLocaleString('zh-TW',{minimumFractionDigits:2,maximumFractionDigits:2});
+const hours=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
+const current=new Date();
+let month=current.getFullYear()+'-'+String(current.getMonth()+1).padStart(2,'0'), week='1';
+let days=[], ledger=[], image=null, cells=[], samples=new Map(), sampleVersion=0, anchor=null, large=false;
+function setSample(key,shape){samples.set(key,shape);sampleVersion++;}
+function deleteSample(key){if(samples.delete(key)) sampleVersion++;}
+function clearSamples(){if(samples.size){samples.clear();sampleVersion++;}}
+function syncDayColors(d) {
+  d.autoDouble=d.scans.some(s=>s.color==='orange');
+  d.colorReview=!d.autoDouble && d.scans.some(s=>s.color==='uncertain');
+}
+function dayPreferences(d) {
+  return {
+    type:d.type,pair:d.pair,bonusMode:d.bonusMode,
+    ...(d.planManual || ['holiday','in'].includes(d.type)?{plan:d.plan,planManual:!!d.planManual}:{})
+  };
+}
+const defaultLegend=()=>[['早','09:00','18:00',60],['晚','13:00','22:00',60],['短','10:00','14:00',0],['夜','22:00','07:00',60],['休','','',0]]
+  .map(([symbol,start,end,pause])=>({symbol,start,end,pause:String(pause),present:!!start}));
+const splitLegend=()=>[['17','17:15','23:00'],['12','12:00','17:30'],['A','14:45','17:30'],['休','','']]
+  .map(([symbol,start,end])=>({symbol,start,end,pause:'0',present:!!start,paidBreak:true}));
+let legend=splitLegend();
+const splitMode=()=>$('preset').value==='split';
+function loadPreset(mode) {
+  const split=mode==='split';
+  $('preset').value=mode;
+  $('presetHint').hidden=!split;
+  $('provisional').checked=split;
+  $('scanMode').value=split?'merge':'replace';
+  legend=split?splitLegend():defaultLegend();
+  clearSamples();showSamples();drawLegend();refresh();
+}
+$('preset').onchange=()=>{
+  const mode=$('preset').value;
+  if(confirm('重設圖例、取樣、匯入方式及暫按平日選項？已填班段將保留。')) loadPreset(mode);
+  else $('preset').value=mode==='split'?'classic':'split';
+};
+$('provisional').onchange=refresh;
+function validLegend() {
+  if(!legend.length) throw Error('請新增班別');
+  const names=new Set();
+  for (const v of legend) {
+    if(!v.symbol.trim()||v.symbol.trim()!==v.symbol||v.symbol.length>3||names.has(v.symbol)) throw Error('代號請填 1 至 3 字，不重複、不留空白');
+    if(splitMode() && (isOffMark(v.symbol)||v.symbol==='畫休')) throw Error('＊ 與 X 已固定為畫休，請使用其他代號');
+    names.add(v.symbol);
+    try{shiftInfo(v);}catch(e){throw Error(v.symbol+' 班 ‧ '+e.message);}
+  }
+  return legend;
+}
+function updateLegend() {
+  if(parsedEvents.length&&typeof applyGoogleEvents==='function')applyGoogleEvents(parsedEvents);
+  const selected=$('train').value;
+  $('train').replaceChildren(new Option('選擇代號後，點下方原圖格',''));
+  for (const v of legend) if (v.symbol) $('train').add(new Option(v.symbol,v.symbol));
+  if(splitMode()) $('train').add(new Option('畫休（＊、X）','畫休'));
+  $('train').value=Array.from($('train').options).some(x=>x.value===selected)?selected:'';
+  try{validLegend();$('legendError').textContent='';}catch(e){$('legendError').textContent=e.message;}
+  ledger.forEach((ui,i)=>{if(ui.root.open) edit(i);});
+  if(ledger.some(ui=>ui.root.open)) refresh();
+}
+function drawLegend() {
+  $('legendSection').classList.toggle('paid',splitMode());
+  $('legendHint').textContent=splitMode()?'有薪休息不扣工時。＊、X、× 等為畫休，只略過該格。':'休息填無薪分鐘，休假勾選休假。';
+  $('legend').replaceChildren();
+  legend.forEach((v,i)=>{
+    const row=node('div',undefined,'mapping'), name=field(v,'symbol','班別代號','text',()=>{clearSamples();showSamples();updateLegend();});
+    name.maxLength=3;row.append(name);
+    for(const [k,t] of [['start','上班'],['end','下班'],['pause','休息分鐘']]) {
+      if(k==='pause' && v.paidBreak) continue;
+      const input=field(v,k,t,k==='pause'?'number':'text',updateLegend);
+      input.disabled=!v.present;row.append(input);
+    }
+    const off=node('input');off.type='checkbox';off.checked=!v.present;off.setAttribute('aria-label','休假');
+    off.onchange=()=>{v.present=!off.checked;drawLegend();};
+    const del=node('button','×');del.setAttribute('aria-label','刪除圖例 '+v.symbol);
+    del.onclick=()=>{deleteSample(v.symbol);legend.splice(i,1);drawLegend();showSamples();};
+    row.append(off,del);$('legend').append(row);
+  });
+  updateLegend();
+}
+$('add').onclick=()=>{legend.push({symbol:'',start:'09:00',end:'18:00',pause:splitMode()?'0':'60',paidBreak:splitMode(),present:true});drawLegend();$('legend').lastChild.firstChild.focus();};
+function setShift(d,v,index=0,meta={}) {
+  shiftInfo(v);
+  const {symbol,start,end,pause,present}=v;
+  const target=shiftsOf(d)[index];
+  Object.assign(target,{symbol,start,end,pause,present,paidBreak:!!v.paidBreak,
+    source:meta.source!==undefined?meta.source:(target.source||''),
+    edited:meta.edited!==undefined?meta.edited:!!target.edited});
+  if(!target.edited) target.importedSymbol=target.source && present?symbol:'';
+  // 使用者自行把相同代號加回時，重新連結原列，後續刪除與重掃才有一致的來源。
+  if(meta.edited && present && !target.source) {
+    const restored=d.scans.find(m=>m.symbol===symbol && d.removedSources.includes(m.source));
+    if(restored) {
+      target.source=restored.source;
+      target.importedSymbol=symbol;
+      d.removedSources=d.removedSources.filter(source=>source!==restored.source);
+      restored.resolution='已手動加回';
+    }
+  }
+  d.ready=true;
+  updatePlan(d);
+}
+function updatePlan(d,force=false) {
+  if(!force && (d.planManual || ['holiday','in'].includes(d.type))) return;
+  try { d.plan=String(Math.min(480,dayInfo(d).minutes)); }
+  catch { if(!d.planManual) d.plan=''; }
+}
+function appendShift(d,v,source='',edited=false) {
+  if(!v.present && d.ready) {
+    if(v.symbol==='畫休' && !d.present && !d.more.length) {
+      d.symbol=v.symbol;if(source) d.source=source;
+    }
+    return;
+  }
+  if(shiftsOf(d).some(s=>s.present && s.start===v.start && s.end===v.end)) return;
+  if(d.present || d.more.length || d.edited) {
+    d.more.push(emptyShift());
+    setShift(d,v,d.more.length,{source,edited});
+  } else setShift(d,v,0,{source,edited});
+}
+function removeSourceShifts(d,source) {
+  const all=shiftsOf(d);
+  const kept=all.filter(s=>s.source!==source && (s.present || s.edited));
+  if(kept.length) {
+    const [first,...rest]=kept;
+    Object.assign(d,{symbol:first.symbol,start:first.start,end:first.end,pause:first.pause,
+      present:first.present,paidBreak:!!first.paidBreak,source:first.source||'',edited:!!first.edited,
+      importedSymbol:first.importedSymbol||''});
+    d.more=rest;
+    d.ready=true;
+  } else {
+    const otherScan=d.scans.some(s=>!s.header && s.source!==source && !s.pending);
+    const otherOff=d.scans.some(s=>!s.header && s.source!==source && s.off);
+    Object.assign(d,{...emptyShift(),symbol:otherOff?'畫休':otherScan?'休':'',source:'',edited:false,importedSymbol:''});
+    d.more=[];
+    d.ready=otherScan;
+  }
+  updatePlan(d);
+}
+// 換圖合併時只帶入手填或改過的班段，不複製舊圖切格和自動底色。
+function retainedDay(old,sameSheet) {
+  const d=Object.assign(blankDay(),dayPreferences(old));
+  d.calendarKeys=old.calendarKeys?.slice();
+  if(sameSheet) d.removedSources=old.removedSources.slice();
+  for(const s of shiftsOf(old)) {
+    if(!s.edited && (s.source || !old.ready)) continue;
+    const {symbol,start,end,pause,present,paidBreak}=s;
+    const keep={symbol,start,end,pause,present,paidBreak,edited:true,
+      importedSymbol:s.importedSymbol||'',source:sameSheet?s.source||'':''};
+    if(d.ready) d.more.push(keep);
+    else Object.assign(d,keep,{ready:true});
+  }
+  if(d.ready) updatePlan(d);
+  return d;
+}
+function dropShift(d,index) {
+  const {source}=shiftsOf(d)[index];
+  if(source && !d.removedSources.includes(source)) {
+    d.removedSources.push(source);
+    const scan=d.scans.find(s=>s.source===source);
+    if(scan) scan.resolution='已手動移除';
+  }
+  if(index>0) d.more.splice(index-1,1);
+  else Object.assign(d,d.more.shift()||{...emptyShift(),symbol:'休',source:'',edited:true});
+  updatePlan(d);
+}
+const timeLabel=n=>hours(n%1440).padStart(5,'0')+(n>=1440?' ⁺¹':'');
+const rangesLabel=r=>r.ranges.map(([a,b])=>timeLabel(a)+'–'+timeLabel(b)).join('、');
+const pendingScan=d=>d.scans.some(m=>m.pending);
+const assumed=d=>!d.type && $('provisional').checked && d.ready && !pendingScan(d);
+const typeLabel=d=>assumed(d)?'暫按平日':types[d.type];
+function copyCell(c) {
+  if(!c) return node('small','—');
+  const el=canvas(c.width,c.height);
+  el.getContext('2d').drawImage(c,0,0);el.className='thumb';return el;
+}
+function edit(i) {
+  const d=days[i],ui=ledger[i],box=ui.box;
+  const redraw=()=>{edit(i);refresh();};
+  const error=e=>{ui.notes.textContent=e.message;ui.notes.hidden=false;};
+  box.replaceChildren();
+  const reset=node('button','清空此日');
+  reset.onclick=()=>{if(confirm('清空這天的班段、日別與原圖切格？')){days[i]=blankDay();redraw();}};
+  const head=node('div',undefined,'between');
+  head.append(node('b',(i+1)+' 日明細'),reset);box.append(head);
+  for(const m of d.scans) {
+    const line=node('div',undefined,'brand scan');
+    const result=m.header?'日期列':m.blank?'空白':m.off?'畫休（略過此格）':m.symbol?'辨識 '+m.symbol:'未辨識'+(m.guess?'（候選 '+m.guess+'）':'');
+    line.append(copyCell(m.el),node('p',m.source+' · '+colorNames[m.color]+' · '+result+
+      (m.header||m.blank?'':m.cross?' · 對角畫叉':' · '+m.score+'%'+(m.peer?'（同列比對）':''))+(m.resolution?' · 已確認 '+m.resolution:'')));
+    box.append(line);
+    if(m.pending) {
+      const resolve=node('select');resolve.dataset.field='resolve';
+      resolve.add(new Option('確認此格含義',''));
+      resolve.add(new Option('此格無班或已另行填入','skip'));
+      if(splitMode()) resolve.add(new Option('畫休（*、＊、X、×）','off'));
+      legend.forEach((v,j)=>resolve.add(new Option('採用 '+v.symbol,String(j))));
+      resolve.onchange=()=>{
+        if(!resolve.value) return;
+        try {
+          const v=resolve.value==='skip'?{...emptyShift(),symbol:'休'}:
+            resolve.value==='off'?markedOff():validLegend()[Number(resolve.value)];
+          appendShift(d,v,m.source||'',true);m.pending=false;m.resolution=resolve.value==='skip'?'無需新增':v.symbol;
+          redraw();
+        }catch(e){error(e);}
+      };
+      box.append(label('未定義符號，確認前整日暫不計薪',resolve));
+    }
+  }
+  const group=node('div',undefined,'fields');
+  const kind=node('select');kind.dataset.field='type';options(kind,types,d.type);
+  kind.onchange=()=>{
+    d.type=kind.value;
+    if(['in','holiday'].includes(d.type) && !d.planManual) {
+      let cur=0,ok=false;
+      try { cur=Math.min(480,dayInfo(d).minutes);ok=true; } catch {}
+      if(ok && (d.plan==='' && (d.ready || cur>0) || (d.plan==='0' && cur>0))) d.plan=String(cur);
+    }
+    redraw();
+  };
+  const bonus=node('select');bonus.dataset.field='bonusMode';
+  options(bonus,{auto:'自動 · '+(d.autoDouble?'雙倍':d.colorReview?'待核色，暫一般':'一般'),yes:'整日雙倍',no:'一般，不補差'},d.bonusMode);
+  bonus.onchange=()=>{d.bonusMode=bonus.value;refresh();};
+  group.append(label('當日日別',kind),label('自訂雙倍待遇',bonus));
+  if(['in','holiday'].includes(d.type)) group.append(label('原排正常分鐘（無班 0）',field(d,'plan','原排分鐘','number',()=>{d.planManual=true;refresh();})));
+  if(['out','in'].includes(d.type)) group.append(label('調移對應日（跨月留空）',field(d,'pair','調移對應日','number',refresh)));
+  box.append(group);
+  if(['in','holiday'].includes(d.type)) box.append(node('p','請核對原約定正常分鐘。若原班放假，保留原班並取消實際出勤。'));
+  shiftsOf(d).forEach((shift,j)=>{
+    const segment=node('div',undefined,'segment');
+    const picker=node('select');picker.dataset.field='shift';picker.setAttribute('aria-label','第 '+(j+1)+' 班代號');
+    picker.add(new Option(shift.symbol?'重選班別（'+shift.symbol+'）':'選擇班別',''));
+    legend.forEach((v,k)=>picker.add(new Option(v.symbol+' '+(v.present?v.start+'–'+v.end:'休假'),String(k))));
+    if(splitMode()) picker.add(new Option('畫休（*、＊、X、×）','off'));
+    picker.add(new Option('自行輸入時段','custom'));
+    picker.onchange=()=>{
+      try {
+        if(!picker.value) return;
+        if(picker.value==='custom') {
+          Object.assign(shift,{...emptyShift(splitMode()),symbol:'自訂',present:true,source:shift.source||'',edited:true});
+          d.ready=true;
+        } else setShift(d,picker.value==='off'?markedOff():validLegend()[Number(picker.value)],j,{edited:true});
+        const pending=d.scans.filter(m=>m.pending);
+        if(pending.length===1 && !d.more.length && !d.scans.some(m=>m.symbol)) {
+          pending[0].pending=false;pending[0].resolution=shift.symbol;
+        }
+        redraw();
+      }catch(e){error(e);}
+    };
+    const present=field(shift,'present','實際出勤','checkbox',()=>{
+      d.ready=true;shift.edited=true;if(!shift.symbol) shift.symbol='自訂';
+      if(!shift.start && shift.present) {shift.pause='0';shift.paidBreak=splitMode();shift.symbol='自訂';}
+      updatePlan(d);redraw();
+    });
+    const top=node('div',undefined,'between');
+    top.append(label('第 '+(j+1)+' 班　實際出勤 ',present));
+    if(d.more.length) {
+      const del=node('button','移除此班');del.dataset.remove=j;
+      del.onclick=()=>{dropShift(d,j);redraw();};top.append(del);
+    }
+    segment.append(top,picker);
+    if(shift.present){
+      const times=node('div',undefined,'fields times');
+      for (const [key,title] of [['start','上班 HH:mm'],['end','下班 HH:mm'],['pause','無薪休息（分）']]) {
+        if(key==='pause' && shift.paidBreak) continue;
+        times.append(label(title,field(shift,key,title,key==='pause'?'number':'text',()=>{shift.symbol='自訂';shift.edited=true;updatePlan(d);refresh();})));
+      }
+      segment.append(times);
+    }
+    box.append(segment);
+  });
+  const add=node('button','＋ 新增班段','quiet');add.dataset.add='shift';
+  add.onclick=()=>{
+    const shift={...emptyShift(splitMode()),present:true,source:'',edited:true};
+    if(d.present || d.more.length) d.more.push(shift);
+    else Object.assign(d,shift);
+    d.ready=true;redraw();box.querySelectorAll('[data-field=shift]')[d.more.length].focus();
+  };
+  ui.notes=node('div',undefined,'notice');ui.calc=node('p',undefined,'calculation');
+  box.append(add,ui.notes,ui.calc);
+}
+function explain(r,d,rate) {
+  if(!r || r.error) return '此日未納入試算';
+  const lines=[];
+  if(r.minutes) lines.push('合併 '+rangesLabel(r)+'（空檔 '+r.gap+' 分不計）',
+    '各班共 '+r.gross+' 分 − 重疊 '+r.overlap+' 分'+(r.paidBreak?'（休息照薪）':' − 無薪休息 '+r.pause+' 分')+' = 實到 '+hours(r.minutes));
+  lines.push('正常 '+hours(r.normal)+'、加班 '+hours(r.extra)+' ｜ '+r.formula,
+    '底薪 '+money(r.base)+' ＋ 加班費 '+money(r.ot)+' ＋ 假日工資 '+money(r.holiday)+' = 法定試算 '+money(r.statutory)+' 元');
+  if(doubleDay(d)) lines.push('自訂雙倍下限 '+r.minutes+' 分 ÷ 60 × '+rate+' × 2 = '+money(r.floor)+' 元',
+    '法定試算 '+money(r.statutory)+' ＋ 補差 '+money(r.supplement)+' = 應發 '+money(r.total)+' 元');
+  return lines.join('\n');
+}
+function buildDays() {
+  $('days').replaceChildren();
+  const p=period(month,week);
+  ledger=days.map((d,i)=>{
+    const root=node('details',undefined,'date'),line=node('summary',undefined,'line');
+    root.id='day'+(i+1);
+    const date=node('span',String(i+1).padStart(2,'0'));
+    date.append(node('small','週'+dow[(p.first+i)%7]));
+    const picture=node('span'),name=node('span'),actual=node('span'),pay=node('span',undefined,'money'),box=node('div',undefined,'edit');
+    line.append(date,picture,name,actual,pay);root.append(line,box);$('days').append(root);
+    root.ontoggle=()=>{if (ledger[i]?.root===root) {if(root.open) edit(i);else box.replaceChildren();refresh();}};
+    return {root,box,name,picture,actual,pay};
+  });
+  renderGrid();
+}
+function refresh() {
+  let result,problem='';
+  const provisional=days.filter(assumed).length;
+  $('assumption').textContent=provisional?'有 '+provisional+' 日暫按平日。請核對日別，橘黃底只設定雙倍下限。':'';
+  try {
+    const inputs=days.map(d=>assumed(d)?{...d,type:'work'}:d);
+    result=compute(inputs,month,week,$('rate').value,$('prior').value,$('next').value);
+  }
+  catch(e){problem=e.message;}
+  const sum=result?.sum;
+  $('monthTitle').textContent=month+'　稅前應發試算（NT$）';
+  $('total').textContent=sum?'$ '+money(sum.total):'—';
+  for (const key of ['count','minutes','normal','extra','base','ot','holiday','statutory','supplement'])
+    $(key).textContent=!sum?'—':key==='count'?sum.count+' 天':(['minutes','normal','extra'].includes(key)?hours(sum[key]):'$ '+money(sum[key]));
+  const reviews=result?.records.filter(r=>r.notes.length).length||0;
+  $('status').textContent=!sum?'未能試算':(provisional||result.pending||reviews||result.flags.length?'暫計　':'已試算　')+result.pending+' 日待確認未計入 ‧ '+reviews+' 日待核對'+(provisional?' ‧ '+provisional+' 日暫按平日':'');
+  const alerts=$('alerts');alerts.replaceChildren();
+  if(problem) alerts.textContent=problem;
+  else if(result.flags.length){
+    const msg=node('details');msg.append(node('summary',result.flags[0]+(result.flags.length>1?'　另 '+(result.flags.length-1)+' 項':'')));
+    result.flags.slice(1).forEach(t=>msg.append(node('div',t)));alerts.append(msg);
+  }
+  $('attendance').classList.toggle('listing',listing);
+  $('showList').textContent=listing?'返回選日':'逐日清單';
+  let hidden=0;
+  ledger.forEach((ui,i)=>{
+    const d=days[i],r=result?.records[i], tag=$('filter').value;
+    ui.root.hidden=!ui.root.open && ((tag==='todo'&&!r?.error)||(tag==='review'&&!r?.notes.length)||(tag==='worked'&&!r?.minutes));
+    if(ui.root.hidden) hidden++;
+    if(ui.cell!==d.match?.el || !ui.picture.firstChild) {
+      ui.cell=d.match?.el;ui.picture.replaceChildren(copyCell(ui.cell));
+    }
+    const active=shiftsOf(d).filter(v=>v.present);
+    const codes=active.map(v=>v.symbol||'自訂').join('＋')||d.symbol;
+    updateCell(i,d,r,codes);
+    const title=pendingScan(d)?'圖格待確認':d.ready?codes+' · '+typeLabel(d):'班別待確認';
+    ui.name.replaceChildren(node('strong',title));
+    ui.name.append(node('small',active.length?(r?.minutes?rangesLabel(r):active.map(v=>v.start+'–'+v.end).join('、')):
+      pendingScan(d)?'未定義符號':d.ready?'未出勤':types[d.type]));
+    if(doubleDay(d)) ui.name.append(node('small','整日雙倍','double'));
+    if(d.colorReview && d.bonusMode==='auto') ui.name.append(node('small','底色待核對','double'));
+    ui.actual.textContent=r&&!r.error?hours(r.minutes):'—';
+    ui.pay.className=r?.error||r?.notes.length?'money todo':'money';
+    ui.pay.textContent=!r?'—':r.error?'待確認':money(r.total);
+    if(r?.notes.length) ui.pay.append(node('small','待核對'));
+    if(ui.root.open && ui.notes) {
+      ui.notes.textContent=problem||r.error||r.notes.join('。');
+      ui.notes.hidden=!ui.notes.textContent;
+      ui.calc.textContent=explain(r,d,$('rate').value);
+    }
+  });
+  $('listMsg').textContent=hidden===days.length?'此篩選沒有符合的日期':'';
+  $('clearHeader').hidden=!days.some(d=>d.scans.some(s=>s.header));
+}
+function boundaries(old){
+  const p=period(month,week);
+  for (const [id,labelId,n,title] of [['prior','preLabel',p.before,'前月末'],['next','tailLabel',p.after,'次月初']]) {
+    $(labelId).hidden=!n;$(labelId).firstChild.textContent=title+n+' 日正常分';
+    $(id).max=Math.min(2400,n*480);$(id).value=old?.[id]||'';
+  }
+  refresh();
+}
+options($('week'),Object.fromEntries([...dow].map((t,i)=>[i,'星期'+t])),week);
+$('week').onchange=()=>{week=$('week').value;boundaries();};
+for(const id of ['rate','prior','next']) $(id).oninput=refresh;
+$('filter').onchange=()=>{ledger.forEach(ui=>ui.root.open=false);refresh();};
+$('bulk').onclick=()=>{
+  if(!confirm('請確認已另選所有例假、休息日及國定假日。其餘未指定日別全部按平日計算？')) return;
+  days.forEach((d,i)=>{if(!d.type){d.type='work';if(ledger[i].root.open) edit(i);}});refresh();
+};
+$('noShift').onclick=()=>{
+  if(!confirm('只將尚未填班也未匯入個人列的日期設為無出勤。疑義格仍須個別確認。')) return;
+  days.forEach((d,i)=>{if(!d.ready&&!d.present&&d.scans.every(m=>m.header)){setShift(d,{symbol:'休',present:false,start:'',end:'',pause:'0'});if(ledger[i].root.open) edit(i);}});
+  refresh();
+};
+$('hideThumbs').onchange=()=>document.body.classList.toggle('no-thumbs',$('hideThumbs').checked);
+$('print').onclick=()=>{$('filter').value='all';refresh();window.print();};
+
+let sequence=0,reuse=null;
+// 解碼請求會被取消，同圖重新選檔則需要沿用原來的區域與手改紀錄。
+let fileEpoch=0,decoding=false,sheet=0,appliedSheet=0;
+const regions=[];
+function clearRegions(){
+  reuse=null;regions.length=0;$('regions').replaceChildren();$('reuse').hidden=true;
+}
+function sameImage(a,b) {
+  if(!a || a.width!==b.width || a.height!==b.height) return false;
+  if(a===b) return true;
+  // 逐帶比較解碼後的像素。同檔名、同尺寸不代表同一張圖，不保留額外的圖片或指紋。
+  const ctx=el=>el.getContext('2d',{willReadFrequently:true});
+  const left=ctx(a),right=ctx(b);
+  for(let y=0;y<a.height;y+=64) {
+    const h=Math.min(64,a.height-y);
+    const p=new Uint32Array(left.getImageData(0,y,a.width,h).data.buffer);
+    const q=new Uint32Array(right.getImageData(0,y,a.width,h).data.buffer);
+    for(let i=0;i<p.length;i++) if(p[i]!==q[i]) return false;
+  }
+  return true;
+}
+function rowRect(a) {
+  const ch=a.h/a.rows;
+  return {x:a.x,y:a.y+(a.row-1)*ch,w:a.w,h:ch,from:a.from,cols:a.cols};
+}
+function sameRegion(r1,r2) {
+  if(r1.from!==r2.from || r1.cols!==r2.cols) return false;
+  const ix=Math.max(0,Math.min(r1.x+r1.w,r2.x+r2.w)-Math.max(r1.x,r2.x));
+  const iy=Math.max(0,Math.min(r1.y+r1.h,r2.y+r2.h)-Math.max(r1.y,r2.y));
+  const inter=ix*iy, union=r1.w*r1.h+r2.w*r2.h-inter;
+  return union>0 && inter/union>=.7;
+}
+function removeHeaderRegions() {
+  for(let i=regions.length-1;i>=0;i--) {
+    if(regions[i].header) {regions[i].button.remove();regions.splice(i,1);}
+  }
+}
+function registerArea(area,header) {
+  const rect=rowRect(area);
+  const existing=regions.find(r=>r.header===header && sameRegion(r.rect,rect));
+  if(existing) {
+    existing.area={...area};existing.rect=rect;
+    return existing.source;
+  }
+  const source=(header?'日期列 ':'班表區 ')+(++sequence);
+  const entry={source,header,rect,area:{...area}};
+  const b=node('button',source+' · '+area.from+'–'+(area.from+area.cols-1)+' 日');
+  b.onclick=()=>{
+    if(header) $('scanMode').value='header';
+    else if($('scanMode').value==='header') $('scanMode').value='merge';
+    const {x,y,w,h,rows,row,from,cols}=entry.area;
+    setArea(x,y,w,h,rows,row,from,cols);
+  };
+  entry.button=b;
+  $('regions').append(b);regions.push(entry);
+  return source;
+}
+function showSamples(){
+  $('learned').textContent=samples.size?'已學習 '+[...samples.keys()].join('、')+'（再點可替換）':'';
+}
+function setArea(x,y,w,h,rows,row,from,cols){
+  Object.entries({x,y,w,h,rows,row,from,cols}).forEach(([id,v])=>{if(v!==undefined) $(id).value=v;});
+  reuse=null;anchor=null;drawImage();
+}
+function readArea() {
+  const a={};
+  for(const [id,max] of [['x',image.width],['y',image.height],['w',image.width],['h',image.height],['rows',200],['row',200],['from',days.length],['cols',days.length]]) {
+    a[id]=integer($(id).value,['x','y'].includes(id)?0:1,max);
+  }
+  if(a.row>a.rows) throw Error('我的列不能超過總列數');
+  if(a.from+a.cols-1>days.length) throw Error('日期超出當月，請調整首格與天數');
+  return a;
+}
+function drawImage(){
+  if(!image) return;
+  $('exampleArea').hidden=!(image.width===1650 && image.height===376 && days.length>=30);
+  const preview=$('preview'),s=Math.min(1,2400/image.width,2000/image.height);
+  preview.width=Math.round(s*image.width);preview.height=Math.round(s*image.height);
+  const ctx=preview.getContext('2d');
+  ctx.scale(s,s);ctx.drawImage(image,0,0);
+  $('tiles').replaceChildren();$('scan').disabled=true;$('feedback').textContent='';
+  if(anchor) {
+    ctx.fillStyle='#ed6310';ctx.beginPath();ctx.arc(anchor.x,anchor.y,7/s,0,2*Math.PI);ctx.fill();
+    $('hint').textContent='已標左上角，請點右下角完成框選。';return;
+  }
+  try {
+    const a=readArea();
+    cells=extract(image,a);
+    const ch=a.h/a.rows,cw=a.w/a.cols,y=a.y+(a.row-1)*ch;
+    ctx.strokeStyle='#dc6212';ctx.lineWidth=3/s;ctx.strokeRect(a.x,a.y,a.w,a.h);
+    ctx.fillStyle='rgba(0,160,109,.2)';ctx.fillRect(a.x,y,a.w,ch);
+    ctx.lineWidth=1.5/s;ctx.strokeStyle='#018263';
+    $('hint').textContent='綠色為第 '+a.row+' 列 ‧ 對應 '+a.from+' 至 '+(a.from+a.cols-1)+' 日';
+    cells.forEach(({day,el,color},i)=>{
+      ctx.strokeRect(a.x+cw*i,y,cw,ch);
+      const b=node('button',day+' 日');b.append(el);
+      if(color!=='plain') b.append(node('small',colorNames[color],color==='orange'||color==='uncertain'?'double':''));
+      b.onclick=()=>{
+        const key=$('train').value,shape=ink(el);
+        try {
+          validLegend();
+          if(!key) throw Error('請先選取樣班別');
+          if(!shape) throw Error('圖樣不清楚，請調整框線或手動修正');
+          setSample(key,shape);showSamples();$('feedback').textContent='已用 '+day+' 日學習「'+key+'」';
+        }catch(e){$('feedback').textContent=e.message;}
+      };
+      $('tiles').append(b);
+    });
+    $('scan').disabled=false;
+  }catch(e){$('hint').textContent=e.message;}
+}
+function loadImage(el,title,auto=false){
+  fileEpoch++;decoding=false;resetLookup();
+  if(!sameImage(image,el)){
+    sheet++;lastImport='';clearSamples();showSamples();clearRegions();
+  }
+  image=el;
+  $('imageZone').hidden=false;$('imageError').textContent='';$('filename').textContent=title;
+  large=false;$('preview').style.width='100%';$('zoom').textContent='放大';
+  setArea(0,0,image.width,image.height,1,1,1,days.length);
+  if(auto) autoLookup();
+}
+async function takeFile(file) {
+  if(!file) return;
+  const epoch=++fileEpoch;
+  decoding=true;resetLookup();
+  try{
+    const img=await decode(file);
+    if(epoch!==fileEpoch) return;
+    loadImage(img,file.name,true);
+  }catch(e){
+    if(epoch!==fileEpoch) return;
+    decoding=false;$('imageError').textContent=e.message+'。保留先前資料。';
+    if(image) notice('已保留先前圖片，可重新比對或手動框選。');
+  }
+}
+$('choose').onclick=()=>$('file').click();
+$('file').onchange=()=>{takeFile($('file').files[0]);$('file').value='';};
+$('drop').ondragover=e=>e.preventDefault();
+$('drop').ondrop=e=>{e.preventDefault();takeFile(e.dataTransfer.files[0]);};
+$('clear').onclick=()=>{
+  fileEpoch++;decoding=false;
+  image=null;cells=[];clearSamples();$('preview').width=0;$('tiles').replaceChildren();
+  $('imageZone').hidden=true;$('filename').textContent='';$('imageError').textContent='';
+  clearRegions();resetLookup();lastImport='';anchor=null;
+  days.forEach((d,i)=>{
+    if(pendingScan(d)) d.ready=false;
+    d.scans=[];syncDayColors(d);if(ledger[i].root.open)edit(i);
+  });refresh();
+};
+$('clearHeader').onclick=()=>{
+  removeHeaderRegions();
+  days.forEach((d,i)=>{
+    d.scans=d.scans.filter(s=>!s.header);
+    syncDayColors(d);
+    if(ledger[i].root.open) edit(i);
+  });
+  $('feedback').textContent='已清除日期列底色，並依剩餘班表格重算雙倍標記。';
+  refresh();
+};
+$('exampleArea').onclick=()=>setArea(126,148,1500,192,3,1,1,30);
+$('demo').onclick=()=>{
+  if(!confirm('載入虛構範例會重設 2026 年 6 月明細、時薪、班別圖例與原圖，確定繼續？')) return;
+  startMonth('2026-06',1,true);week='1';$('week').value=week;$('rate').value='210';boundaries();loadPreset('classic');
+  $('next').value='1440';refresh();
+  loadImage(sampleImage(),'六月虛構班表 ‧ 甲乙丙');$('exampleArea').click();
+  $('feedback').textContent='範例已框選甲列，按辨識後請手動確認第 3 日。';
+};
+$('full').onclick=()=>setArea(0,0,image.width,image.height);
+$('pick').onclick=()=>{reuse=null;anchor=null;drawImage();$('hint').textContent='請在原圖點選左上角。';};
+$('reuse').onclick=()=>{
+  try{
+    const a=readArea();reuse={...a,h:Math.round(a.h/a.rows)};anchor=null;
+    $('scanMode').value='merge';$('scan').disabled=true;
+    $('hint').textContent='請點下一區本人列的中央，沿用欄位及列高。';
+    $('viewport').scrollIntoView({block:'center'});
+  }catch(e){$('feedback').textContent=e.message;}
+};
+$('zoom').onclick=()=>{large=!large;$('preview').style.width=large?Math.max(850,image.width)+'px':'100%';$('zoom').textContent=large?'縮小':'放大';};
+$('preview').onclick=e=>{
+  const rect=e.target.getBoundingClientRect();
+  const x=Math.round((e.clientX-rect.left)/rect.width*image.width),y=Math.round((e.clientY-rect.top)/rect.height*image.height);
+  if(reuse) {
+    const top=Math.max(0,Math.min(image.height-reuse.h,Math.round(y-reuse.h/2)));
+    setArea(reuse.x,top,reuse.w,reuse.h,1,1,reuse.from,reuse.cols);
+    return;
+  }
+  if(!anchor||x<=anchor.x||y<=anchor.y){anchor={x,y};drawImage();}
+  else setArea(anchor.x,anchor.y,x-anchor.x,y-anchor.y);
+};
+for (const id of ['x','y','w','h','from','cols','rows','row']) $(id).oninput=()=>{anchor=null;reuse=null;drawImage();};
+function applyMatch(d,m,mode){
+  if(mode==='replace') {
+    const old=d;
+    d=blankDay();
+    Object.assign(d,dayPreferences(old));
+    d.removedSources=old.removedSources.slice();
+    d.scans=old.scans.filter(s=>s.header);
+    syncDayColors(d);
+  }
+  const prev=d.scans.find(s=>s.source===m.source);
+  const retrained=!!prev && !m.header && prev.sampleVersion!==m.sampleVersion;
+  if(prev && !prev.pending && !retrained && mode==='merge') return d;
+  const removed=!m.header && d.removedSources.includes(m.source);
+  // 換圖後同日同代號若已手改，沿用手改時間，避免再加一次未修改的原班。
+  const keepEdited=!m.header && shiftsOf(d).find(s=>s.edited && (s.source===m.source ||
+    (!s.source && m.symbol && s.importedSymbol===m.symbol)));
+  if(keepEdited) keepEdited.source=m.source;
+  if(prev) {
+    d.scans.splice(d.scans.indexOf(prev),1);
+    if(retrained && mode==='merge' && !removed && !keepEdited) removeSourceShifts(d,m.source);
+  }
+  if(removed || keepEdited) {
+    m.pending=false;
+    m.resolution=removed?'已手動移除':'已保留手改';
+    if(!d.ready) setShift(d,{...emptyShift(),symbol:'休'});
+  }
+  d.scans.push(m);
+  syncDayColors(d);
+  if(!removed && !keepEdited) {
+    if(m.symbol) appendShift(d,m.off?markedOff():legend.find(v=>v.symbol===m.symbol),m.source);
+    else if(m.blank && !m.header && !d.ready) setShift(d,{...emptyShift(),symbol:'休'},0,{source:m.source,edited:false});
+  }
+  return d;
+}
+$('scan').onclick=()=>{
+  try {
+    if(decoding) throw Error('正在讀取新圖片，請稍候。');
+    const a=readArea(),mode=$('scanMode').value,header=mode==='header';
+    const matches=header?cells.map(c=>({...c,header:true})):recognize(cells,validLegend(),samples,splitMode());
+    const changed=appliedSheet!==0 && appliedSheet!==sheet;
+    if(changed && !confirm('已換圖。套用後會清除整月舊圖匯入的班段與底色，保留手改班段、日別、手填原排分鐘與手動倍率。繼續？')) return;
+    if(mode==='replace' && matches.some(m=>days[m.day-1].ready||days[m.day-1].match)&&!confirm('覆蓋選定日期的班段與實到時間？已指定的日別、手填原排分鐘與手動倍率會保留。')) return;
+    if(changed) {
+      days=days.map(d=>retainedDay(d,false));
+      buildDays();
+    }
+    appliedSheet=sheet;
+    if(header) {
+      removeHeaderRegions();
+      days.forEach((d,i)=>{
+        d.scans=d.scans.filter(s=>!s.header);
+        syncDayColors(d);
+        if(ledger[i].root.open) edit(i);
+      });
+    }
+    const source=registerArea(a,header);
+    let preserved=0,updated=0;
+    matches.forEach(m=>{
+      const i=m.day-1;
+      const prev=days[i].scans.find(s=>s.source===source);
+      if(mode==='merge' && prev && !prev.pending) {
+        if(prev.sampleVersion===sampleVersion) preserved++;
+        else updated++;
+      }
+      m.source=source;m.sampleVersion=sampleVersion;days[i]=applyMatch(days[i],m,mode);
+      if(ledger[i].root.open)edit(i);
+    });
+    const orange=matches.filter(m=>m.color==='orange').map(m=>m.day);
+    $('reuse').hidden=header;
+    $('feedback').textContent=source+' · '+(header?'已取代並套用日期底色，切回合併，請重新框選班段。':
+      '匹配 '+matches.filter(m=>m.symbol&&!m.off).length+' 格、畫休 '+matches.filter(m=>m.off).length+' 格、空白 '+matches.filter(m=>m.blank).length+' 格、待確認 '+matches.filter(m=>m.pending).length+' 格。')+
+      (orange.length?'橘黃底 '+orange.join('、')+' 日。':'')+
+      (updated?'已依新取樣重掃更新此區 '+updated+' 格（保留其他列與手改）。':'')+
+      (preserved?'重掃同一區已保留 '+preserved+' 格，僅重試待確認格。':'')+'請核對逐日明細。';
+    if(header) $('scanMode').value='merge';
+    $('filter').value='all';refresh();
+  } catch(e){$('feedback').textContent=e.message;}
+};
+
+// 首次預填只在使用者的本機副本啟用。通用版不含姓名。
+const initialPerson='';
+const memoryKey='salary.person.'+location.pathname;
+function personValue(){
+  return $('person').value.normalize('NFKC').replace(/\s+/g,'');
+}
+function rememberPerson(forget) {
+  const value=forget?'':personValue();
+  if(!forget && !value){$('memory').textContent='請先輸入完整姓名。';return;}
+  try {
+    if(forget && !initialPerson) localStorage.removeItem(memoryKey);
+    else localStorage.setItem(memoryKey,value);
+    $('memory').textContent=forget?'已清除記住的姓名。':'已記在此瀏覽器的本機儲存空間。';
+  }catch{
+    $('memory').textContent='此瀏覽器禁止本機儲存，變更只在本頁有效。';
+  }
+}
+try { $('person').value=localStorage.getItem(memoryKey)??initialPerson; }
+catch { $('person').value=initialPerson; }
+$('remember').onclick=()=>rememberPerson(false);
+$('forget').onclick=()=>{$('person').value='';rememberPerson(true);invalidateLookup();};
+$('person').oninput=()=>{$('memory').textContent='';invalidateLookup();};
+let lookupEpoch=0,lastImport='';
+function resetLookup(){
+  lookupEpoch++;
+  $('candidates').replaceChildren();
+  $('autoPanel').hidden=true;$('manualTools').hidden=false;
+  $('acceptRows').hidden=true;$('acceptRows').onclick=null;
+  $('progress').value=0;$('autoResult').textContent='';
+  $('autoPanel').classList.remove('warn');
+}
+function notice(text,warn=false){
+  $('autoPanel').hidden=false;
+  $('progress').value=100;
+  $('autoResult').textContent=text;
+  $('autoPanel').classList.toggle('warn',warn);
+}
+function invalidateLookup(){
+  resetLookup();
+  if(image) notice('姓名已變更，原有明細保留。可重新比對目前圖片或手動框選。');
+}
+$('manual').onclick=()=>{
+  lookupEpoch++;$('manualTools').hidden=false;
+  $('acceptRows').hidden=true;$('acceptRows').onclick=null;
+  $('candidates').replaceChildren();notice('手動模式。請核對框線、首格日期與天數。');
+  $('viewport').scrollIntoView({block:'center'});
+};
+$('findRows').onclick=()=>autoLookup();
+const busyTick=()=>new Promise(done=>setTimeout(done,20));
+function existingWork(){return days.some(d=>d.ready||d.match||d.symbol||d.plan||d.type||d.bonusMode!=='auto');}
+function describeRows(rows) {
+  const all=rows.flatMap(r=>r.matches);
+  const worked=all.filter(m=>m.symbol&&!m.off && legend.some(v=>v.symbol===m.symbol&&v.present));
+  const unresolved=all.filter(m=>m.pending).length;
+  return {worked,unresolved,text:rows.length+' 列 · '+worked.length+' 個班段 · '+all.filter(m=>m.off).length+
+    ' 格畫休 · '+all.filter(m=>m.blank).length+' 格空白 · '+unresolved+' 格待確認'};
+}
+function rowSummary(data) {
+  if(!data) return '';
+  const worked=data.matches.filter(m=>m.symbol&&!m.off && legend.some(v=>v.symbol===m.symbol&&v.present)).length;
+  const off=data.matches.filter(m=>m.off).length;
+  const pend=data.matches.filter(m=>m.pending).length;
+  const doubles=data.matches.filter((m,i)=>m.color==='orange'||data.header[i].color==='orange').map(m=>m.day);
+  return ' · '+worked+' 班、'+off+' 畫休'+(pend?'、'+pend+' 待確認':'')+(doubles.length?'、雙倍 '+doubles.join('、')+' 日':'');
+}
+function lookupPreview(src,match,data){
+  const {row,section,score,header}=match;
+  const line=node('label',undefined,'candidate');
+  const choose=node('input');choose.type='checkbox';choose.disabled=!header;
+  const name=rowPatch(src,row,row.idLeft?row.idLeft.last+1:Math.max(0,row.left.mid-row.pitch),row.edges[0].first);
+  const text=(header?'第 '+section+' 區':'日期欄不完整')+' · 姓名相似度 '+Math.round(100*score.mean)+'%'+rowSummary(data);
+  line.append(choose,name,node('span',text));
+  $('candidates').append(line);
+  return choose;
+}
+function prepareRow(src,match) {
+  const a=areaFor(match.row,days.length);
+  const matches=recognize(extract(src,a),validLegend(),samples,splitMode(),true);
+  const header=extract(src,areaFor(match.header,days.length)).map(c=>({...c,header:true}));
+  return {a,matches,header,match};
+}
+function importKey(rows) {
+  // 只在記憶體比對這批班段與日期色彩，不保留姓名或圖片指紋。
+  return JSON.stringify([month,rows.map(r=>r.matches.map((m,i)=>[m.symbol,m.pending,m.color,r.header[i].color]))]);
+}
+function commitRows(rows,explicit){
+  const summary=describeRows(rows);
+  if(!rows.length){notice('請先核對並勾選自己的列。原有明細保留。',true);return;}
+  const same=appliedSheet===sheet;
+  if(explicit && !confirm('只套用已勾選的 '+rows.length+' 列？將取代本月圖片辨識班段，保留手改班段、日別、手填原排分鐘與手動倍率。')) return;
+  const next=days.map(d=>retainedDay(d,same));
+  for(const {a,matches,header} of rows) {
+    const source=registerArea(a,false);
+    matches.forEach((m,i)=>{
+      applyMatch(next[i],{...header[i],source:source+' 日期列',sampleVersion},'auto');
+      applyMatch(next[i],{...m,source,sampleVersion},'auto');
+    });
+  }
+  days=next;appliedSheet=sheet;lastImport=importKey(rows);
+  $('filter').value='all';buildDays();refresh();
+  const {x,y,w,h,cols}=rows[0].a;
+  setArea(x,y,w,h,1,1,1,cols);
+  $('reuse').hidden=false;
+  $('acceptRows').hidden=true;$('acceptRows').onclick=null;
+  $('candidates').replaceChildren();
+  for(const r of rows) {
+    const box=lookupPreview(image,r.match,r);
+    box.checked=true;box.disabled=true;
+  }
+  const marked=days.flatMap((d,i)=>doubleDay(d)?[i+1]:[]);
+  notice('已套用 '+summary.text+'。\n'+(marked.length?'整日雙倍 '+marked.join('、')+' 日。':'未套用雙倍。')+
+    ' 請核對月份、姓名及日別。',!!summary.unresolved);
+}
+async function autoLookup() {
+  if(decoding) return;
+  resetLookup();
+  const src=image,target=personValue(),epoch=lookupEpoch;
+  if(!src) return;
+  if(!target) {notice('輸入姓名再按「重新比對姓名」，或直接手動框選。原有明細保留。');return;}
+  if(!/^[\p{Script=Han}]{2,5}$/u.test(target)) {notice('自動比對支援 2 到 5 個中文字。請確認完整姓名，或改用手動框選。',true);return;}
+  $('manualTools').hidden=true;$('autoPanel').hidden=false;
+  const tick=async(value,text)=>{
+    $('progress').value=value;$('autoResult').textContent=text;
+    await busyTick();
+    return epoch===lookupEpoch && src===image;
+  };
+  try {
+    if(!await tick(10,'正在檢查格線、日期欄與姓名欄…')) return;
+    const found=locateRows(src,target,days.length);
+    const {headers,hits,possible,ambiguous}=found;
+    const candidates=[...hits,...possible].sort((a,b)=>a.row.y-b.row.y);
+    if(!headers.length) {
+      const hint=found.detectedDays?'圖片日期列為 '+found.detectedDays+' 日，與目前選擇的月份（'+days.length+' 日）不符，請先切換月份後重新比對，或手動框選。':'找不到與本月相符的完整日期列。請確認月份、圖片邊界與清晰度，或手動框選。';
+      notice(hint+'未套用圖片，原有明細保留。',true);return;
+    }
+    if(!candidates.length) {
+      notice('找不到相符姓名。請確認姓名、字型及姓名欄是否完整，或手動框選。未套用圖片，原有明細保留。',true);return;
+    }
+    const staged=[];
+    for(const [i,c] of candidates.entries()){
+      if(!await tick(45+Math.floor(45*i/candidates.length),'找到 '+candidates.length+' 個候選列，正在核對第 '+(i+1)+' 列的班別與底色…')) return;
+      if(c.header) staged.push(prepareRow(src,c));
+    }
+    const stats=describeRows(staged);
+    let reason='';
+    if(candidates.length!==staged.length) reason='部分列缺少完整日期，請改用完整圖片或手動核對。';
+    else if(ambiguous) reason='同區出現同名，或不同區的編號無法確認一致。';
+    else if(possible.length) reason='姓名有相近字或不夠清楚。';
+    else if(stats.unresolved) reason='班別有未確認的格子。';
+    else if(!stats.worked.length) reason='未辨識到出勤班段，請確認這些列是否正確。';
+    else if(lastImport===importKey(staged) && existingWork()) reason='與上次匯入相同，已保留原有班段與手動修正。';
+    else if(existingWork()) reason='本月已有資料，請先確認是否要取代。';
+    if(!reason){commitRows(staged,false);return;}
+    notice('候選 '+stats.text+'。\n'+reason+' 目前未套用，月計保留原值。',true);
+    const options=candidates.map(c=>{
+      const data=staged.find(r=>r.match===c);
+      return {box:lookupPreview(src,c,data),data};
+    });
+    $('acceptRows').hidden=!staged.length;
+    $('acceptRows').onclick=()=>{
+      if(epoch!==lookupEpoch || image!==src) return;
+      const selected=options.filter(o=>o.box.checked && o.data).map(o=>o.data);
+      commitRows(selected,true);
+    };
+  }catch(e) {
+    if(epoch===lookupEpoch) notice('辨識中止，原有明細保留。'+e.message+'。可改用手動框選。',true);
+  }
+}
+
+
+// 一個分頁內按月保留明細，原始圖片只保留最近一張供重新比對。
+const months=new Map();
+let selected=1, buttons=[], listing=false;
+const two=n=>String(n).padStart(2,'0');
+const monthOf=d=>d.getFullYear()+'-'+two(d.getMonth()+1);
+const mobile=matchMedia('(max-width: 960px)');
+const panels=Array.from(document.querySelectorAll('nav [data-open]'));
+function openPanel(id) {
+  for(const button of panels){
+    const active=id===button.dataset.open;
+    button.setAttribute('aria-expanded',String(active));
+    button.setAttribute('aria-controls',button.dataset.open);
+    $(button.dataset.open).hidden=!active;
+  }
+  $('legendSection').hidden=id!=='settings';
+  $('goCalendar').hidden=!id;
+  if(id==='events'&&typeof onOpenEventsPanel==='function')onOpenEventsPanel();
+}
+for(const button of panels) button.onclick=()=>{
+  const id=button.dataset.open;
+  openPanel(!$(id).hidden && mobile.matches?'':id);
+  if(mobile.matches) button.parentElement.scrollIntoView({block:'start'});
+};
+openPanel(mobile.matches?'':'roster');
+mobile.addEventListener('change',()=>{if(!mobile.matches&&panels.every(b=>$(b.dataset.open).hidden))openPanel('roster');});
+$('goCalendar').onclick=()=>{if(mobile.matches)openPanel('');$('attendance').scrollIntoView({block:'start'});};
+$('breakdown').onclick=()=>{
+  const active=$('report').classList.toggle('expanded');
+  $('breakdown').setAttribute('aria-expanded',String(active));
+  $('breakdown').textContent=active?'收起明細 ⌃':'薪資明細 ⌄';
+};
+function saveMonth(){
+  if(!days.length)return;
+  months.set(month,{days,selected,appliedSheet,lastImport,prior:$('prior').value,next:$('next').value,
+    rate:$('rate').value,week,provisional:$('provisional').checked,preset:$('preset').value,
+    legend:legend.map(v=>({...v})),regions:regions.slice(),imageId:sheet});
+}
+function startMonth(value,day,reset=false){
+  period(value,week);
+  saveMonth();
+  const old=reset?null:months.get(value);
+  resetLookup();invalidateEvents();fileEpoch++;decoding=false;anchor=null;
+  lastImport=old?.lastImport||'';appliedSheet=old?.appliedSheet||0;
+  month=value;
+  if(old){
+    week=old.week;$('week').value=week;$('rate').value=old.rate;
+    $('preset').value=old.preset;$('provisional').checked=old.provisional;
+    $('presetHint').hidden=!splitMode();legend=old.legend;
+  }
+  const p=period(month,week),now=new Date();
+  for(const id of ['month','eventMonth'])$(id).value=value;
+  selected=day||old?.selected||(monthOf(now)===value?now.getDate():1);
+  days=old?.days||Array.from({length:p.count},blankDay);
+  $('cols').value=p.count;$('from').value=1;$('filter').value='all';
+  $('scanMode').value=splitMode()?'merge':'replace';
+  clearRegions();
+  if(old?.imageId===sheet) for(const reg of old.regions){regions.push(reg);$('regions').append(reg.button);}
+  listing=false;buildDays();drawLegend();boundaries(old);
+  if(image) {drawImage();notice('已切換月份，若要套用目前圖片，請重新比對姓名。');}
+  if(typeof onMonthChanged==='function')onMonthChanged(month);
+}
+function changeMonth(value) {
+  try {period(value,week);if(value!==month) startMonth(value);}
+  catch(e){alert(e.message);}
+  for(const id of ['month','eventMonth'])$(id).value=month;
+}
+for(const id of ['month','eventMonth'])$(id).onchange=e=>changeMonth(e.target.value);
+for(let y=1900;y<=2199;y++)$('jumpYear').add(new Option(y+' 年',String(y)));
+for(let m=1;m<=12;m++)$('jumpNumber').add(new Option(m+' 月',two(m)));
+function showMonthMenu(open){
+  $('jumpMonth').hidden=!open;$('calendarTitle').setAttribute('aria-expanded',String(open));
+  [$('jumpYear').value,$('jumpNumber').value]=month.split('-');
+}
+$('calendarTitle').onclick=()=>showMonthMenu($('jumpMonth').hidden);
+$('jumpApply').onclick=()=>{
+  changeMonth($('jumpYear').value+'-'+$('jumpNumber').value);
+  showMonthMenu(false);
+};
+function shiftMonth(offset,day){
+  const p=period(month,week);
+  const next=new Date(p.y,p.m-1+offset,1);
+  if(next.getFullYear()>=1900&&next.getFullYear()<=2199) startMonth(monthOf(next),day);
+}
+$('prevMonth').onclick=()=>shiftMonth(-1);
+$('nextMonth').onclick=()=>shiftMonth(1);
+$('today').onclick=()=>{
+  const d=new Date();
+  if(monthOf(d)!==month) startMonth(monthOf(d),d.getDate());
+  else selectDay(d.getDate());
+};
+function selectDay(day){
+  showMonthMenu(false);
+  selected=day;listing=false;
+  $('filter').value='all';
+  ledger.forEach(({root},i)=>{root.open=i+1===selected;});
+  edit(selected-1);refresh();
+  const root=ledger[selected-1].root;
+  if(root.getBoundingClientRect().top>window.innerHeight-175) root.scrollIntoView({block:'start'});
+}
+$('showList').onclick=()=>{
+  if(listing)selectDay(selected);
+  else {
+    listing=true;ledger.forEach(({root})=>{root.open=false;});refresh();
+  }
+};
+for(const t of dow)$('weekdays').append(node('span',t));
+function renderGrid(){
+  const p=period(month,week);
+  showMonthMenu(false);$('calendar').replaceChildren();buttons=[];
+  $('calendarMonth').textContent=p.y+'年'+p.m+'月';
+  $('prevMonth').disabled=month==='1900-01';$('nextMonth').disabled=month==='2199-12';
+  for(let day=1-p.first;day<=Math.ceil((p.count+p.first)/7)*7-p.first;day++){
+    const date=new Date(p.y,p.m-1,day);
+    const b=node('button'),digit=node('span',date.getDate()),code=node('small'),mark=node('b');
+    b.append(digit,code,mark);$('calendar').append(b);
+    if(day<1||day>p.count){
+      b.className='outside';b.setAttribute('aria-label',monthOf(date)+'-'+two(date.getDate()));
+      b.disabled=day<1?$('prevMonth').disabled:$('nextMonth').disabled;
+      b.onclick=()=>shiftMonth(day<1?-1:1,date.getDate());
+    }else {
+      b.dataset.day=day;b.onclick=()=>selectDay(day);
+      b.setAttribute('aria-controls','day'+day);buttons.push({b,mark,code});
+    }
+  }
+  $('filter').value='all';
+  ledger[selected-1].root.open=!listing;
+  if(!listing)edit(selected-1);
+}
+function updateCell(i,d,r,codes){
+  const {b,mark,code}=buttons[i],now=new Date(),today=monthOf(now)===month&&i+1===now.getDate();
+  const worked=!!r?.minutes, double=doubleDay(d),pending=!!(pendingScan(d)||d.ready&&(!r||r.error)||d.colorReview&&d.bonusMode==='auto');
+  b.className=[today?'now':'',worked?'worked':'',double?'twice':'',pending?'pending':''].join(' ');
+  b.setAttribute('aria-pressed',String(i+1===selected));
+  const text=pendingScan(d)?'待確認':d.ready?(codes||'休'):d.type?types[d.type]:'';
+  code.textContent=text.replaceAll('＋','+');
+  mark.textContent=(pending?'? ':'')+(double?'×2':worked?'●':'');
+  b.setAttribute('aria-label',month+'-'+two(i+1)+' 週'+dow[(period(month,week).first+i)%7]+' '+text+
+    (worked?' 出勤 '+hours(r.minutes)+' '+money(r.total)+' 元':'')+(double?' 整日雙倍':'')+(pending?' 待確認':''));
+  ledger[i].root.classList.toggle('chosen',i+1===selected);
+}
+
+// Google Calendar API event normalizer (Asia/Taipei timezone).
+// No browser storage, remote requests or DOM access in the parser.
+const CalendarData=(()=>{
+  const home='Asia/Taipei',dayMs=86400000;
+  const fmt=new Map();
+  const pad=n=>String(n).padStart(2,'0');
+  const dateKey=t=>t.year+'-'+pad(t.month)+'-'+pad(t.day);
+  function clock(ms,zone=home){
+    if(!Number.isFinite(ms))throw Error('無效的活動日期');
+    if(!fmt.has(zone))fmt.set(zone,new Intl.DateTimeFormat('en-GB',{
+      timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',
+      hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'
+    }));
+    const out={};
+    for(const p of fmt.get(zone).formatToParts(ms))if(p.type!=='literal')out[p.type]=Number(p.value);
+    return out;
+  }
+  const utc=t=>Date.UTC(t.year,t.month-1,t.day,t.hour||0,t.minute||0,t.second||0);
+  function zoneTime(t,zone){
+    const wall=utc(t);
+    if(zone==='UTC'||t.isDate)return wall;
+    let ms=wall;
+    for(let i=0;i<4;i++){
+      const diff=wall-utc(clock(ms,zone));
+      if(!diff)return ms;
+      ms+=diff;
+    }
+    throw Error('活動時間落在時區跳時區間，請先確認');
+  }
+  function taipeiIso(ms){
+    const t=clock(ms,home);
+    return dateKey(t)+'T'+pad(t.hour)+':'+pad(t.minute)+':'+pad(t.second)+'+08:00';
+  }
+  function bounds(month){
+    const [y,m]=month.split('-').map(Number);
+    const start=zoneTime({year:y,month:m,day:1},home);
+    const end=zoneTime({year:y+(m===12?1:0),month:m===12?1:m+1,day:1},home);
+    return {start,end};
+  }
+  // Query Google API with +-1 day buffer around Asia/Taipei month bounds so all-day events
+  // on calendars with non-Taipei timezone settings are never clipped; frontend filters strictly.
+  function fetchWindow(month){
+    const {start,end}=bounds(month);
+    return {timeMin:taipeiIso(start-dayMs),timeMax:taipeiIso(end+dayMs),start,end};
+  }
+  function collect(month){
+    const rows=[],{start,end}=bounds(month);
+    function add({title,uid,original,begin,finish,allDay,tentative,calendarId,calendarName}){
+      if(rows.length>=3000)throw Error('本月活動超過 3000 筆，請減少勾選的日曆');
+      const base={
+        title:(title||'').trim().slice(0,400),
+        tentative:!!tentative,
+        calendarId:calendarId||'',
+        calendarName:calendarName||'',
+        key:JSON.stringify([uid,original??begin])
+      };
+      if(allDay){
+        // RFC 5545 / Google Calendar end.date is exclusive, including multi-day all-day events.
+        const low=Math.max(begin,Date.parse(month+'-01T00:00:00Z'));
+        for(let ms=low;ms<(finish||begin+dayMs)&&ms<end+dayMs;ms+=dayMs){
+          const date=new Date(ms).toISOString().slice(0,10);
+          if(date.startsWith(month))rows.push({...base,date,allDay:true,start:'',end:''});
+        }
+        return;
+      }
+      if(begin<start||begin>=end)return;
+      const a=clock(begin),b=finish&&clock(finish),date=dateKey(a);
+      const hm=t=>pad(t.hour)+':'+pad(t.minute);
+      const duration=finish-begin;
+      const valid=b&&duration>0&&duration<dayMs&&duration%60000===0&&!a.second&&!b.second&&utc(b)-utc(a)===duration;
+      rows.push({...base,date,start:hm(a),end:valid?hm(b):'',overnight:!!valid&&dateKey(b)!==date});
+    }
+    return {rows,add,start,end};
+  }
+  function google(items,month,meta={}){
+    const sink=collect(month);
+    const epoch=v=>v?.date?Date.parse(v.date+'T00:00:00Z'):Date.parse(v?.dateTime);
+    for(const e of items){
+      if(e.status==='cancelled'||!e.start)continue;
+      const begin=epoch(e.start);
+      if(!Number.isFinite(begin))throw Error('Google 活動日期不完整');
+      sink.add({
+        title:e.summary,
+        uid:e.iCalUID||e.id,
+        original:e.originalStartTime?epoch(e.originalStartTime):undefined,
+        begin,
+        finish:epoch(e.end),
+        allDay:!!e.start.date,
+        tentative:e.status==='tentative'||!!e.endTimeUnspecified,
+        calendarId:meta.calendarId||e._calendarId||'',
+        calendarName:meta.calendarName||e._calendarName||''
+      });
+    }
+    return sink.rows;
+  }
+  return {google,bounds,fetchWindow};
+})();
+
+// Google Calendar event classification, deduplication, auto-sync and pending review.
+const DEFAULT_KEYWORDS='班、上班、打工、值班、17、12、A、shift、work';
+const MODE_STORAGE_KEY='muse_salary.google_match_mode';
+const KEYWORDS_STORAGE_KEY='muse_salary.google_keywords';
+
+let eventEpoch=0,parsedEvents=[],googleMatchMode='keywords',googleModeManual=false;
+
+function loadMatchPrefs(){
+  try{
+    const savedMode=localStorage.getItem(MODE_STORAGE_KEY);
+    if(savedMode==='all'||savedMode==='keywords'){
+      googleMatchMode=savedMode;
+      googleModeManual=true;
+    }
+    const savedKw=localStorage.getItem(KEYWORDS_STORAGE_KEY);
+    if(savedKw!==null)$('keywords').value=savedKw;
+  }catch{}
+  renderMatchMode();
+}
+function renderMatchMode(){
+  const all=googleMatchMode==='all';
+  $('modeAll').setAttribute('aria-pressed',String(all));
+  $('modeKeywords').setAttribute('aria-pressed',String(!all));
+  $('keywordsWrap').hidden=all;
+  $('matchHint').textContent=all?
+    '適合專屬「上班／班表」日曆，除明確休假／請假外，全部活動都算上班。':
+    '只計算標題含以下關鍵字或班別代號（17、12、A）的活動，適合與私人行程共用的主日曆。';
+}
+function setMatchMode(mode,persist=true){
+  if(mode!=='all'&&mode!=='keywords')return;
+  googleMatchMode=mode;
+  if(persist){
+    googleModeManual=true;
+    try{localStorage.setItem(MODE_STORAGE_KEY,mode);}catch{}
+  }
+  renderMatchMode();
+  if(parsedEvents.length)applyGoogleEvents(parsedEvents);
+}
+
+function invalidateEvents(message=''){
+  $('applyEvents').onclick=null;
+  eventEpoch++;parsedEvents=[];
+  $('eventRows').replaceChildren();$('eventPreview').hidden=true;
+  if(message!==undefined)$('eventStatus').textContent=message;
+  return eventEpoch;
+}
+
+function clearAutoGoogleShifts(){
+  let changed=false;
+  days.forEach((d,i)=>{
+    const autoSources=shiftsOf(d).filter(s=>s.source&&s.source.startsWith('gcal:')&&!s.edited).map(s=>s.source);
+    if(!autoSources.length)return;
+    changed=true;
+    const removedKeys=new Set();
+    for(const src of autoSources){
+      removeSourceShifts(d,src);
+      removedKeys.add(src.slice(5));
+    }
+    if(d.calendarKeys?.length){
+      d.calendarKeys=d.calendarKeys.filter(k=>!removedKeys.has(k));
+    }
+    if(ledger[i]?.root.open)edit(i);
+  });
+  return changed;
+}
+
+function classify(row){
+  const normalize=x=>x.normalize('NFKC').toUpperCase().trim();
+  const title=normalize(row.title);
+  if(googleMatchMode==='all'){
+    if(/(?:^|[\s（(【\[])(休假|請假|取消|不用上班|不上班|免上班|放假|休班|停班|排休|補休|無班|非上班|病假|事假|特休|OFF)(?:$|[\s）)】\]])/i.test(title))return;
+  }else{
+    if(/休假|請假|取消|不用上班|不上班|免上班|放假|休班|停班|排休|補休|無班|下班|非上班|病假|事假|特休|OFF\b/.test(title))return;
+  }
+  const keywords=$('keywords').value.split(/[、,，;；\n]+/).map(normalize).filter(Boolean);
+  const hit=keywords.some(k=>title.includes(k));
+  const token=title.replace(/\d{1,2}[:/]\d{1,2}(?::\d{2})?/g,' ').split(/[^\p{L}\p{N}]+/u);
+  const shifts=legend.filter(v=>v.present&&v.symbol&&(
+    token.includes(normalize(v.symbol))||['班','上班','值班','工作','排班','打工'].some(k=>
+      title===normalize(v.symbol)+k||title===k+normalize(v.symbol))));
+  if(googleMatchMode==='keywords'&&!hit&&!shifts.length)return;
+  const one=shifts.length===1?shifts[0]:null;
+  const same=one&&row.start===one.start&&row.end===one.end;
+  const eventShift=row.start&&row.end?{
+    symbol:same?one.symbol:'日曆',
+    start:row.start,
+    end:row.end,
+    present:true,
+    pause:same?one.pause:'0',
+    paidBreak:same?one.paidBreak:splitMode()
+  }:null;
+  const day=Number(row.date.slice(-2)),d=days[day-1];
+  if(!d)return;
+  const overlapsEdit=eventShift&&shiftsOf(d).some(s=>s.present&&s.edited&&
+    (s.start===eventShift.start||s.end===eventShift.end||(one&&one.symbol===s.importedSymbol)));
+  const explicitOff=d.ready&&!shiftsOf(d).some(v=>v.present)&&!d.scans.some(s=>s.off);
+  const conflict=overlapsEdit||row.tentative||explicitOff||pendingScan(d)||/待定|可能|暫定|[?？]/.test(title);
+  return {row,day,one,eventShift,conflict};
+}
+
+function alreadyFilled(day,v,key){
+  const d=days[day-1];
+  return d.calendarKeys?.includes(key)||shiftsOf(d).some(s=>s.present&&s.start===v.start&&s.end===v.end);
+}
+
+function applyGoogleEvents(events){
+  parsedEvents=events;
+  clearAutoGoogleShifts();
+  const matches=events.map(classify).filter(Boolean)
+    .sort((a,b)=>a.row.date.localeCompare(b.row.date)||a.row.start.localeCompare(b.row.start));
+  const autoApplied=[],pending=[],seenSlots=new Set(),seenKeys=new Set();
+  let skippedDup=0;
+  try{validLegend();}catch(e){$('eventStatus').textContent=e.message;refresh();return;}
+
+  for(const item of matches){
+    const {row,day,eventShift,conflict}=item;
+    const d=days[day-1];
+    const gcalSource='gcal:'+row.key;
+    if(d.removedSources?.includes(gcalSource)){skippedDup++;continue;}
+    if(seenKeys.has(day+'|'+row.key)||d.calendarKeys?.includes(row.key)){skippedDup++;continue;}
+    if(eventShift){
+      const slot=day+'|'+eventShift.start+'|'+eventShift.end;
+      if(seenSlots.has(slot)||alreadyFilled(day,eventShift,row.key)){skippedDup++;continue;}
+      if(!conflict){
+        try{
+          shiftInfo(eventShift);
+          appendShift(d,eventShift,gcalSource,false);
+          (d.calendarKeys??=[]).push(row.key);
+          seenSlots.add(slot);
+          seenKeys.add(day+'|'+row.key);
+          autoApplied.push({day,eventShift});
+          continue;
+        }catch{}
+      }
+    }
+    seenKeys.add(day+'|'+row.key);
+    pending.push(item);
+  }
+
+  ledger.forEach((ui,i)=>{if(ui.root.open)edit(i);});
+  refresh();
+
+  $('eventRows').replaceChildren();
+  $('eventPreview').hidden=!pending.length;
+
+  const autoDays=new Set(autoApplied.map(x=>x.day)).size;
+  const parts=[];
+  if(autoApplied.length){
+    parts.push(month+' 已自動同步 '+autoDays+' 天、'+autoApplied.length+' 個班段');
+  }else if(pending.length){
+    parts.push(month+' 找到 '+pending.length+' 筆全天／待確認活動，請於下方選班');
+  }else if(skippedDup){
+    parts.push(month+' 的 Google 活動皆已存在於月曆（略過 '+skippedDup+' 筆重複）');
+  }else{
+    parts.push(month+' 沒有符合條件的活動（本月共讀取 '+events.length+' 筆，可切換「全部活動都算上班」或調整關鍵字）。');
+  }
+  if(autoApplied.length&&skippedDup)parts.push('略過 '+skippedDup+' 筆重複');
+  if(autoApplied.length&&pending.length)parts.push('另有 '+pending.length+' 筆全天／待確認請於下方選班');
+  $('eventStatus').textContent=parts.join('；');
+
+  if(!pending.length)return;
+
+  const choices=[];
+  for(const {row,day,one,eventShift} of pending){
+    const box=node('div',undefined,'event'),check=node('input');check.type='checkbox';
+    const top=node('label');
+    const calPrefix=row.calendarName?'['+row.calendarName+'] ':'';
+    top.append(check,node('span',day+' 日　'+calPrefix+(row.title||'（無標題）')));
+    const time=row.allDay?'全天':eventShift?row.start+'–'+row.end+(row.overnight?'（隔日）':''):'時間不完整';
+    const note=node('p',time+(one?'　建議班別 '+one.symbol:'')+'　· 待確認');
+    const picker=node('select');picker.setAttribute('aria-label',day+' 日確認班段');
+    const values=[];
+    picker.add(new Option('選擇班別或時段',''));
+    function addOpt(v,text){picker.add(new Option(text,String(values.length)));values.push({...v});}
+    if(eventShift)addOpt(eventShift,'活動 '+time+'　休息 '+eventShift.pause+' 分');
+    for(const v of legend)if(v.present)addOpt(v,v.symbol+'　'+v.start+'–'+v.end);
+    check.disabled=true;
+    box.append(top,note,picker);
+    $('eventRows').append(box);
+    choices.push({day,key:row.key,check,picker,values});
+    check.onchange=tally;
+    picker.onchange=()=>{check.checked=picker.value!=='';check.disabled=!check.checked;tally();};
+  }
+  function selection(){
+    const unique=new Set(),chosen=[];
+    for(const {check,picker,day,values,key} of choices){
+      const v=values[picker.value];
+      if(!check.checked||!v||alreadyFilled(day,v,key))continue;
+      const slot=day+'|'+v.start+'|'+v.end;
+      if(unique.has(slot))continue;
+      unique.add(slot);chosen.push({day,v,key});
+    }
+    return chosen;
+  }
+  function tally(){
+    const chosen=selection();
+    $('eventStats').textContent='待確認中已選取 '+new Set(chosen.map(x=>x.day)).size+' 天、'+chosen.length+' 個班段';
+    $('applyEvents').disabled=!chosen.length;
+  }
+  tally();
+  const epoch=eventEpoch;
+  $('applyEvents').onclick=()=>{
+    if(epoch!==eventEpoch)return;
+    const chosen=selection();
+    try{
+      validLegend();for(const {v} of chosen)shiftInfo(v);
+      for(const {day,v,key} of chosen){
+        const d=days[day-1];
+        appendShift(d,v,'',true);(d.calendarKeys??=[]).push(key);
+        if(ledger[day-1]?.root.open)edit(day-1);
+      }
+    }catch(e){$('eventStatus').textContent=e.message;return;}
+    refresh();
+    const n=new Set(chosen.map(x=>x.day)).size;
+    $('eventRows').replaceChildren();$('eventPreview').hidden=true;
+    $('eventStatus').textContent='已套用 '+n+' 天、'+chosen.length+' 個手動確認班段。';
+    if(n){selectDay(chosen[0].day);$('attendance').scrollIntoView({block:'start'});}
+  };
+}
+
+$('modeAll').onclick=()=>setMatchMode('all',true);
+$('modeKeywords').onclick=()=>setMatchMode('keywords',true);
+$('keywords').oninput=()=>{
+  try{localStorage.setItem(KEYWORDS_STORAGE_KEY,$('keywords').value);}catch{}
+  if(parsedEvents.length)applyGoogleEvents(parsedEvents);
+};
+$('dismiss').onclick=()=>{
+  $('eventRows').replaceChildren();$('eventPreview').hidden=true;$('applyEvents').onclick=null;
+};
+loadMatchPrefs();
+
+// Direct in-page Google Identity Services (GIS) login, multi-calendar selection & auto-fetch.
+// Access token lives strictly in JS memory; never written to localStorage, URL, or files.
+const GOOGLE_SCOPE='https://www.googleapis.com/auth/calendar.readonly';
+const CLIENT_ID_KEY='muse_salary.google_client_id';
+const CALENDARS_KEY='muse_salary.google_calendars';
+const CLIENT_ID_RE=/^\d+-[a-z0-9_-]+\.apps\.googleusercontent\.com$/i;
+const WORK_CAL_RE=/班|上班|打工|工作|shift|work/i;
+const WEBVIEW_RE=/Line\/|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i;
+
+const googleAllowed=isSecureContext&&['http:','https:'].includes(location.protocol);
+let savedClientId='',urlHadClientId=false;
+let gsiState='idle',tokenClient=null,tokenClientId='';
+let googleToken='',googleTokenExp=0;
+let googleCalendars=[],selectedCalendarIds=[];
+
+function isWebView(){
+  return WEBVIEW_RE.test(navigator.userAgent||'');
+}
+if(isWebView())$('webviewWarn').hidden=false;
+
+function readStorage(key){
+  try{return localStorage.getItem(key);}catch{return null;}
+}
+function writeStorage(key,val){
+  try{
+    if(val===null)localStorage.removeItem(key);
+    else localStorage.setItem(key,val);
+    return true;
+  }catch{return false;}
+}
+
+// Ingest ?client_id=... or #client_id=... once and immediately strip from address bar.
+function consumeUrlClientId(){
+  let found='',changed=false;
+  const search=new URLSearchParams(location.search);
+  if(search.has('client_id')){
+    found=(search.get('client_id')||'').trim();
+    search.delete('client_id');
+    changed=true;
+  }
+  let hashStr=location.hash.startsWith('#')?location.hash.slice(1):'';
+  if(hashStr&&/(?:^|&)client_id=/.test(hashStr)){
+    const hashParams=new URLSearchParams(hashStr);
+    if(!found)found=(hashParams.get('client_id')||'').trim();
+    hashParams.delete('client_id');
+    hashStr=hashParams.toString();
+    changed=true;
+  }
+  if(changed){
+    const nextUrl=location.pathname+(search.toString()?'?'+search.toString():'')+(hashStr?'#'+hashStr:'');
+    try{history.replaceState(null,'',nextUrl);}catch{}
+  }
+  if(found){
+    urlHadClientId=true;
+    if(CLIENT_ID_RE.test(found)){
+      savedClientId=found;
+      tokenClient=null;tokenClientId='';
+      writeStorage(CLIENT_ID_KEY,found);
+      return true;
+    }
+  }
+  return false;
+}
+consumeUrlClientId();
+window.addEventListener('hashchange',()=>{
+  if(consumeUrlClientId()){
+    updateClientCard(false);
+    updateAuthUI();
+    if(googleAllowed){ensureGsiLoaded();openPanel('events');}
+  }
+});
+if(!savedClientId){
+  const stored=(readStorage(CLIENT_ID_KEY)||'').trim();
+  if(CLIENT_ID_RE.test(stored))savedClientId=stored;
+}
+
+$('originText').textContent=location.origin==='null'?location.href:location.origin;
+$('googleUnavailable').hidden=googleAllowed;
+$('googleFlow').hidden=!googleAllowed;
+
+function updateClientCard(forceOpen=false){
+  const hasId=!!savedClientId;
+  $('clientId').value=savedClientId;
+  $('clientIdError').textContent='';
+  $('clientCard').hidden=hasId&&!forceOpen;
+  $('clearClientId').hidden=!hasId;
+  $('closeClientCard').hidden=!hasId;
+  $('clientSavedBar').hidden=!hasId;
+}
+
+function updateAuthUI(){
+  const loggedIn=!!googleToken;
+  $('googleLoggedOut').hidden=loggedIn;
+  $('googleLoggedIn').hidden=!loggedIn;
+  $('calendarPicker').hidden=!loggedIn||!googleCalendars.length;
+  if(!loggedIn){
+    $('googleLoginLabel').textContent=gsiState==='loading'?'準備 Google 登入…':'登入 Google 日曆';
+    $('googleLogin').disabled=gsiState==='loading';
+  }else{
+    $('googleConnStatus').textContent='已連線 Google 日曆（已選 '+selectedCalendarIds.length+' 個日曆）';
+  }
+}
+
+updateClientCard(false);
+updateAuthUI();
+
+// Populate inline month jump selects for Google Calendar panel.
+for(let y=1900;y<=2199;y++)$('gJumpYear').add(new Option(y+' 年',String(y)));
+for(let m=1;m<=12;m++)$('gJumpMonth').add(new Option(m+' 月',two(m)));
+
+function syncGoogleMonthUI(){
+  const [y,m]=month.split('-');
+  $('gMonthLabel').textContent=y+' 年 '+Number(m)+' 月';
+  $('gPrevMonth').disabled=month==='1900-01';
+  $('gNextMonth').disabled=month==='2199-12';
+  $('gJumpYear').value=y;
+  $('gJumpMonth').value=m;
+  $('gMonthJump').hidden=true;
+  $('gMonthBtn').setAttribute('aria-expanded','false');
+}
+
+$('gPrevMonth').onclick=()=>shiftMonth(-1);
+$('gNextMonth').onclick=()=>shiftMonth(1);
+$('gMonthBtn').onclick=()=>{
+  const open=$('gMonthJump').hidden;
+  $('gMonthJump').hidden=!open;
+  $('gMonthBtn').setAttribute('aria-expanded',String(open));
+  if(open){
+    const [y,m]=month.split('-');
+    $('gJumpYear').value=y;$('gJumpMonth').value=m;
+  }
+};
+$('gJumpYear').onchange=$('gJumpMonth').onchange=()=>{
+  changeMonth($('gJumpYear').value+'-'+$('gJumpMonth').value);
+  $('gMonthJump').hidden=true;
+  $('gMonthBtn').setAttribute('aria-expanded','false');
+};
+
+$('copyOrigin').onclick=async()=>{
+  const text=$('originText').textContent;
+  try{
+    if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(text);
+    else{
+      const ta=document.createElement('textarea');
+      ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.append(ta);ta.select();document.execCommand('copy');ta.remove();
+    }
+    $('copyOriginMsg').textContent='已複製網址來源，請貼到 Google Cloud「已授權的 JavaScript 來源」。';
+  }catch{
+    $('copyOriginMsg').textContent='無法自動複製，請手動長按上方網址複製。';
+  }
+};
+
+function saveClientIdFromInput(){
+  const id=$('clientId').value.trim();
+  if(!CLIENT_ID_RE.test(id)){
+    $('clientIdError').textContent='格式不符：請貼上完整的網頁版 OAuth 用戶端 ID（結尾為 .apps.googleusercontent.com）。';
+    return false;
+  }
+  savedClientId=id;
+  tokenClient=null;tokenClientId='';
+  writeStorage(CLIENT_ID_KEY,id);
+  updateClientCard(false);
+  updateAuthUI();
+  ensureGsiLoaded();
+  $('eventStatus').textContent='已記住用戶端 ID，請按「登入 Google 日曆」。';
+  return true;
+}
+
+$('saveClientId').onclick=saveClientIdFromInput;
+$('clientId').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();saveClientIdFromInput();}};
+$('clearClientId').onclick=()=>{
+  savedClientId='';tokenClient=null;tokenClientId='';
+  writeStorage(CLIENT_ID_KEY,null);
+  updateClientCard(true);
+  updateAuthUI();
+  $('eventStatus').textContent='已清除儲存的用戶端 ID。';
+};
+$('closeClientCard').onclick=()=>updateClientCard(false);
+$('editClientId').onclick=$('editClientIdLoggedIn').onclick=()=>updateClientCard(true);
+
+function ensureTokenClient(){
+  if(!savedClientId||!window.google?.accounts?.oauth2)return null;
+  if(tokenClient&&tokenClientId===savedClientId)return tokenClient;
+  tokenClientId=savedClientId;
+  tokenClient=window.google.accounts.oauth2.initTokenClient({
+    client_id:savedClientId,
+    scope:GOOGLE_SCOPE,
+    include_granted_scopes:false,
+    callback:handleTokenResponse,
+    error_callback:handleTokenError
+  });
+  return tokenClient;
+}
+
+function ensureGsiLoaded(forceRetry=false){
+  if(!googleAllowed)return;
+  if(window.google?.accounts?.oauth2){
+    gsiState='ready';
+    ensureTokenClient();
+    updateAuthUI();
+    return;
+  }
+  if(gsiState==='loading'||(gsiState==='ready'&&!forceRetry))return;
+  gsiState='loading';
+  updateAuthUI();
+  const prev=document.getElementById('gsi-client-script');
+  if(prev)prev.remove();
+  const s=document.createElement('script');
+  s.id='gsi-client-script';
+  s.src='https://accounts.google.com/gsi/client';
+  s.async=true;s.defer=true;
+  const gsiTimeout=setTimeout(()=>{
+    if(gsiState==='loading'){gsiState='idle';updateAuthUI();}
+  },8000);
+  s.onload=()=>{
+    clearTimeout(gsiTimeout);
+    gsiState=window.google?.accounts?.oauth2?'ready':'error';
+    if(gsiState==='ready')ensureTokenClient();
+    updateAuthUI();
+  };
+  s.onerror=()=>{
+    clearTimeout(gsiTimeout);
+    gsiState='error';
+    updateAuthUI();
+    $('eventStatus').textContent='無法載入 Google 登入元件，請確認網路連線後再試。';
+  };
+  document.head.append(s);
+}
+
+function onOpenEventsPanel(){
+  if(googleAllowed)ensureGsiLoaded();
+}
+
+function handleTokenError(err){
+  const type=err?.type||'';
+  if(type==='popup_failed_to_open'){
+    $('eventStatus').textContent='瀏覽器封鎖了 Google 登入彈出視窗，請允許彈出視窗後再按一次「登入 Google 日曆」。';
+  }else if(type==='popup_closed'){
+    $('eventStatus').textContent='已取消 Google 登入，未改動班表。';
+  }else{
+    $('eventStatus').textContent='Google 登入未完成，請確認已將 '+location.origin+' 加入已授權來源後重試。';
+  }
+}
+
+async function handleTokenResponse(resp){
+  if(!resp?.access_token||!window.google?.accounts?.oauth2?.hasGrantedAllScopes?.(resp,GOOGLE_SCOPE)){
+    $('eventStatus').textContent='未取得 Google 日曆唯讀授權，未改動班表。';
+    return;
+  }
+  googleToken=resp.access_token;
+  googleTokenExp=Date.now()+Math.max(60,Number(resp.expires_in||3600)-60)*1000;
+  const epoch=invalidateEvents('已登入 Google，正在讀取日曆清單…');
+  updateAuthUI();
+  try{
+    await loadCalendarList(epoch);
+    if(epoch!==eventEpoch)return;
+    await syncGoogleMonth(month);
+  }catch(e){
+    if(epoch===eventEpoch)$('eventStatus').textContent=e.message||'讀取 Google 日曆失敗，請重試。';
+  }
+}
+
+// Synchronous click handler: ZERO await before requestAccessToken() so iOS Safari / Android Chrome never block popup.
+function triggerGoogleLogin(promptMode){
+  if(!googleAllowed)return;
+  if(isWebView()){
+    $('webviewWarn').hidden=false;
+    $('eventStatus').textContent='內建瀏覽器不支援 Google 登入，請改用 Safari 或 Chrome 開啟。';
+    return;
+  }
+  if(!savedClientId){
+    const raw=$('clientId').value.trim();
+    if(raw){
+      if(!saveClientIdFromInput())return;
+    }else{
+      updateClientCard(true);
+      $('clientIdError').textContent='請先貼上一次 Google 網頁版 OAuth 用戶端 ID。';
+      $('clientId').focus();
+      return;
+    }
+  }
+  const client=ensureTokenClient();
+  if(!client){
+    ensureGsiLoaded(true);
+    $('eventStatus').textContent='正在載入 Google 登入元件，請稍候片刻再點一次「登入 Google 日曆」。';
+    return;
+  }
+  $('eventStatus').textContent='請在跳出的 Google 視窗選擇帳號並同意唯讀授權…';
+  client.requestAccessToken({prompt:promptMode});
+}
+
+$('googleLogin').onclick=()=>triggerGoogleLogin('');
+$('googleSwitch').onclick=()=>triggerGoogleLogin('select_account');
+$('googleRefresh').onclick=()=>{if(googleToken)syncGoogleMonth(month);};
+$('googleLogout').onclick=()=>{
+  const tok=googleToken;
+  googleToken='';googleTokenExp=0;googleCalendars=[];selectedCalendarIds=[];
+  try{if(tok)window.google?.accounts?.oauth2?.revoke?.(tok,()=>{});}catch{}
+  $('calendarList').replaceChildren();
+  invalidateEvents('已登出 Google 日曆（目前已套用的月曆班表保留）。');
+  updateAuthUI();
+};
+
+async function googleApiGet(url){
+  const res=await fetch(url,{
+    headers:{Authorization:'Bearer '+googleToken},
+    credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer'
+  });
+  if(res.status===401){
+    googleToken='';googleTokenExp=0;
+    updateAuthUI();
+    throw Error('Google 登入憑證已過期，請重新按「登入 Google 日曆」。');
+  }
+  if(res.status===403){
+    throw Error('無法讀取 Google 日曆（403）。請確認 Google Cloud 已啟用 Google Calendar API，並同意唯讀授權。');
+  }
+  if(!res.ok)throw Error('讀取 Google 日曆失敗（HTTP '+res.status+'），請稍後再試。');
+  return res.json();
+}
+
+function chooseDefaultCalendars(list){
+  let saved=[];
+  try{
+    const raw=readStorage(CALENDARS_KEY);
+    if(raw){
+      const arr=JSON.parse(raw);
+      if(Array.isArray(arr))saved=arr.filter(id=>list.some(c=>c.id===id));
+    }
+  }catch{}
+  if(saved.length)return saved;
+  const workSubs=list.filter(c=>!c.primary&&WORK_CAL_RE.test(c.name));
+  if(workSubs.length)return workSubs.map(c=>c.id);
+  const primary=list.find(c=>c.primary);
+  if(primary)return [primary.id];
+  return list.length?[list[0].id]:[];
+}
+
+function renderCalendarList(){
+  const box=$('calendarList');
+  box.replaceChildren();
+  for(const cal of googleCalendars){
+    const row=node('label',undefined,'cal-item');
+    const cb=node('input');cb.type='checkbox';
+    cb.checked=selectedCalendarIds.includes(cal.id);
+    cb.dataset.calId=cal.id;
+    const dot=node('span',undefined,'cal-dot');
+    if(cal.color&&/^#[0-9a-f]{3,8}$/i.test(cal.color))dot.style.background=cal.color;
+    const name=node('span',cal.name,'cal-name');
+    row.append(cb,dot,name);
+    if(cal.primary)row.append(node('span','主日曆','cal-tag'));
+    cb.onchange=()=>{
+      selectedCalendarIds=Array.from(box.querySelectorAll('input:checked')).map(el=>el.dataset.calId);
+      writeStorage(CALENDARS_KEY,JSON.stringify(selectedCalendarIds));
+      $('calSelectedCount').textContent='已選 '+selectedCalendarIds.length+' / '+googleCalendars.length;
+      updateAuthUI();
+      syncGoogleMonth(month);
+    };
+    box.append(row);
+  }
+  $('calSelectedCount').textContent='已選 '+selectedCalendarIds.length+' / '+googleCalendars.length;
+  updateAuthUI();
+}
+
+async function loadCalendarList(epoch){
+  const items=[];
+  let pageToken='';
+  do{
+    const params=new URLSearchParams({
+      maxResults:'250',
+      fields:'nextPageToken,items(id,summary,summaryOverride,primary,backgroundColor,accessRole)'
+    });
+    if(pageToken)params.set('pageToken',pageToken);
+    const data=await googleApiGet('https://www.googleapis.com/calendar/v3/users/me/calendarList?'+params);
+    if(epoch!==eventEpoch)return;
+    for(const c of (data.items||[])){
+      if(!c.id)continue;
+      items.push({
+        id:c.id,
+        name:(c.summaryOverride||c.summary||c.id).trim(),
+        primary:!!c.primary,
+        color:c.backgroundColor||''
+      });
+    }
+    pageToken=data.nextPageToken||'';
+  }while(pageToken&&items.length<200&&epoch===eventEpoch);
+
+  // Order: work-named sub-calendars first, then primary, then remaining calendars.
+  items.sort((a,b)=>{
+    const rank=c=>(!c.primary&&WORK_CAL_RE.test(c.name))?0:c.primary?1:2;
+    return rank(a)-rank(b)||a.name.localeCompare(b.name,'zh-Hant');
+  });
+  googleCalendars=items;
+  selectedCalendarIds=chooseDefaultCalendars(items);
+  writeStorage(CALENDARS_KEY,JSON.stringify(selectedCalendarIds));
+
+  // If user has never manually chosen a filter mode, auto-pick 'all' when only dedicated work sub-calendars are selected.
+  if(!googleModeManual&&selectedCalendarIds.length){
+    const chosen=googleCalendars.filter(c=>selectedCalendarIds.includes(c.id));
+    const allWorkSub=chosen.every(c=>!c.primary&&WORK_CAL_RE.test(c.name));
+    setMatchMode(allWorkSub?'all':'keywords',false);
+  }
+  renderCalendarList();
+}
+
+async function syncGoogleMonth(targetMonth){
+  if(!googleToken)return;
+  if(googleTokenExp&&Date.now()>=googleTokenExp){
+    googleToken='';googleTokenExp=0;
+    updateAuthUI();
+    $('eventStatus').textContent='Google 登入已逾時，請重新按「登入 Google 日曆」。';
+    return;
+  }
+  const epoch=invalidateEvents('正在讀取 '+targetMonth+' Google 日曆活動…');
+  if(!selectedCalendarIds.length){
+    clearAutoGoogleShifts();
+    refresh();
+    $('eventStatus').textContent='請至少勾選一個日曆以計算本月上班天數。';
+    return;
+  }
+  const {timeMin,timeMax}=CalendarData.fetchWindow(targetMonth);
+  const allRows=[];
+  try{
+    for(const calId of selectedCalendarIds){
+      const cal=googleCalendars.find(c=>c.id===calId);
+      const calItems=[];
+      let pageToken='';
+      do{
+        const params=new URLSearchParams({
+          timeMin,timeMax,
+          timeZone:'Asia/Taipei',
+          singleEvents:'true',
+          showDeleted:'false',
+          maxResults:'250',
+          fields:'nextPageToken,items(id,iCalUID,summary,status,start,end,endTimeUnspecified,originalStartTime)'
+        });
+        if(pageToken)params.set('pageToken',pageToken);
+        const url='https://www.googleapis.com/calendar/v3/calendars/'+encodeURIComponent(calId)+'/events?'+params;
+        const data=await googleApiGet(url);
+        if(epoch!==eventEpoch||targetMonth!==month)return;
+        calItems.push(...(data.items||[]));
+        pageToken=data.nextPageToken||'';
+        if(allRows.length+calItems.length>3000)throw Error('本月活動超過 3000 筆，請減少勾選的日曆。');
+      }while(pageToken&&epoch===eventEpoch);
+      const parsed=CalendarData.google(calItems,targetMonth,{calendarId:calId,calendarName:cal?.name||''});
+      allRows.push(...parsed);
+    }
+    if(epoch!==eventEpoch||targetMonth!==month)return;
+    applyGoogleEvents(allRows);
+  }catch(e){
+    if(epoch===eventEpoch)$('eventStatus').textContent=e.message||'讀取 Google 日曆失敗，請確認網路與授權設定。';
+  }
+}
+
+function onMonthChanged(nextMonth){
+  syncGoogleMonthUI();
+  if(googleToken)syncGoogleMonth(nextMonth);
+}
+
+startMonth(month);
+if(typeof urlHadClientId!=='undefined'&&urlHadClientId&&googleAllowed)openPanel('events');
+const state=$('offlineState');
+if(location.protocol==='file:'){
+  state.textContent='單檔版可離線開啟，無須安裝。';
+}else if(isSecureContext&&'serviceWorker' in navigator){
+  state.textContent='正在準備離線檔案…';
+  navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{
+    state.textContent='離線檔案已備妥。iPhone 請在 Safari 分享選單加入主畫面，Android 請在 Chrome 選單安裝或加入主畫面。登入 Google 仍須連網。';
+  }).catch(()=>{state.textContent='無法啟用離線檔案，請使用單檔版。';});
+}else state.textContent='一般區網 HTTP 僅供連線時開啟，無法安裝離線版。需受信任的 HTTPS 或本機 localhost 才能啟用離線快取。';
+</script>
+</body></html>
